@@ -4,19 +4,19 @@ import { Symbol } from "../components/Logo.jsx";
 import Icon from "../components/Icons.jsx";
 import ChatPanel from "./ChatPanel.jsx";
 
-// Floating "Ask PAVORA" button + chat window, shown on every page.
+
 export default function ChatWidget() {
   const [open, setOpen] = useState(false);
   const [teaser, setTeaser] = useState(false);
   const { pathname } = useLocation();
 
-  // A small "Questions?" bubble appears after a few seconds (once per visit)
+  
   useEffect(() => {
     let seen = false;
     try {
       seen = sessionStorage.getItem("pavora-teaser") === "1";
     } catch {
-      /* ignore */
+      
     }
     if (seen) return;
     const t = setTimeout(() => setTeaser(true), 6000);
@@ -28,7 +28,7 @@ export default function ChatWidget() {
     try {
       sessionStorage.setItem("pavora-teaser", "1");
     } catch {
-      /* ignore */
+      
     }
   };
 
@@ -37,14 +37,14 @@ export default function ChatWidget() {
     setOpen(true);
   };
 
-  // Close with the Escape key
+  
   useEffect(() => {
     const onKey = (e) => e.key === "Escape" && setOpen(false);
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, []);
 
-  // The FAQ page has its own big chat, so hide the floating one there
+  
   if (pathname === "/faq") return null;
 
   return (
@@ -70,7 +70,7 @@ export default function ChatWidget() {
       {teaser && !open && (
         <div className="animate-fade-in fixed right-6 bottom-24 z-[65] flex max-w-[260px] items-start gap-2 rounded-2xl rounded-br-md border border-ink-700 bg-ink-900 p-3.5 shadow-2xl">
           <button type="button" onClick={openChat} className="cursor-pointer text-left text-[13px] leading-relaxed text-slate-200">
-            👋 Questions about working with Paul? <span className="font-semibold text-white">Ask me anything.</span>
+            Questions about working with Paul? <span className="font-semibold text-white">Ask me anything.</span>
           </button>
           <button type="button" onClick={hideTeaser} aria-label="Dismiss" className="cursor-pointer text-slate-500 hover:text-white">
             <Icon name="close" className="size-4" />

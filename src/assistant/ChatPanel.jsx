@@ -29,10 +29,7 @@ function Typing() {
   );
 }
 
-// The full chat: header, messages, suggestion chips and the input.
-//   onClose:    show a close button (used by the floating widget)
-//   onNavigate: called when a link inside the chat is clicked
-//   storageKey: keeps separate conversations for different places
+
 export default function ChatPanel({ onClose, onNavigate, storageKey, className = "" }) {
   const { messages, typing, send, action, reset, attach, inLead, canAttach } = useAssistant(storageKey);
   const fileRef = useRef(null);
@@ -40,7 +37,7 @@ export default function ChatPanel({ onClose, onNavigate, storageKey, className =
   const listRef = useRef(null);
   const inputRef = useRef(null);
 
-  // Keep the newest message in view
+  
   useEffect(() => {
     const el = listRef.current;
     if (el) el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });

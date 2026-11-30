@@ -1,9 +1,6 @@
 import { site } from "../data/site.js";
 
-// Opens Paul's Calendly booking page in a pop-up over the site.
-// The visitor's name and email are filled in for them when the chat
-// already knows them. If Calendly can't load (offline, blocked),
-// the booking page opens in a new tab instead.
+
 
 const SCRIPT = "https://assets.calendly.com/assets/external/widget.js";
 const STYLES = "https://assets.calendly.com/assets/external/widget.css";
@@ -50,7 +47,7 @@ export async function openBooking(prefill) {
   }
 }
 
-// Calls `onBooked` when the visitor finishes booking in the pop-up
+
 export function onCalendlyBooked(onBooked) {
   const listener = (e) => {
     if (e.origin === "https://calendly.com" && e.data?.event === "calendly.event_scheduled") onBooked();

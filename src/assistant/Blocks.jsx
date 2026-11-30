@@ -6,7 +6,7 @@ import { projects } from "../data/projects.js";
 import { clientInsights, site } from "../data/site.js";
 import { openBooking } from "./calendly.js";
 
-// Turns **bold** and [text](link) into real formatting
+
 export function RichText({ text, onNavigate }) {
   const parts = text.split(/(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g);
   return parts.map((part, i) => {
@@ -49,7 +49,7 @@ const serviceAsk = {
   "Presentation Design": "Do you design pitch decks?",
 };
 
-// Cards the assistant can show inside a message
+
 function Card({ type, filter, limit, onAsk, onNavigate }) {
   if (type === "services") {
     return (
@@ -139,7 +139,7 @@ function Card({ type, filter, limit, onAsk, onNavigate }) {
   }
 
   if (type === "reviews") {
-    // filter = a service name, e.g. "Brand Identity" (shows matching reviews only)
+    
     const quoted = upworkReviews.filter((r) => r.quote && (!filter || r.service === filter));
     if (!quoted.length) return null;
     return (
@@ -196,7 +196,7 @@ function Card({ type, filter, limit, onAsk, onNavigate }) {
   return null;
 }
 
-// Buttons under a message
+
 function Actions({ items, prefill, onAction, onNavigate }) {
   return (
     <div className="flex flex-wrap gap-2">
@@ -241,7 +241,7 @@ function Actions({ items, prefill, onAction, onNavigate }) {
   );
 }
 
-// Renders one assistant answer (a list of blocks)
+
 export default function Blocks({ blocks, onAsk, onAction, onNavigate }) {
   return (
     <div className="flex flex-col gap-2.5">

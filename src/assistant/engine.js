@@ -1,16 +1,3 @@
-// ---------------------------------------------------------------
-// PAVORA Assistant — the "brain".
-// Works fully in the browser (no AI bill). It:
-//   • cleans up the message (lower-case, plurals, typos, synonyms)
-//   • scores every topic in src/data/assistant.js and picks the best
-//   • suggests related questions when it isn't sure
-//   • runs the step-by-step "Start a project" brief, or offers a
-//     Calendly call when the visitor would rather talk it through
-//
-// To plug in a real AI later, replace `reply()` with a call to your
-// own /api/chat function — the chat window doesn't need to change.
-// ---------------------------------------------------------------
-
 import { topics, SYNONYMS, fallback, welcome, leadOptions } from "../data/assistant.js";
 
 const STOP_WORDS = new Set(
@@ -19,7 +6,7 @@ const STOP_WORDS = new Set(
   ),
 );
 
-// Keep these even though they are short/common — they carry meaning
+
 const KEEP = new Set(["how", "who", "what", "much", "long", "do", "you", "need", "want", "get"]);
 
 export function normalize(text) {
@@ -42,7 +29,7 @@ function stem(word) {
   return word;
 }
 
-// Small edit-distance check for typos ("desgin" → "design")
+
 function distance(a, b) {
   if (Math.abs(a.length - b.length) > 2) return 3;
   const dp = Array.from({ length: a.length + 1 }, (_, i) => [i]);
@@ -80,7 +67,7 @@ function correct(word) {
   return best;
 }
 
-// Turns a message into meaningful, canonical words
+
 export function tokens(text) {
   const out = [];
   for (let raw of normalize(text).split(" ")) {
@@ -106,7 +93,7 @@ function scoreTopic(topic, toks, text) {
   return score;
 }
 
-// Character-trigram similarity, used to rank related questions
+
 function trigrams(s) {
   const t = new Set();
   const x = `  ${normalize(s)} `;
@@ -137,10 +124,6 @@ export function relatedQuestions(message, exclude = [], limit = 3) {
     .map((r) => r.ask);
 }
 
-/* ---------------- "Start a project" brief ---------------- */
-// The visitor chooses: explain the project here in the chat, or book a
-// call with Paul (Calendly). They can switch to a call at any point
-// while describing the project.
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 const CALL_CHIP = "I'd rather explain on a call";
@@ -158,7 +141,6 @@ export function cleanName(text) {
     .replace(FIND_EMAIL, " ")
     .replace(/^(hi|hello|hey)[,!.\s]+/i, "")
     .replace(/^(my name is|my name's|name is|name:|i am|i'm|im|it's|its|this is|call me)\s+/i, "");
-  // stop at the first word that isn't part of a name
   t = t.split(/[,.!?;:(]|\s(?:and|but|i|i've|i'm|im|have|said|already|earlier|from|here|please|again|by|the|as)\b/i)[0];
   const words = t.trim().split(/\s+/).filter((w) => /^[\p{L}'-]+$/u.test(w)).slice(0, 3);
   const name = words.join(" ");
@@ -178,7 +160,6 @@ const STEP_LABEL = {
   inspiration: "any inspiration",
 };
 
-// The first question we don't have an answer to yet
 function nextMissing(data) {
   return ORDER.find((k) =>
     k === "inspiration" ? !data.inspirationDone : data[k] == null || data[k] === "",
