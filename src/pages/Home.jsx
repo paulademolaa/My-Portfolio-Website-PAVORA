@@ -11,6 +11,7 @@ import { Symbol } from "../components/Logo.jsx";
 import { projects } from "../data/projects.js";
 import { services } from "../data/content.js";
 import { site } from "../data/site.js";
+import { useSeo } from "../components/Seo.jsx";
 
 /* ---------------- Hero ---------------- */
 function Hero() {
@@ -250,6 +251,7 @@ function AboutTeaser() {
 }
 
 export default function Home() {
+  useSeo();
   return (
     <>
       <Hero />
