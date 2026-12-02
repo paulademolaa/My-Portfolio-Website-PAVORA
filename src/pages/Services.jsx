@@ -5,6 +5,7 @@ import Reveal from "../components/Reveal.jsx";
 import { ProcessCards } from "../components/AboutCards.jsx";
 import { SymbolHairline } from "../components/Logo.jsx";
 import { phases, services, servicesGuide } from "../data/content.js";
+import { useSeo } from "../components/Seo.jsx";
 
 // The full-detail PDF lives in public/files/ — replace the file to update it
 function DownloadButton({ variant = "primary", className = "" }) {
@@ -25,6 +26,7 @@ function DownloadButton({ variant = "primary", className = "" }) {
 }
 
 export default function Services() {
+  useSeo({ title: "Services", description: "Brand strategy, logo and brand identity, UI/UX design in Figma, website development and pitch decks. One designer takes your idea from brand to launch." });
   return (
     <>
       {/* Header */}

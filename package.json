@@ -6,7 +6,8 @@
   "description": "PAVORA — portfolio website of Paul Ademola, built with React and Tailwind CSS.",
   "scripts": {
     "dev": "vite",
-    "build": "vite build",
+    "build": "node scripts/seo-files.mjs && vite build",
+    "seo": "node scripts/seo-files.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

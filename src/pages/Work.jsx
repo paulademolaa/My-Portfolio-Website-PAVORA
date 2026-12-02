@@ -3,6 +3,7 @@ import SectionTitle from "../components/SectionTitle.jsx";
 import WorkStack from "../components/WorkStack.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { projects } from "../data/projects.js";
+import { useSeo } from "../components/Seo.jsx";
 
 // Filter names. Each project's "category" in src/data/projects.js must match one.
 const filters = [
@@ -15,6 +16,7 @@ const filters = [
 ];
 
 export default function Work() {
+  useSeo({ title: "Work", description: "Selected work by Paul Ademola: brand identities, SaaS dashboards, websites, mobile apps and pitch decks for clients worldwide." });
   const [active, setActive] = useState("All");
   const shown = active === "All" ? projects : projects.filter((p) => [].concat(p.category).includes(active));
 

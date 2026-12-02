@@ -6,6 +6,7 @@ import Select from "../components/Select.jsx";
 import { serviceOptions } from "../data/content.js";
 import { openBooking } from "../assistant/calendly.js";
 import { site, stats } from "../data/site.js";
+import { useSeo } from "../components/Seo.jsx";
 
 const inputClass =
   "w-full rounded-xl border border-ink-700 bg-ink-900 px-4 py-3.5 leading-[1.6] text-white placeholder:text-slate-500 transition-all duration-300 hover:border-slate-500/60 focus:border-blue-500 focus:ring-4 focus:ring-blue-600/20 focus:outline-none";
@@ -116,6 +117,7 @@ function UpworkCard() {
 }
 
 export default function Contact() {
+  useSeo({ title: "Contact", description: "Start a project with Paul Ademola. Book a free call or send your project details, and get a clear plan for your brand, website or app." });
   const [form, setForm] = useState({ name: "", email: "", service: "", details: "" });
   const [sent, setSent] = useState(false);
 

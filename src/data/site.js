@@ -3,6 +3,10 @@
 // ---------------------------------------------------------------
 
 export const site = {
+  // The live web address. Used for Google (sitemap, robots.txt) and link previews.
+  // When you connect your own domain, change it here AND in the 4 links in index.html.
+  url: "https://my-portfolio-website-pavora.vercel.app",
+
   name: "Paul Ademola",
   brand: "PAVORA",
   tagline: "Designed with Vision. Built for Impact.",

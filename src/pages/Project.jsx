@@ -4,6 +4,7 @@ import Reveal from "../components/Reveal.jsx";
 import NotFound from "./NotFound.jsx";
 import DeckViewer from "../components/DeckViewer.jsx";
 import { projects } from "../data/projects.js";
+import { useSeo } from "../components/Seo.jsx";
 
 // Individual project page — editorial case-study layout:
 // back link → category → big title → one-line summary → details row →
@@ -85,10 +86,23 @@ function NextCard({ project }) {
   );
 }
 
+// Trims a project summary to about 160 characters for search results
+function shortText(text = "") {
+  if (text.length <= 160) return text;
+  return text.slice(0, 157).replace(/[\s,.:;]+\S*$/, "") + "...";
+}
+
 export default function Project() {
   const { slug } = useParams();
   const { pathname } = useLocation();
   const index = projects.findIndex((p) => p.slug === slug);
+  const found = projects[index];
+  const onGuidelines = Boolean(found?.guidelines && pathname.endsWith("/guidelines"));
+  useSeo(
+    found
+      ? { title: onGuidelines ? `${found.title} Guidelines` : found.title, description: shortText(found.summary), image: found.cover }
+      : { title: "Page not found", noindex: true },
+  );
   if (index === -1) return <NotFound />;
 
   const project = projects[index];

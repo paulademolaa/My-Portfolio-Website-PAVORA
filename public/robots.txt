@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+Sitemap: https://my-portfolio-website-pavora.vercel.app/sitemap.xml
