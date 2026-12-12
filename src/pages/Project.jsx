@@ -1,5 +1,6 @@
 import { Link, useLocation, useParams } from "react-router-dom";
 import Icon from "../components/Icons.jsx";
+import { GlowLayers } from "../components/Button.jsx";
 import Reveal from "../components/Reveal.jsx";
 import NotFound from "./NotFound.jsx";
 import DeckViewer from "../components/DeckViewer.jsx";
@@ -53,8 +54,9 @@ function GuidelinesButton({ slug }) {
   return (
     <Link
       to={`/work/${slug}/guidelines`}
-      className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-blue-600 py-3 pr-5 pl-6 text-[15px] font-medium whitespace-nowrap text-white shadow-[0_8px_30px_-8px_rgba(37,99,235,0.6)] transition-all duration-300 hover:bg-blue-700 active:scale-[0.97]"
+      className="btn-glow group inline-flex shrink-0 items-center gap-2 rounded-full py-3 pr-5 pl-6 text-[15px] font-medium whitespace-nowrap text-white transition-all duration-300 active:scale-[0.97]"
     >
+      <GlowLayers />
       View brand guidelines
       <Icon name="arrow-up-right" className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
     </Link>
@@ -185,8 +187,9 @@ export default function Project() {
               href={project.link}
               target="_blank"
               rel="noreferrer"
-              className="group inline-flex items-center gap-2 rounded-full bg-blue-600 py-3 pr-5 pl-6 text-[15px] font-medium text-white shadow-[0_8px_30px_-8px_rgba(37,99,235,0.6)] transition-all duration-300 hover:bg-blue-700 active:scale-[0.97]"
+              className="btn-glow group inline-flex items-center gap-2 rounded-full py-3 pr-5 pl-6 text-[15px] font-medium text-white transition-all duration-300 active:scale-[0.97]"
             >
+              <GlowLayers />
               View live website
               <Icon name="arrow-up-right" className="size-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </a>

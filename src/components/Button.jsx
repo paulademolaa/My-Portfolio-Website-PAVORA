@@ -2,16 +2,33 @@ import { Link } from "react-router-dom";
 import Icon from "./Icons.jsx";
 
 // One button for the whole site.
-//   variant: "primary" (blue), "secondary" (outlined), "light" (white), "link"
+//   variant: "primary" (dark pill with a blue light travelling round the edge),
+//            "secondary" (see-through with a thin border, fills softly on hover),
+//            "light" (white), "link"
 //   to:      internal page, e.g. "/contact"
 //   href:    external link, e.g. your Upwork URL (opens in a new tab)
 //   icon:    "arrow-right" (default), "arrow-up-right" or null for none
+//
+// The primary look is "btn-glow" (styles in src/index.css). To give any other
+// link the same look, add className="btn-glow ..." and put <GlowLayers /> inside it.
 const styles = {
-  primary: "bg-blue-600 text-white hover:bg-blue-700 shadow-[0_8px_30px_-8px_rgba(37,99,235,0.6)]",
-  secondary: "border border-ink-700 bg-ink-900 text-white hover:bg-ink-800 hover:border-slate-500/60",
+  primary: "btn-glow text-white",
+  secondary: "border border-white/20 bg-transparent text-white hover:bg-white/20",
   light: "bg-white text-ink-950 hover:bg-blue-100",
   link: "px-0.5! py-1.5! text-white hover:text-blue-500",
 };
+
+// The light layers that sit behind the text of a "btn-glow" button
+export function GlowLayers() {
+  return (
+    <>
+      <span aria-hidden="true" className="glow-halo" />
+      <span aria-hidden="true" className="glow-ring" />
+      <span aria-hidden="true" className="glow-lit" />
+      <span aria-hidden="true" className="glow-fill" />
+    </>
+  );
+}
 
 export default function Button({
   children,
@@ -26,6 +43,7 @@ export default function Button({
 
   const content = (
     <>
+      {variant === "primary" && <GlowLayers />}
       <span>{children}</span>
       {icon && (
         <Icon

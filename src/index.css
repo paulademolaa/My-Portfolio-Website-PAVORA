@@ -301,3 +301,89 @@
     opacity: 0;
   }
 }
+
+/* ---------------------------------------------------------------
+   Glow button (the main button, inspired by Athos)
+   A dark pill with a blue light that travels round its edge.
+   On hover the travelling light stops and the whole edge lights up.
+   Layers (inside the button, behind the text):
+     .glow-halo  soft blurred light that follows the travelling light
+     .glow-ring  the travelling light itself (a thin ring)
+     .glow-lit   the fully lit ring, shown on hover
+     .glow-fill  the dark inside of the button
+   --------------------------------------------------------------- */
+@property --orbit {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+.btn-glow {
+  position: relative;
+  isolation: isolate;
+  background: transparent;
+}
+.btn-glow .glow-ring,
+.btn-glow .glow-halo,
+.btn-glow .glow-lit,
+.btn-glow .glow-fill {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.btn-glow .glow-ring,
+.btn-glow .glow-halo {
+  background: conic-gradient(
+    from var(--orbit),
+    rgba(96, 165, 250, 0.16) 0deg 220deg,
+    #2563eb 270deg,
+    #bfdbfe 310deg,
+    rgba(96, 165, 250, 0.16) 345deg
+  );
+  animation: orbit 4s linear infinite;
+  transition: opacity 0.35s var(--ease-premium);
+}
+.btn-glow .glow-ring {
+  z-index: -2;
+}
+.btn-glow .glow-halo {
+  inset: -2px;
+  z-index: -3;
+  filter: blur(9px);
+  opacity: 0.75;
+}
+.btn-glow .glow-lit {
+  z-index: -2;
+  background: radial-gradient(75% 180% at 50% 50%, #93c5fd 0%, #3b82f6 100%);
+  box-shadow: 0 0 18px -2px rgba(96, 165, 250, 0.55);
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-premium);
+}
+.btn-glow .glow-fill {
+  inset: 1.5px;
+  z-index: -1;
+  background: #040817;
+}
+.btn-glow:hover .glow-lit,
+.btn-glow:focus-visible .glow-lit {
+  opacity: 1;
+}
+.btn-glow:hover .glow-ring,
+.btn-glow:hover .glow-halo,
+.btn-glow:focus-visible .glow-ring,
+.btn-glow:focus-visible .glow-halo {
+  opacity: 0;
+  animation-play-state: paused;
+}
+@keyframes orbit {
+  to {
+    --orbit: 360deg;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn-glow .glow-ring,
+  .btn-glow .glow-halo {
+    animation: none;
+    --orbit: 40deg;
+  }
+}
