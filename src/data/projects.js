@@ -213,6 +213,121 @@ export const projects = [
     guidelines: { path: "/decks/klickbyte", pages: 16, ratio: 1 },
   },
   {
+    slug: "socius-cybersecurity-dashboard",
+    title: "SOCius Cybersecurity Dashboard",
+    type: "SaaS Dashboard & UI/UX",
+    tags: ["SaaS", "Cybersecurity", "Dashboard", "Figma"],
+    category: "Product Design",
+    cover: "/images/projects/socius.webp",
+    coverRatio: 1.278,
+    summary: "A real-time cybersecurity dashboard that helps security teams track threats, manage alerts and turn raw data into clear actions.",
+    client: "SOCius",
+    role: "UI/UX Designer",
+    services: "SaaS Dashboard Design & Prototyping",
+    year: "2026",
+    tools: "Figma",
+    challenge:
+      "Security teams deal with large volumes of alerts every day. Too much data and too many alerts overwhelm them, slow down their response and keep security reactive. SOCius needed a dashboard that makes the most important information easy to spot, so teams can act on real threats first.",
+    solution:
+      "I started by studying how security teams monitor threats and manage alerts, then worked in four stages over about five weeks: research, wireframes, design and iteration. The dashboard turns raw data into prioritised threats with risk scoring and trend charts. Total alerts, critical incidents and analysts online sit at the top, with firewall activity, alert volume, a weekly breakdown, operations and a live alert queue below. A dark interface with one bright lime accent keeps attention on what matters, and Aeonik in three weights keeps alerts and data easy to scan.",
+    outcome:
+      "The result is a clear SaaS dashboard design and clickable prototype, on desktop and mobile, that helps security teams make faster, safer decisions.",
+    // After 01 Challenge / 02 Approach / 03 Outcome (shown uncropped)
+    gallery: [
+      { src: "/images/projects/socius-problem.webp", ratio: 0.841 },
+      [
+        { src: "/images/projects/socius-process.webp", ratio: 1.507 },
+        { src: "/images/projects/socius-typography.webp", ratio: 0.519 },
+        { src: "/images/projects/socius-design.webp", ratio: 1.226 },
+      ],
+    ],
+    finalImage: { src: "/images/projects/socius-mobile.webp", ratio: 1.684 },
+  },
+  {
+    slug: "spendcraft-expense-dashboard",
+    title: "SpendCraft Expense Dashboard",
+    type: "Fintech Dashboard & UI/UX",
+    tags: ["Fintech", "Dashboard", "UI/UX Design", "Figma"],
+    category: "Product Design",
+    cover: "/images/projects/spendcraft.webp",
+    coverRatio: 1.33,
+    summary: "A personal finance dashboard that sorts expenses automatically and turns spending data into simple insights, so people can see where their money goes and plan better.",
+    client: "SpendCraft",
+    role: "UI/UX Designer",
+    services: "Web Dashboard Design",
+    year: "2026",
+    tools: "Figma",
+    challenge:
+      "Most people don't know exactly where their money goes each month. Writing down every expense is tiring, and it's easy to go over budget without noticing. SpendCraft links to the user's bank accounts and sorts expenses automatically, and it needed a dashboard that makes all that data easy to understand and act on.",
+    solution:
+      "Before designing, I studied how people track daily spending and what makes it hard to stay within a budget. The dashboard opens with total balance, income, expenses and savings, followed by a Money Flow chart, the monthly budget by category, saving goals with progress bars and a daily spending limit. Real-time spending alerts and personalised saving and investment suggestions help users stay on track. A Transactions screen groups every payment by month with filters for status, method, date, amount and type, and a Savings Goals page tracks each goal from start to finish. One confident purple on a light canvas keeps the interface calm, with a switch for dark mode.",
+    outcome:
+      "The result is a fintech dashboard design, with a matching app icon, that turns spending data into simple, useful insights and helps users plan their money better.",
+    // After 01 Challenge / 02 Approach / 03 Outcome (shown uncropped)
+    gallery: [
+      { src: "/images/projects/spendcraft-dashboard.webp", ratio: 1.268 },
+      [
+        { src: "/images/projects/spendcraft-transactions.webp", ratio: 1.123 },
+        { src: "/images/projects/spendcraft-goals.webp", ratio: 1.33 },
+      ],
+    ],
+    finalImage: { src: "/images/projects/spendcraft-app-icon.webp", ratio: 1.175 },
+  },
+  {
+    slug: "syncra-ai-voice-assistant",
+    title: "Syncra AI Voice Assistant",
+    type: "Mobile App UI/UX",
+    tags: ["Mobile App", "AI", "UI/UX Design", "Figma"],
+    category: "Product Design",
+    cover: "/images/projects/syncra.webp",
+    coverRatio: 4 / 3,
+    summary: "An AI voice assistant app that lets people get everyday tasks done with simple voice commands, designed to feel friendly instead of technical.",
+    client: "Syncra",
+    role: "UI/UX Designer",
+    services: "Mobile App UI/UX & Prototyping",
+    year: "2025",
+    tools: "Figma",
+    challenge:
+      "Syncra lets people handle everyday tasks with their voice, from writing notes to scheduling meetings. Voice assistants can feel technical and unpredictable, so the challenge was to make AI voice control feel simple and friendly for everyday users, with nothing to learn before they start talking.",
+    solution:
+      "I designed the full mobile app in Figma, from user flows and wireframes to high-fidelity screens and an interactive prototype. Everything is built around a clean, dark interface with one glowing voice button, so the main action is always obvious. The home screen greets users by name and offers quick starts like generating an image, creating a document, scheduling a meeting or writing a note, and the listening screen shows the request in text while Syncra works on it, so users know they were understood.",
+    outcome:
+      "The result is a mobile app design with a smooth voice command flow, from sign up to a finished task, with responsive layouts and accessible screens ready for developers to build.",
+    // After 01 Challenge / 02 Approach / 03 Outcome (shown uncropped)
+    gallery: [
+      { src: "/images/projects/syncra-screens.webp", ratio: 4 / 3 },
+      { src: "/images/projects/syncra-closeup.webp", ratio: 4 / 3 },
+    ],
+    finalImage: { src: "/images/projects/syncra-rail.webp", ratio: 4 / 3 },
+  },
+  {
+    slug: "visioai-landing-page",
+    title: "VisioAI Landing Page",
+    type: "Landing Page & Web UI/UX",
+    tags: ["Landing Page", "AI", "UI/UX Design", "Figma"],
+    category: "Product Design",
+    cover: "/images/projects/visioai.webp",
+    coverRatio: 4 / 3,
+    summary: "A landing page for an AI consulting company that explains complex AI services in plain words and guides visitors to book a consultation.",
+    client: "VisioAI",
+    role: "UI/UX Designer",
+    services: "Landing Page Design",
+    year: "2025",
+    tools: "Figma",
+    challenge:
+      "VisioAI is an AI consulting company that needed a landing page to present its services online. AI consulting is hard to explain, and most business owners don't want to read about models and data pipelines. They want to know what VisioAI can do for their business and how to get started.",
+    solution:
+      "I designed the full landing page in Figma, starting with wireframes to agree the structure before any visual design. The hero leads with “Visionary Intelligence” and one clear Free Consultation button. Short sections then walk visitors through the services, from automation and AI chatbots to data analytics and AI strategy, the industries VisioAI serves and the numbers behind its work, all easy to scan. A warm orange gradient on a clean, light canvas gives the brand energy without feeling cold or technical.",
+    outcome:
+      "The result is a clean, modern landing page that explains AI consulting at a glance, with clear calls to action that guide visitors to get in touch. It was delivered as an organised Figma file, ready for development.",
+    // After 01 Challenge / 02 Approach / 03 Outcome (shown uncropped)
+    gallery: [
+      { src: "/images/projects/visioai-mockup-1.webp", ratio: 4 / 3 },
+      { src: "/images/projects/visioai-mockup-2.webp", ratio: 4 / 3 },
+    ],
+    finalImage: { src: "/images/projects/visioai-homepage.webp", ratio: 4 / 3 },
+  },
+  {
     slug: "power-station-pitch-deck",
     title: "Power Station Pitch Deck",
     type: "Pitch Deck",
