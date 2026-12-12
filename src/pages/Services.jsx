@@ -1,4 +1,4 @@
-import Button from "../components/Button.jsx";
+import Button, { GlowLayers } from "../components/Button.jsx";
 import Icon from "../components/Icons.jsx";
 import Mockup from "../components/Mockups.jsx";
 import Reveal from "../components/Reveal.jsx";
@@ -12,13 +12,14 @@ function DownloadButton({ variant = "primary", className = "" }) {
   const styles =
     variant === "light"
       ? "bg-white text-ink-950 hover:bg-blue-100"
-      : "bg-blue-600 text-white hover:bg-blue-700 shadow-[0_8px_30px_-8px_rgba(37,99,235,0.6)]";
+      : "btn-glow text-white";
   return (
     <a
       href={servicesGuide.href}
       download
       className={`group/btn inline-flex cursor-pointer items-center justify-center gap-2 rounded-full py-3 pr-5 pl-[18px] text-[15px] leading-[1.5] font-medium transition-all duration-300 ease-(--ease-premium) active:scale-[0.97] ${styles} ${className}`}
     >
+      {variant !== "light" && <GlowLayers />}
       <Icon name="download" className="size-5 transition-transform duration-300 group-hover/btn:translate-y-0.5" />
       Get the free guide (PDF)
     </a>
