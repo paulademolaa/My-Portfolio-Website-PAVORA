@@ -26,15 +26,6 @@ export const site = {
   },
 };
 
-// Upwork numbers shown on the Home, About and Contact pages.
-// Keep them in sync with your Upwork profile (last checked 23 Nov 2026).
-export const stats = [
-  { value: 4.9, decimals: 1, suffix: "/5", label: "Upwork rating" },
-  { value: 20, suffix: "+", label: "Total jobs done" },
-  { value: 81, suffix: "%", label: "Job Success Score" },
-  { value: 7, suffix: "+", label: "Years of experience" },
-];
-
 // "Insights from completed jobs" on Upwork — how many clients endorsed each
 // quality. Shown on the About page. Update the numbers from your Upwork profile.
 export const clientInsights = [
@@ -46,6 +37,17 @@ export const clientInsights = [
   { label: "Accountable for Outcomes", count: 3 },
   { label: "Professional", count: 3 },
   { label: "Solution Oriented", count: 2 },
+];
+
+// Upwork numbers shown on the Home, About and Contact pages.
+// Keep them in sync with your Upwork profile (last checked 12 Dec 2026).
+// "Client endorsements" adds up the clientInsights counts above, so it
+// updates by itself when you change those.
+export const stats = [
+  { value: 4.9, decimals: 1, suffix: "/5", label: "Upwork rating" },
+  { value: 20, suffix: "+", label: "Total jobs done" },
+  { value: clientInsights.reduce((sum, i) => sum + i.count, 0), label: "Client endorsements" },
+  { value: 7, suffix: "+", label: "Years of experience" },
 ];
 
 // Main navigation (used in the navbar, mobile menu and footer)
