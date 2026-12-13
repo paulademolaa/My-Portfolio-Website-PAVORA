@@ -4,7 +4,7 @@
 
 export const site = {
   // The live web address. Used for Google (sitemap, robots.txt) and link previews.
-  // When you connect your own domain, change it here AND in the 4 links in index.html.
+  // When you connect your own domain, change it here AND in index.html (the 4 links and the Google info block).
   url: "https://my-portfolio-website-pavora.vercel.app",
 
   name: "Paul Ademola",
