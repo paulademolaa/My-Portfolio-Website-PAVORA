@@ -43,15 +43,21 @@ export default function About() {
         </div>
         <h1 className="font-display text-[40px] leading-[1.1] font-bold tracking-[-0.02em] md:text-[64px]">
           <span className="line-mask" style={{ "--delay": "250ms" }}>
-            <span>It started with a problem</span>
+            <span>
+              Born from a gap <span className="text-slate-500">founders kept facing.</span>
+            </span>
           </span>
         </h1>
-        <Reveal delay={400} as="p" className="max-w-[720px] text-lg leading-[1.6] text-slate-400">
-          I'm Paul Ademola. I've designed logos and brands for 7+ years, and in 2024 I moved into web design
-          and development. Founders kept telling me the same thing: they had a great idea, but had to hire a
-          logo designer, a web designer and a developer, and nothing matched. So I started PAVORA to do all
-          three. Today I create your brand, design your website or app in Figma and build it in React, so
-          everything feels connected.
+        <Reveal delay={400} className="flex max-w-[640px] flex-col gap-4 text-lg leading-[1.6] text-slate-400">
+          <p className="text-white">PAVORA began with a simple observation.</p>
+          <p>
+            While designing logos and websites for founders, I kept hearing the same story. They had a great
+            idea, but had to hire a logo designer, a web designer and a developer, and nothing matched.
+          </p>
+          <p>
+            That gap became the foundation of PAVORA. Today I design your brand, your website and your app, then
+            build them, so everything feels like one.
+          </p>
         </Reveal>
       </section>
 
