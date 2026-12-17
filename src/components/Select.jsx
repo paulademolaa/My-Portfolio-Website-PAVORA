@@ -12,7 +12,7 @@ export default function Select({
   placeholder = "Select…",
   name,
   labelClassName = "font-medium leading-[1.6]",
-  fieldClassName = "rounded-xl bg-ink-900",
+  line = false, // true = underline-only field (Contact page)
 }) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
@@ -78,10 +78,14 @@ export default function Select({
         aria-labelledby={`${id}-label`}
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={onKeyDown}
-        className={`flex w-full cursor-pointer items-center justify-between gap-3 border ${fieldClassName} px-4 py-3.5 text-left leading-[1.6] transition-all duration-300 focus:outline-none ${
+        className={`flex w-full cursor-pointer items-center justify-between gap-3 text-left leading-[1.6] transition-all duration-300 focus:outline-none ${
+          line ? "border-b bg-transparent px-0 py-3" : "rounded-xl border bg-ink-900 px-4 py-3.5"
+        } ${
           open
-            ? "border-blue-500 ring-4 ring-blue-600/20"
-            : "border-ink-800 hover:border-slate-500/60 focus-visible:border-blue-500 focus-visible:ring-4 focus-visible:ring-blue-600/20"
+            ? `border-blue-500 ${line ? "" : "ring-4 ring-blue-600/20"}`
+            : `${line ? "border-ink-700" : "border-ink-700"} hover:border-slate-500/60 focus-visible:border-blue-500 ${
+                line ? "" : "focus-visible:ring-4 focus-visible:ring-blue-600/20"
+              }`
         }`}
       >
         <span className={value ? "text-white" : "text-slate-500"}>{value || placeholder}</span>
