@@ -7,6 +7,7 @@ import { serviceOptions } from "../data/content.js";
 import { openBooking } from "../assistant/calendly.js";
 import { site, stats } from "../data/site.js";
 import { useSeo } from "../components/Seo.jsx";
+import PageTitle from "../components/PageTitle.jsx";
 
 const inputClass =
   "w-full rounded-xl border border-ink-700 bg-ink-900 px-4 py-3.5 leading-[1.6] text-white placeholder:text-slate-500 transition-all duration-300 hover:border-slate-500/60 focus:border-blue-500 focus:ring-4 focus:ring-blue-600/20 focus:outline-none";
@@ -143,17 +144,12 @@ export default function Contact() {
     <section className="container-page grid gap-12 pt-[150px] pb-28 md:pt-[193px] lg:grid-cols-[520px_1fr] lg:gap-20 lg:pb-[120px]">
       {/* Left column */}
       <div className="flex flex-col gap-6">
-        <h1 className="font-display text-[40px] leading-[1.1] font-bold tracking-[-0.02em] md:text-[64px]">
-          <span className="line-mask" style={{ "--delay": "100ms" }}>
-            <span>Let's create</span>
-          </span>
-          <span className="line-mask" style={{ "--delay": "200ms" }}>
-            <span>something meaningful.</span>
-          </span>
-        </h1>
-        <Reveal delay={300} as="p" className="text-lg leading-[1.6] text-slate-400">
-          Tell me about your logo, website or pitch deck project and I'll get back to you. Prefer to talk? Book a free 30-min call.
-        </Reveal>
+        <PageTitle
+          label="Start a project"
+          white="Tell me what you're building."
+          grey="Let's make it real."
+          intro="Tell me about your logo, website or pitch deck project and I'll get back to you. Prefer to talk? Book a free 30-min call."
+        />
         <Reveal delay={400} className="flex flex-col gap-5 pt-4">
           <UpworkCard />
           <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">

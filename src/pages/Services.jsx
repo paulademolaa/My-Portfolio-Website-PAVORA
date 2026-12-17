@@ -1,4 +1,5 @@
 import Button, { GlowLayers } from "../components/Button.jsx";
+import PageTitle from "../components/PageTitle.jsx";
 import Icon from "../components/Icons.jsx";
 import Mockup from "../components/Mockups.jsx";
 import Reveal from "../components/Reveal.jsx";
@@ -35,19 +36,12 @@ export default function Services() {
       <div className="relative overflow-x-clip">
       <div className="pointer-events-none absolute top-24 left-[max(-160px,calc(50%-880px))] -z-10 h-[360px] w-[520px] animate-glow rounded-full bg-blue-600/40 blur-[140px]" />
       <section className="container-page relative pt-[150px] md:pt-[190px]">
-        <Reveal as="p" className="text-[13px] font-medium tracking-[0.1em] text-blue-400 uppercase">
-          Services
-        </Reveal>
-        <Reveal
-          as="h1"
-          delay={80}
-          className="mt-4 max-w-[860px] font-display text-[40px] leading-[1.1] font-medium tracking-[-0.02em] md:text-[64px]"
-        >
-          Everything your brand needs, from logo to launch.
-        </Reveal>
-        <Reveal as="p" delay={160} className="mt-5 max-w-[580px] text-lg leading-[1.6] text-slate-300">
-          PAVORA creates your logo and brand, designs your website or app in Figma, builds it, and makes the pitch deck to present it. For startup founders and growing businesses.
-        </Reveal>
+        <PageTitle
+          label="Services"
+          white="Everything your brand needs."
+          grey="From logo to launch."
+          intro="Brand identity, websites, apps and pitch decks, designed and built by one studio."
+        />
         <Reveal delay={240} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <DownloadButton className="w-full py-3.5 sm:w-auto sm:py-3" />
           <Button to="/contact" variant="secondary" className="w-full py-3.5 sm:w-auto sm:py-3">

@@ -8,6 +8,7 @@ import Testimonials from "../components/Testimonials.jsx";
 import { topics, upworkRating } from "../data/assistant.js";
 import { site } from "../data/site.js";
 import { useSeo } from "../components/Seo.jsx";
+import PageTitle from "../components/PageTitle.jsx";
 
 // FAQ questions come from src/data/assistant.js (any topic with a `faq`),
 // so the page and the assistant always say the same thing.
@@ -74,15 +75,12 @@ export default function Faq() {
     <>
       {/* Header */}
       <section className="mx-auto max-w-[1280px] px-5 pt-36 pb-12 md:px-10 md:pt-44">
-        <Reveal as="p" className="text-[13px] font-medium tracking-[0.1em] text-blue-400 uppercase">
-          FAQ & Assistant
-        </Reveal>
-        <Reveal as="h1" delay={80} className="mt-4 max-w-[820px] font-display text-[40px] leading-[1.1] font-medium tracking-[-0.02em] md:text-[64px]">
-          Everything you need to know before we work together.
-        </Reveal>
-        <Reveal as="p" delay={160} className="mt-6 max-w-[560px] text-lg leading-[1.6] text-slate-300">
-          Ask the assistant anything about services, tools, process or timelines, or browse the common questions below.
-        </Reveal>
+        <PageTitle
+          label="FAQ & Assistant"
+          white="Questions answered."
+          grey="Before we start."
+          intro="Ask the assistant anything about services, tools, process or timelines, or browse the common questions below."
+        />
       </section>
 
       {/* Assistant + rating */}
