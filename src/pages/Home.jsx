@@ -6,6 +6,7 @@ import WorkStack from "../components/WorkStack.jsx";
 import ServiceRow from "../components/ServiceRow.jsx";
 import Testimonials from "../components/Testimonials.jsx";
 import Mockup from "../components/Mockups.jsx";
+import HeroBackground from "../components/HeroBackground.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { Symbol } from "../components/Logo.jsx";
 import { projects } from "../data/projects.js";
@@ -17,8 +18,8 @@ import { useSeo } from "../components/Seo.jsx";
 function Hero() {
   return (
     <section className="relative overflow-hidden pt-[150px] pb-20 md:pt-[180px] lg:pb-[120px]">
-      {/* Background glow */}
-      <div className="pointer-events-none absolute top-[-40px] left-1/2 h-[520px] w-[900px] max-w-[160vw] -translate-x-1/2 animate-glow rounded-full bg-blue-600/20 blur-[160px]" />
+      {/* Background: grid, glow and drifting stars (src/components/HeroBackground.jsx) */}
+      <HeroBackground />
 
       <div className="container-page relative flex flex-col items-center text-center">
         {/* Location pill */}
@@ -37,10 +38,10 @@ function Hero() {
         {/* Big headline. Everything inside uses "em" so it scales with the font size. */}
         <h1 className="relative mt-8 font-display text-[54px] leading-[0.95] min-[360px]:text-[64px] font-bold tracking-[-0.04em] uppercase sm:text-[104px] lg:text-[160px]">
           <span className="line-mask" style={{ "--delay": "150ms" }}>
-            <span>Product</span>
+            <span>Creative</span>
           </span>
           <span className="line-mask" style={{ "--delay": "280ms" }}>
-            <span>Designer</span>
+            <span>Studio</span>
           </span>
 
           {/* Your photo — replace public/images/paul-ademola.jpg to change it */}
@@ -88,19 +89,19 @@ function Hero() {
 
         <Reveal delay={450}>
           <p className="mt-8 font-display text-[26px] leading-[1.2] font-medium tracking-[-0.01em] sm:text-[32px] lg:text-[40px]">
-            brand strategist &amp; web developer
+            for brands, websites &amp; apps
           </p>
         </Reveal>
         <Reveal delay={550}>
           <p className="mx-auto mt-8 max-w-[480px] leading-[1.6] text-slate-400">
-            I create your logo and brand, design your website or app in Figma, and build it into a fast
-            website, for startup founders and growing businesses worldwide.
+            PAVORA designs your logo and brand, your website or app in Figma, then builds it into a fast
+            website. One studio from first idea to launch, for startup founders and growing businesses worldwide.
           </p>
         </Reveal>
         <Reveal delay={650} className="mt-8 flex flex-wrap justify-center gap-2.5">
-          <Button to="/work">Explore My Work</Button>
+          <Button to="/work">Explore the Work</Button>
           <Button to="/contact" variant="secondary">
-            Let's Work Together
+            Start a Project
           </Button>
         </Reveal>
       </div>
@@ -212,7 +213,8 @@ function AboutTeaser() {
 
   return (
     <section className="container-page pt-28 lg:pt-40">
-      <Reveal className="relative flex flex-col items-center gap-7 overflow-hidden rounded-3xl border border-ink-800 bg-ink-900 px-5 pt-16 pb-12 text-center md:px-16 md:pt-24 md:pb-[72px]">
+      <Reveal className="relative isolate flex flex-col items-center gap-7 overflow-hidden rounded-3xl border border-ink-800 bg-ink-900 px-5 pt-16 pb-12 text-center md:px-16 md:pt-24 md:pb-[72px]">
+        <HeroBackground glow={false} edge="rgba(13,22,49,0.9)" className="-z-10" />
         <div className="pointer-events-none absolute -top-[180px] left-1/2 h-[300px] w-[700px] -translate-x-1/2 animate-glow rounded-full bg-blue-600 blur-[160px]" />
         <h2 className="relative font-display text-[40px] leading-[1.1] font-bold tracking-[-0.02em] md:text-[64px]">
           Beyond the pixels

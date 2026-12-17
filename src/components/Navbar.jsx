@@ -28,52 +28,44 @@ export default function Navbar() {
 
   return (
     <>
+      {/* Top bar: logo, tab-style links in the middle, button on the right (like Orenza) */}
       <header
-        className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ease-(--ease-premium) ${
-          scrolled
-            ? "border-b border-ink-800/80 bg-ink-950/75 backdrop-blur-xl"
-            : "border-b border-transparent"
+        className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-[18px] transition-colors duration-500 ease-(--ease-premium) ${
+          scrolled ? "border-ink-800/80 bg-ink-950/80" : "border-transparent bg-ink-950/40"
         }`}
       >
-        <nav
-          className={`container-page flex items-center justify-between transition-all duration-500 ${
-            scrolled ? "py-3.5" : "py-[18px] lg:py-6"
-          }`}
-        >
+        <nav className="mx-auto flex h-[70px] max-w-[1440px] items-center justify-between px-5 md:grid md:h-[78px] md:grid-cols-[1fr_auto_1fr] md:gap-4 md:px-6">
           <Logo />
 
-          {/* Desktop links */}
-          <ul className="hidden items-center gap-9 md:flex">
-            {navLinks.map((link) => (
+          {/* Desktop links, shown as tabs */}
+          <ul className="hidden items-center gap-[3px] rounded-[11px] border border-ink-800/70 bg-black/70 p-[3px] md:flex">
+            {[{ label: "Home", to: "/" }, ...navLinks].map((link) => (
               <li key={link.label}>
                 <NavLink
                   to={link.to}
                   end={link.to === "/"}
                   className={({ isActive }) =>
-                    `group relative py-1 text-sm leading-[1.5] font-medium transition-colors duration-300 hover:text-white ${
-                      isActive && !link.to.includes("#") ? "text-white" : "text-slate-400"
+                    `flex h-10 items-center rounded-[8px] px-4 text-[15px] leading-none font-medium tracking-[-0.01em] transition-colors duration-300 ease-(--ease-premium) lg:px-5 ${
+                      isActive && !link.to.includes("#")
+                        ? "bg-white text-ink-950"
+                        : "bg-ink-900 text-slate-300 hover:bg-ink-800 hover:text-white"
                     }`
                   }
                 >
-                  {({ isActive }) => (
-                    <>
-                      {link.label}
-                      <span
-                        className={`absolute -bottom-0.5 left-0 h-px w-full origin-left bg-blue-500 transition-transform duration-500 ease-(--ease-premium) ${
-                          isActive && !link.to.includes("#") ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"
-                        }`}
-                      />
-                    </>
-                  )}
+                  {link.label}
                 </NavLink>
               </li>
             ))}
           </ul>
 
-          <div className="hidden md:block">
-            <Button to="/contact" variant="secondary">
-              Let's talk
-            </Button>
+          <div className="hidden justify-self-end md:block">
+            <Link
+              to="/contact"
+              className="group flex h-[42px] items-center gap-2.5 rounded-[9px] bg-white pr-[18px] pl-4 text-[13px] font-semibold tracking-[0.04em] text-ink-950 uppercase transition-all duration-300 ease-(--ease-premium) hover:bg-blue-100 active:scale-[0.97]"
+            >
+              <span className="size-1.5 rounded-full bg-blue-600 transition-transform duration-300 group-hover:scale-150" />
+              Start a project
+            </Link>
           </div>
 
           {/* Mobile menu button */}

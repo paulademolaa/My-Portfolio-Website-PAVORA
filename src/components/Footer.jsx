@@ -1,9 +1,8 @@
 import { Link } from "react-router-dom";
-import { SYMBOL_PATHS, WORDMARK_PATHS } from "./Logo.jsx";
+import Logo, { SYMBOL_PATHS, WORDMARK_PATHS } from "./Logo.jsx";
 import Button from "./Button.jsx";
 import Icon from "./Icons.jsx";
 import Reveal, { useInView } from "./Reveal.jsx";
-import { services } from "../data/content.js";
 import { navLinks, site, socialLinks } from "../data/site.js";
 
 // Words that slide across the top of the footer — edit freely
@@ -24,16 +23,40 @@ export function SocialButton({ href, icon, label }) {
   );
 }
 
-function Column({ title, children }) {
+function Column({ title, children, className = "" }) {
   return (
-    <div className="flex flex-col gap-4">
-      <p className="text-[15px] font-medium text-blue-400">{title}</p>
-      <div className="flex flex-col gap-3">{children}</div>
+    <div className={`flex flex-col gap-4 ${className}`}>
+      <p className="text-xs font-medium tracking-[0.12em] text-slate-500 uppercase">{title}</p>
+      <div className="flex flex-col gap-2.5">{children}</div>
     </div>
   );
 }
 
 const linkClass = "w-fit leading-[1.5] text-slate-200 transition-all duration-300 hover:translate-x-1 hover:text-white";
+
+// The two big panels at the top of the footer card (Orenza style)
+function Panel({ to, word, text, className = "" }) {
+  return (
+    <Link
+      to={to}
+      className={`group relative flex min-h-[220px] flex-col justify-between gap-10 p-6 transition-colors duration-500 ease-(--ease-premium) hover:bg-ink-800/60 md:min-h-[320px] md:p-8 ${className}`}
+    >
+      <span className="font-display text-[56px] leading-[0.9] font-medium tracking-[-0.03em] text-slate-500 uppercase transition-colors duration-500 group-hover:text-white md:text-[96px]">
+        {word}
+      </span>
+      <span className="flex items-end justify-between gap-6">
+        <span className="max-w-[300px] leading-[1.6] text-slate-400">{text}</span>
+        <span className="relative grid size-12 shrink-0 place-items-center rounded-full border border-ink-700 transition-all duration-500 ease-(--ease-premium) group-hover:border-white group-hover:bg-white">
+          <span className="size-1.5 rounded-full bg-white transition-all duration-500 group-hover:opacity-0" />
+          <Icon
+            name="arrow-up-right"
+            className="absolute inset-0 m-auto size-5 text-ink-950 opacity-0 transition-all duration-500 group-hover:opacity-100"
+          />
+        </span>
+      </span>
+    </Link>
+  );
+}
 
 // Small PAVORA symbol used between the sliding words
 function Divider() {
@@ -81,107 +104,122 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="container-page relative">
-        {/* Call to action + link columns */}
-        <div className="grid grid-cols-2 gap-x-6 gap-y-12 lg:grid-cols-[1.5fr_1fr_1fr_0.8fr] lg:gap-10">
-          <Reveal className="col-span-2 flex max-w-[480px] flex-col gap-5 lg:col-span-1">
-            <p className="text-[15px] font-medium text-blue-400">Let’s talk</p>
-            <h2 className="font-display text-[30px] leading-[1.15] font-medium tracking-[-0.02em] md:text-[36px]">
-              Have something great in mind? Let’s make it happen.
-            </h2>
-            <p className="leading-[1.6] text-slate-400">Logo, brand, Figma design, website or pitch deck. Tell me what you need and let’s build it.</p>
-            {site.email && (
-              <a
-                href={`mailto:${site.email}`}
-                className="group flex w-fit items-center gap-2 text-lg font-medium text-white transition-colors hover:text-blue-400"
-              >
-                <Icon name="mail" className="size-5 text-blue-400" />
-                <span className="underline decoration-ink-700 underline-offset-4 transition-colors group-hover:decoration-blue-400">
-                  {site.email}
-                </span>
-              </a>
-            )}
-            <div className="flex flex-wrap gap-2.5">
-              <Button to="/contact">Start a Project</Button>
-              <Button href={site.links.upwork} variant="secondary" icon="arrow-up-right">
-                Hire Me on Upwork
-              </Button>
+      {/* Footer card (Orenza style) */}
+      <div className="px-3 pb-3 md:px-4 md:pb-4">
+        <div className="mx-auto max-w-[1440px] overflow-hidden rounded-[14px] border border-ink-800 bg-ink-900">
+          {/* Two big panels */}
+          <div className="grid border-b border-ink-800 md:grid-cols-2">
+            <Panel
+              to="/work"
+              word="Work"
+              text="A selection of brands, websites, apps and pitch decks."
+              className="border-b border-ink-800 md:border-r md:border-b-0"
+            />
+            <Panel to="/contact" word="Contact" text="Have a project in mind? Tell me what you're building." />
+          </div>
+
+          {/* Brand + link columns */}
+          <div className="grid gap-12 px-6 py-12 md:px-8 md:py-14 lg:grid-cols-[1fr_auto] lg:gap-16">
+            <Reveal className="flex max-w-[360px] flex-col gap-5">
+              <Logo />
+              <p className="font-display text-[24px] leading-[1.2] font-medium tracking-[-0.01em] text-white md:text-[28px]">
+                Designed with vision.
+                <br />
+                Built for impact.
+              </p>
+              <p className="text-sm leading-[1.6] text-slate-400">
+                An independent design studio for brand identity, websites, apps and pitch decks, designed and built by{" "}
+                {site.name}.
+              </p>
+            </Reveal>
+
+            <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-[auto_auto_minmax(0,320px)] sm:gap-x-14">
+              <Reveal delay={100}>
+                <Column title="Explore">
+                  {[{ label: "Home", to: "/" }, ...navLinks].map((link) => (
+                    <Link key={link.label} to={link.to} className={linkClass}>
+                      {link.label}
+                    </Link>
+                  ))}
+                </Column>
+              </Reveal>
+
+              <Reveal delay={180}>
+                <Column title="Social">
+                  {socialLinks.map((s) => (
+                    <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className={linkClass}>
+                      {s.label}
+                    </a>
+                  ))}
+                </Column>
+              </Reveal>
+
+              <Reveal delay={260} className="col-span-2 sm:col-span-1">
+                <Column title="Contact">
+                  {site.email && (
+                    <a
+                      href={`mailto:${site.email}`}
+                      className="w-fit font-display text-xl font-medium break-all text-white transition-colors hover:text-blue-400 md:text-[22px]"
+                    >
+                      {site.email}
+                    </a>
+                  )}
+                  <p className="mt-3 text-sm leading-[1.6] text-slate-400">
+                    Logo, brand, Figma design, website or pitch deck. Tell me what you need.
+                  </p>
+                  <div className="mt-2 flex flex-wrap gap-2.5">
+                    <Button to="/contact">Start a Project</Button>
+                    <Button href={site.links.upwork} variant="secondary" icon="arrow-up-right">
+                      Hire Me on Upwork
+                    </Button>
+                  </div>
+                </Column>
+              </Reveal>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={100}>
-            <Column title="Sitemap">
-              {[{ label: "Home", to: "/" }, ...navLinks].map((link) => (
-                <Link key={link.label} to={link.to} className={linkClass}>
-                  {link.label}
-                </Link>
-              ))}
-            </Column>
-          </Reveal>
+          {/* Bottom bar */}
+          <div className="flex flex-col gap-4 border-t border-ink-800 px-6 py-5 md:flex-row md:items-center md:justify-between md:px-8">
+            <p className="text-sm text-slate-500">
+              © {new Date().getFullYear()} {site.brand} by {site.name}. All rights reserved.
+            </p>
+            <button
+              type="button"
+              onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+              className="group flex w-fit cursor-pointer items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white"
+            >
+              Back to top
+              <Icon name="arrow-up" className="size-4 transition-transform duration-300 group-hover:-translate-y-1" />
+            </button>
+          </div>
 
-          <Reveal delay={180}>
-            <Column title="Services">
-              {services.map((s) => (
-                <Link key={s.title} to="/services" className={linkClass}>
-                  {s.title}
-                </Link>
-              ))}
-            </Column>
-          </Reveal>
-
-          <Reveal delay={260}>
-            <Column title="Social">
-              {socialLinks.map((s) => (
-                <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className={linkClass}>
-                  {s.label}
-                </a>
-              ))}
-            </Column>
-          </Reveal>
-        </div>
-
-        {/* Giant outline logo that draws itself */}
-        <div
-          ref={logoRef}
-          className={`mt-20 flex items-end gap-[4%] md:mt-28 ${logoVisible ? "is-visible" : ""}`}
-          aria-hidden="true"
-        >
-          <svg viewBox="-1 -1 134 162" className="draw-path h-auto w-[17%] shrink-0" fill="none">
-            {SYMBOL_PATHS.map((d) => (
-              <path key={d} d={d} pathLength="900" fill="#0B1226" stroke="#2563EB" strokeOpacity="0.7" strokeWidth="1" />
-            ))}
-          </svg>
-          <svg viewBox="-2 -2 572 104" className="draw-path h-auto flex-1" fill="none">
-            {WORDMARK_PATHS.map((d) => (
-              <path
-                key={d}
-                d={d}
-                pathLength="900"
-                fill="#0B1226"
-                fillRule="evenodd"
-                stroke="#2563EB"
-                strokeOpacity="0.7"
-                strokeWidth="1"
-                vectorEffect="non-scaling-stroke"
-              />
-            ))}
-          </svg>
-        </div>
-
-        {/* Bottom bar */}
-        <div className="mt-10 flex flex-col gap-4 border-t border-ink-800 py-6 md:flex-row md:items-center md:justify-between">
-          <p className="text-sm text-slate-500">
-            © {new Date().getFullYear()} {site.brand} by {site.name}
-          </p>
-          <p className="text-sm text-slate-400">{site.tagline}</p>
-          <button
-            type="button"
-            onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-            className="group flex w-fit cursor-pointer items-center gap-2 text-sm text-slate-400 transition-colors hover:text-white"
+          {/* Giant outline logo that draws itself */}
+          <div
+            ref={logoRef}
+            className={`flex items-end gap-[4%] px-6 pt-6 pb-8 md:px-8 md:pb-10 ${logoVisible ? "is-visible" : ""}`}
+            aria-hidden="true"
           >
-            Back to top
-            <Icon name="arrow-up" className="size-4 transition-transform duration-300 group-hover:-translate-y-1" />
-          </button>
+            <svg viewBox="-1 -1 134 162" className="draw-path h-auto w-[17%] shrink-0" fill="none">
+              {SYMBOL_PATHS.map((d) => (
+                <path key={d} d={d} pathLength="900" fill="#0B1226" stroke="#2563EB" strokeOpacity="0.7" strokeWidth="1" />
+              ))}
+            </svg>
+            <svg viewBox="-2 -2 572 104" className="draw-path h-auto flex-1" fill="none">
+              {WORDMARK_PATHS.map((d) => (
+                <path
+                  key={d}
+                  d={d}
+                  pathLength="900"
+                  fill="#0B1226"
+                  fillRule="evenodd"
+                  stroke="#2563EB"
+                  strokeOpacity="0.7"
+                  strokeWidth="1"
+                  vectorEffect="non-scaling-stroke"
+                />
+              ))}
+            </svg>
+          </div>
         </div>
       </div>
     </footer>
