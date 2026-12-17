@@ -8,7 +8,7 @@ import Testimonials from "../components/Testimonials.jsx";
 import { topics, upworkRating } from "../data/assistant.js";
 import { site } from "../data/site.js";
 import { useSeo } from "../components/Seo.jsx";
-import PageTitle from "../components/PageTitle.jsx";
+import PageTitle, { Eyebrow, sectionHeading } from "../components/PageTitle.jsx";
 
 // FAQ questions come from src/data/assistant.js (any topic with a `faq`),
 // so the page and the assistant always say the same thing.
@@ -118,8 +118,11 @@ export default function Faq() {
 
       {/* Questions */}
       <section className="mx-auto max-w-[1280px] px-5 py-24 md:px-10 md:py-32">
-        <Reveal as="h2" className="font-display text-[32px] leading-[1.2] font-medium tracking-[-0.01em] md:text-[40px]">
-          Frequently asked questions
+        <Reveal className="flex flex-col items-start gap-4">
+          <Eyebrow>FAQ</Eyebrow>
+          <h2 className={sectionHeading}>
+            Frequently asked <span className="text-slate-500">questions</span>
+          </h2>
         </Reveal>
 
         <div className="mt-10 grid gap-8 lg:grid-cols-[260px_1fr]">
@@ -166,8 +169,8 @@ export default function Faq() {
             <SymbolHairline className="h-full w-auto animate-float-slow" />
           </div>
           {/* Tablet: heading and buttons centred; desktop: side by side */}
-          <h2 className="relative max-w-[560px] font-display text-[28px] leading-[1.2] font-medium md:text-[36px]">
-            Still have a question? Book a free call or send Paul a message.
+          <h2 className="relative max-w-[560px] font-display text-[28px] leading-[1.15] font-bold tracking-[-0.02em] md:text-[36px]">
+            Still have a question? <span className="text-blue-200">Book a free call or send Paul a message.</span>
           </h2>
           {/* Buttons always side by side (a little more compact on phones) */}
           <div className="relative flex shrink-0 flex-nowrap gap-2.5 sm:gap-3 md:justify-center">

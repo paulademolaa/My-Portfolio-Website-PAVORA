@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { clientInsights, site, stats } from "../data/site.js";
 import { useInView } from "./Reveal.jsx";
+import { Eyebrow, sectionHeading } from "./PageTitle.jsx";
 
 // Returns how far an element has moved through the screen while scrolling:
 // 0 when its top touches the bottom of the screen, 1 when its top reaches
@@ -276,11 +277,8 @@ export function ClientInsights() {
     <div ref={ref} className="flex flex-col gap-12 md:gap-14">
       <div className="grid items-end gap-6 lg:grid-cols-[1fr_360px] lg:gap-16">
         <div className="flex flex-col items-start gap-5">
-          <span className="flex items-center gap-2.5 text-xs font-medium tracking-[0.14em] text-slate-400 uppercase">
-            <span className="size-1.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.9)]" />
-            Insights from completed jobs
-          </span>
-          <h2 className="font-display text-[40px] leading-[1.05] font-bold tracking-[-0.03em] md:text-[56px] lg:text-[64px]">
+          <Eyebrow>Insights from completed jobs</Eyebrow>
+          <h2 className={sectionHeading}>
             What clients say <span className="text-slate-500">I’m like</span>
           </h2>
         </div>

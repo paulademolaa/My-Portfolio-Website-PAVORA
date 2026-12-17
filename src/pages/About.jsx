@@ -2,7 +2,7 @@ import { StatCards, ToolGrid, ProcessCards, ClientInsights } from "../components
 import Reveal from "../components/Reveal.jsx";
 import { whatIDo, tools, process, experience } from "../data/content.js";
 import { useSeo } from "../components/Seo.jsx";
-import { Eyebrow, pageHeading } from "../components/PageTitle.jsx";
+import { Eyebrow, pageHeading, sectionHeading } from "../components/PageTitle.jsx";
 
 function ListColumn({ title, items, delay = 0 }) {
   return (
@@ -76,8 +76,11 @@ export default function About() {
       {/* What I do */}
       <section className="container-page pt-24 lg:pt-[120px]">
         <div className="grid gap-10 md:grid-cols-[360px_1fr] md:gap-16">
-          <Reveal as="h2" className="font-display text-[32px] leading-[1.2] font-medium md:text-[40px]">
-            What I do
+          <Reveal className="flex flex-col items-start gap-4">
+            <Eyebrow>Skills</Eyebrow>
+            <h2 className={sectionHeading}>
+              What <span className="text-slate-500">I do</span>
+            </h2>
           </Reveal>
           <ListColumn items={whatIDo} />
         </div>
@@ -85,9 +88,12 @@ export default function About() {
 
       {/* Tools — tiles spin in 3D when you hover them */}
       <section className="container-page flex flex-col gap-10 pt-24 lg:pt-[120px]">
-        <div className="flex flex-col gap-3 text-center">
-          <Reveal as="h2" className="font-display text-[32px] leading-[1.2] font-medium md:text-[40px]">
-            Tools I work with
+        <div className="flex flex-col items-center gap-4 text-center">
+          <Reveal className="flex flex-col items-center gap-4">
+            <Eyebrow>Toolkit</Eyebrow>
+            <h2 className={sectionHeading}>
+              Tools I <span className="text-slate-500">work with</span>
+            </h2>
           </Reveal>
           <Reveal delay={100} as="p" className="mx-auto max-w-[520px] leading-[1.6] text-slate-400">
             The software behind every project, from the first wireframe to the shipped build.
@@ -101,8 +107,11 @@ export default function About() {
         <ProcessCards
           steps={process}
           heading={
-            <div className="flex flex-col gap-3 text-center">
-              <h2 className="font-display text-[32px] leading-[1.2] font-medium md:text-[40px]">How I work</h2>
+            <div className="flex flex-col items-center gap-4 text-center">
+              <Eyebrow>Process</Eyebrow>
+              <h2 className={sectionHeading}>
+                How <span className="text-slate-500">I work</span>
+              </h2>
               <p className="mx-auto max-w-[520px] leading-[1.6] text-slate-400">
                 Four steps that keep every project clear, on time and built to last.
               </p>
@@ -113,8 +122,11 @@ export default function About() {
 
       {/* Experience */}
       <section className="container-page flex flex-col gap-6 pt-24 lg:pt-[120px]">
-        <Reveal as="h2" className="font-display text-2xl leading-[1.3] font-medium">
-          Experience
+        <Reveal className="flex flex-col items-start gap-4">
+          <Eyebrow>Career</Eyebrow>
+          <h2 className={sectionHeading}>
+            Work <span className="text-slate-500">experience</span>
+          </h2>
         </Reveal>
         <div>
           {experience.map((job, i) => (

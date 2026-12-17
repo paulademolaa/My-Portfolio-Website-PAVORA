@@ -28,6 +28,10 @@ export function TwoTone({ white, grey, children }) {
   );
 }
 
+// Section headings further down a page: same look, a step smaller.
+export const sectionHeading =
+  "font-display text-[32px] leading-[1.1] font-bold tracking-[-0.025em] md:text-[48px]";
+
 export const pageHeading =
   "font-display text-[40px] leading-[1.05] font-bold tracking-[-0.03em] md:text-[64px]";
 

@@ -245,8 +245,8 @@ export default function Project() {
       {nextProjects.length > 0 && (
         <section className="pt-12 pb-28 md:pt-20 md:pb-40">
           <div className="mb-8 flex items-end justify-between gap-6 md:mb-10">
-            <Reveal as="h2" className="font-display text-[40px] leading-[1] font-medium tracking-[-0.03em] md:text-[64px]">
-              Next project
+            <Reveal as="h2" className="font-display text-[40px] leading-[1] font-bold tracking-[-0.03em] md:text-[64px]">
+              Next <span className="text-slate-500">project</span>
             </Reveal>
             <Reveal delay={100}>
               <Link

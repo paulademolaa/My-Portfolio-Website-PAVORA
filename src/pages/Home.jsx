@@ -13,6 +13,7 @@ import { projects } from "../data/projects.js";
 import { services } from "../data/content.js";
 import { site } from "../data/site.js";
 import { useSeo } from "../components/Seo.jsx";
+import { Eyebrow, pageHeading } from "../components/PageTitle.jsx";
 
 /* ---------------- Hero ---------------- */
 function Hero() {
@@ -126,7 +127,9 @@ function SelectedWorks() {
   return (
     <section id="work" className="container-page flex flex-col gap-14 pt-24 lg:pt-[120px]">
       <SectionTitle
-        title="Selected Works"
+        label="Portfolio"
+        title="Selected"
+        grey="works"
         count={String(projects.length).padStart(2, "0")}
         intro="Recent brand identities, website and app designs, developed websites and pitch decks."
       />
@@ -176,7 +179,9 @@ function Services() {
   return (
     <section id="services" className="container-page flex scroll-mt-24 flex-col gap-14 pt-28 lg:pt-40">
       <SectionTitle
+        label="Services"
         title="Services"
+        grey="from logo to launch"
         intro="Logo and brand identity, flyers and ads, Figma design, website development and pitch decks. Everything your brand needs to launch."
       />
       {/* The services as one connected process — the line draws itself as you scroll */}
@@ -216,8 +221,9 @@ function AboutTeaser() {
       <Reveal className="relative isolate flex flex-col items-center gap-7 overflow-hidden rounded-3xl border border-ink-800 bg-ink-900 px-5 pt-16 pb-12 text-center md:px-16 md:pt-24 md:pb-[72px]">
         <HeroBackground glow={false} edge="rgba(13,22,49,0.9)" className="-z-10" />
         <div className="pointer-events-none absolute -top-[180px] left-1/2 h-[300px] w-[700px] -translate-x-1/2 animate-glow rounded-full bg-blue-600 blur-[160px]" />
-        <h2 className="relative font-display text-[40px] leading-[1.1] font-bold tracking-[-0.02em] md:text-[64px]">
-          Beyond the pixels
+        <Eyebrow className="relative">About</Eyebrow>
+        <h2 className={`relative ${pageHeading}`}>
+          Beyond <span className="text-slate-500">the pixels</span>
         </h2>
         <p className="relative max-w-[500px] leading-[1.6] text-slate-400">
           I'm Paul, the founder of PAVORA. I've designed logos and brands for 7+ years and websites since
