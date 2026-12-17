@@ -94,8 +94,8 @@ function Hero() {
         </Reveal>
         <Reveal delay={550}>
           <p className="mx-auto mt-8 max-w-[480px] leading-[1.6] text-slate-400">
-            PAVORA designs your logo and brand, your website or app in Figma, then builds it into a fast
-            website. One studio from first idea to launch, for startup founders and growing businesses worldwide.
+            An independent design studio crafting brands, websites and apps for startups and growing
+            businesses ready to stand out online.
           </p>
         </Reveal>
         <Reveal delay={650} className="mt-8 flex flex-wrap justify-center gap-2.5">
