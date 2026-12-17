@@ -263,49 +263,64 @@ function TiltIn({ children, rotate, delay }) {
 }
 
 /* ------------------------------------------------------------------
-   4) Client insights — bars fill one after another when scrolled into view
-   (numbers come from clientInsights in src/data/site.js)
+   4) Client insights, laid out like Vesper's "Capabilities" list.
+   Each row has a glowing blue line on top: the longer the line, the more
+   clients endorsed that quality. Lines grow one after another when the
+   list scrolls into view. (Numbers come from clientInsights in src/data/site.js)
 ------------------------------------------------------------------- */
 export function ClientInsights() {
-  const [ref, visible] = useInView({ threshold: 0.25 });
+  const [ref, visible] = useInView({ threshold: 0.15 });
   const max = Math.max(...clientInsights.map((i) => i.count));
 
   return (
-    <div ref={ref} className="grid gap-10 rounded-3xl border border-ink-800 bg-ink-900 p-6 md:p-10 lg:grid-cols-[320px_1fr] lg:gap-16">
-      <div className="flex flex-col items-start gap-4">
-        <span className="rounded-full bg-upwork/15 px-3 py-1.5 text-[13px] font-medium text-[#4ade80]">Insights from completed jobs</span>
-        <h2 className="font-display text-[32px] leading-[1.2] font-medium md:text-[40px]">What clients say I’m like</h2>
-        <p className="leading-[1.6] text-slate-400">
-          The qualities clients endorsed most after working with me on Upwork.
-        </p>
-        <a
-          href={site.links.upwork}
-          target="_blank"
-          rel="noreferrer"
-          className="mt-2 text-[15px] font-medium text-white underline-offset-4 transition-colors hover:text-blue-400 hover:underline"
-        >
-          See my Upwork profile ↗
-        </a>
+    <div ref={ref} className="flex flex-col gap-12 md:gap-14">
+      <div className="grid items-end gap-6 lg:grid-cols-[1fr_360px] lg:gap-16">
+        <div className="flex flex-col items-start gap-5">
+          <span className="flex items-center gap-2.5 text-xs font-medium tracking-[0.14em] text-slate-400 uppercase">
+            <span className="size-1.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.9)]" />
+            Insights from completed jobs
+          </span>
+          <h2 className="font-display text-[40px] leading-[1.05] font-bold tracking-[-0.03em] md:text-[56px] lg:text-[64px]">
+            What clients say <span className="text-slate-500">I’m like</span>
+          </h2>
+        </div>
+        <div className="flex flex-col items-start gap-3">
+          <p className="leading-[1.6] text-slate-400">The qualities clients endorsed most after working with me on Upwork.</p>
+          <a
+            href={site.links.upwork}
+            target="_blank"
+            rel="noreferrer"
+            className="text-[15px] font-medium text-white underline-offset-4 transition-colors hover:text-blue-400 hover:underline"
+          >
+            See my Upwork profile ↗
+          </a>
+        </div>
       </div>
 
-      <ul className="flex flex-col gap-4">
+      <ul className="flex flex-col">
         {clientInsights.map((item, i) => (
-          <li key={item.label} className="group flex flex-col gap-2">
-            <span className="flex items-baseline justify-between gap-4">
-              <span className="font-medium transition-colors group-hover:text-blue-400">{item.label}</span>
-              <span className="text-sm text-slate-400">
-                <span className="font-display text-lg font-bold text-white">{item.count}</span> clients
+          <li key={item.label} className="group relative border-t border-ink-800 py-6 md:py-7">
+            {/* Glowing line: its length shows how many clients picked this quality */}
+            <span
+              aria-hidden="true"
+              className="absolute -top-px left-0 h-[2px] origin-left rounded-full bg-gradient-to-r from-blue-600 to-blue-400 shadow-[0_0_14px_rgba(59,130,246,0.85)] transition-transform duration-[1200ms] ease-(--ease-premium)"
+              style={{
+                width: `${(item.count / max) * 40}%`,
+                transform: `scaleX(${visible ? 1 : 0})`,
+                transitionDelay: `${i * 90}ms`,
+              }}
+            />
+            <span className="flex items-center justify-between gap-6">
+              <span className="flex items-baseline gap-4 md:gap-6">
+                <span className="w-6 shrink-0 text-xs font-medium text-blue-400">{String(i + 1).padStart(2, "0")}</span>
+                <span className="font-display text-[22px] leading-[1.2] font-bold tracking-[-0.02em] transition-transform duration-500 ease-(--ease-premium) group-hover:translate-x-2 md:text-[32px]">
+                  {item.label}
+                </span>
               </span>
-            </span>
-            <span className="h-2 overflow-hidden rounded-full bg-ink-800">
-              <span
-                className="block h-full origin-left rounded-full bg-gradient-to-r from-blue-600 to-blue-400 transition-transform duration-[1200ms] ease-(--ease-premium)"
-                style={{
-                  width: `${(item.count / max) * 100}%`,
-                  transform: `scaleX(${visible ? 1 : 0})`,
-                  transitionDelay: `${i * 90}ms`,
-                }}
-              />
+              <span className="shrink-0 text-sm text-slate-400">
+                <span className="font-display text-2xl font-bold text-white md:text-[32px]">{item.count}</span>{" "}
+                {item.count === 1 ? "client" : "clients"}
+              </span>
             </span>
           </li>
         ))}
