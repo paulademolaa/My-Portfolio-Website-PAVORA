@@ -84,8 +84,8 @@ function UpworkCard() {
           Hire with confidence
         </span>
       </div>
-      <h2 className="font-display text-[32px] leading-[1.2] font-medium tracking-[-0.01em] md:text-[40px]">
-        Prefer Upwork? Hire me there.
+      <h2 className="font-display text-[32px] leading-[1.1] font-bold tracking-[-0.025em] md:text-[40px]">
+        Prefer Upwork? <span className="text-white/70">Hire me there.</span>
       </h2>
       <p className="leading-[1.6]">
         Start a contract with Upwork’s payment protection and read verified client reviews.

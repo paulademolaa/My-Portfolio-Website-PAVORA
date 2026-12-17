@@ -1,5 +1,5 @@
 import Button, { GlowLayers } from "../components/Button.jsx";
-import PageTitle from "../components/PageTitle.jsx";
+import PageTitle, { Eyebrow, sectionHeading } from "../components/PageTitle.jsx";
 import Icon from "../components/Icons.jsx";
 import Mockup from "../components/Mockups.jsx";
 import Reveal from "../components/Reveal.jsx";
@@ -81,8 +81,11 @@ export default function Services() {
         <ProcessCards
           steps={phases}
           heading={
-            <div className="flex flex-col gap-3 text-center">
-              <h2 className="font-display text-[32px] leading-[1.2] font-medium md:text-[40px]">How it works</h2>
+            <div className="flex flex-col items-center gap-4 text-center">
+              <Eyebrow>Process</Eyebrow>
+              <h2 className={sectionHeading}>
+                How it <span className="text-slate-500">works</span>
+              </h2>
               <p className="mx-auto max-w-[520px] leading-[1.6] text-slate-400">
                 Every project starts with the logo. You can stop after any phase.
               </p>
@@ -98,7 +101,9 @@ export default function Services() {
             <SymbolHairline className="h-full w-auto animate-float-slow" />
           </div>
           <div className="relative max-w-[560px]">
-            <h2 className="font-display text-[28px] leading-[1.2] font-medium md:text-[36px]">Want the full picture?</h2>
+            <h2 className="font-display text-[28px] leading-[1.15] font-bold tracking-[-0.02em] md:text-[36px]">
+              Want the <span className="text-blue-200">full picture?</span>
+            </h2>
             <p className="mt-3 leading-[1.6] text-blue-100">
               Download the free guide to see every service step by step, the tools we use and what you get at each phase.
             </p>
