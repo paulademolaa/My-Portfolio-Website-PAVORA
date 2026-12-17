@@ -1,6 +1,7 @@
 import { Link, useLocation, useParams } from "react-router-dom";
 import Icon from "../components/Icons.jsx";
 import { GlowLayers } from "../components/Button.jsx";
+import { Eyebrow } from "../components/PageTitle.jsx";
 import Reveal from "../components/Reveal.jsx";
 import NotFound from "./NotFound.jsx";
 import DeckViewer from "../components/DeckViewer.jsx";
@@ -148,11 +149,11 @@ export default function Project() {
           </Link>
         </Reveal>
 
-        <Reveal as="p" delay={60} className={`${label} mt-8 text-blue-400`}>
-          {project.type}
+        <Reveal delay={60} className="mt-8">
+          <Eyebrow>{project.type}</Eyebrow>
         </Reveal>
 
-        <h1 className="mt-5 font-display text-[44px] leading-[1] font-medium tracking-[-0.035em] sm:text-[64px] md:text-[96px]">
+        <h1 className="mt-5 font-display text-[44px] leading-[1] font-bold tracking-[-0.035em] sm:text-[64px] md:text-[96px]">
           <span className="line-mask" style={{ "--delay": "120ms" }}>
             <span>{project.title}</span>
           </span>

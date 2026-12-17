@@ -1,5 +1,5 @@
 import { useState } from "react";
-import SectionTitle from "../components/SectionTitle.jsx";
+import PageTitle from "../components/PageTitle.jsx";
 import WorkStack from "../components/WorkStack.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { projects } from "../data/projects.js";
@@ -22,9 +22,10 @@ export default function Work() {
 
   return (
     <div className="container-page pt-[150px] pb-28 md:pt-[190px] lg:pb-40">
-      <SectionTitle
-        as="h1"
-        title="All Works"
+      <PageTitle
+        label="Selected work"
+        white="Brands, sites and apps."
+        grey="Built to stand out."
         count={String(projects.length).padStart(2, "0")}
         intro="Brand identities, website and app designs in Figma, developed websites and pitch decks for clients worldwide."
       />

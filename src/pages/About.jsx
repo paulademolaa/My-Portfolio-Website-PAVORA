@@ -2,6 +2,7 @@ import { StatCards, ToolGrid, ProcessCards, ClientInsights } from "../components
 import Reveal from "../components/Reveal.jsx";
 import { whatIDo, tools, process, experience } from "../data/content.js";
 import { useSeo } from "../components/Seo.jsx";
+import { Eyebrow, pageHeading } from "../components/PageTitle.jsx";
 
 function ListColumn({ title, items, delay = 0 }) {
   return (
@@ -41,7 +42,8 @@ export default function About() {
         <div className="pop-in h-[200px] w-40 overflow-hidden rounded-2xl" style={{ "--delay": "100ms" }}>
           <img src="/images/paul-ademola.jpg" alt="Paul Ademola" className="size-full object-cover" />
         </div>
-        <h1 className="font-display text-[40px] leading-[1.1] font-bold tracking-[-0.02em] md:text-[64px]">
+        <Eyebrow>The story</Eyebrow>
+        <h1 className={`max-w-[920px] ${pageHeading}`}>
           <span className="line-mask" style={{ "--delay": "250ms" }}>
             <span>
               Born from a gap <span className="text-slate-500">founders kept facing.</span>
