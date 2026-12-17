@@ -1,73 +1,44 @@
 import { useState } from "react";
-import Button from "../components/Button.jsx";
 import Icon from "../components/Icons.jsx";
 import Reveal from "../components/Reveal.jsx";
 import Select from "../components/Select.jsx";
 import { serviceOptions } from "../data/content.js";
 import { openBooking } from "../assistant/calendly.js";
-import { site, stats } from "../data/site.js";
+import { site, socialLinks, stats } from "../data/site.js";
 import { useSeo } from "../components/Seo.jsx";
-import PageTitle from "../components/PageTitle.jsx";
+import { Eyebrow, sectionHeading } from "../components/PageTitle.jsx";
+import HeroBackground from "../components/HeroBackground.jsx";
 
+// Form fields: filled dark boxes with small capital labels (Orenza style)
 const inputClass =
-  "w-full rounded-xl border border-ink-700 bg-ink-900 px-4 py-3.5 leading-[1.6] text-white placeholder:text-slate-500 transition-all duration-300 hover:border-slate-500/60 focus:border-blue-500 focus:ring-4 focus:ring-blue-600/20 focus:outline-none";
+  "w-full rounded-[10px] border border-ink-800 bg-ink-950 px-4 py-3.5 leading-[1.6] text-white placeholder:text-slate-500 transition-all duration-300 hover:border-slate-500/60 focus:border-blue-500 focus:ring-4 focus:ring-blue-600/20 focus:outline-none";
+const labelClass = "text-xs leading-[1.4] font-medium tracking-[0.12em] text-slate-400 uppercase";
 
-function Field({ label, id, children }) {
+function Field({ label, id, children, className = "" }) {
   return (
-    <label htmlFor={id} className="flex flex-1 cursor-pointer flex-col gap-2">
-      <span className="font-medium leading-[1.6]">{label}</span>
+    <label htmlFor={id} className={`flex flex-1 cursor-pointer flex-col gap-2 ${className}`}>
+      <span className={labelClass}>{label}</span>
       {children}
     </label>
   );
 }
 
-// Google "G" (the email address is a Gmail account)
-function GoogleMark() {
+// One block in the left info column: dot label, then content, with a line underneath
+function InfoBlock({ label, children }) {
   return (
-    <svg viewBox="0 0 48 48" className="size-7" aria-hidden="true">
-      <path fill="#FFC107" d="M43.6 20.1H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 13 4 4 13 4 24s9 20 20 20 20-9 20-20c0-1.3-.1-2.6-.4-3.9z" />
-      <path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 8 3l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z" />
-      <path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z" />
-      <path fill="#1976D2" d="M43.6 20.1H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.6-.4-3.9z" />
-    </svg>
+    <div className="flex flex-col gap-3 border-b border-ink-800 pb-7">
+      <Eyebrow>{label}</Eyebrow>
+      {children}
+    </div>
   );
 }
 
-// Little calendar page: blue header with rings, "30" for the 30-min call
-function CalendarMark() {
-  return (
-    <svg viewBox="0 0 48 48" className="size-8" aria-hidden="true">
-      <rect x="5" y="9" width="38" height="34" rx="7" fill="#fff" stroke="#DBEAFE" strokeWidth="1.5" />
-      <path d="M5 16a7 7 0 0 1 7-7h24a7 7 0 0 1 7 7v3H5z" fill="#2563EB" />
-      <rect x="14" y="5" width="4" height="9" rx="2" fill="#0D1631" />
-      <rect x="30" y="5" width="4" height="9" rx="2" fill="#0D1631" />
-      <text x="24" y="37" textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight="700" fontSize="15" fill="#0D1631">30</text>
-    </svg>
-  );
-}
-
-// Card for the call / email options
-function ContactCard({ icon, title, text, href, onClick }) {
-  const inner = (
-    <>
-      <span className="grid size-14 shrink-0 place-items-center rounded-[16px] bg-white shadow-[0_8px_24px_-10px_rgba(37,99,235,0.6)] transition-transform duration-500 ease-(--ease-premium) group-hover:-rotate-6 group-hover:scale-105">
-        {icon}
-      </span>
-      <span className="flex min-w-0 flex-1 flex-col gap-1 text-left">
-        <span className="font-display text-lg leading-[1.3] font-medium text-white">{title}</span>
-        <span className="truncate text-[14px] text-slate-400 max-[359px]:text-[12.5px]">{text}</span>
-      </span>
-      {(href || onClick) && (
-        <Icon name="arrow-up-right" className="size-5 shrink-0 text-slate-500 max-[359px]:hidden transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-blue-400" />
-      )}
-    </>
-  );
-  const cls =
-    "group flex w-full min-w-0 items-center gap-4 rounded-[20px] border border-ink-800 bg-ink-900 p-4 max-[359px]:gap-3 transition-all duration-500 ease-(--ease-premium) hover:-translate-y-1 hover:border-blue-600/60 hover:shadow-[0_16px_40px_-20px_rgba(37,99,235,0.7)]";
-  if (href) return <a href={href} className={cls}>{inner}</a>;
-  if (onClick) return <button type="button" onClick={onClick} className={`${cls} cursor-pointer`}>{inner}</button>;
-  return <div className={cls}>{inner}</div>;
-}
+// Places in the "Where I work" section (Vesper style)
+const places = [
+  { name: "Lagos, Nigeria", meta: "WAT, UTC+1", text: "Home studio for brand, design and development." },
+  { name: "Remote", meta: "Worldwide", text: "Working with clients in the US, Europe and Africa." },
+  { name: "On video", meta: "Free 30-min call", text: "Talk through your idea, timeline and next steps." },
+];
 
 // Green "Hire me on Upwork" card
 function UpworkCard() {
@@ -119,7 +90,7 @@ function UpworkCard() {
 
 export default function Contact() {
   useSeo({ title: "Contact", description: "Start a project with Paul Ademola. Book a free call or send your project details, and get a clear plan for your brand, website or app." });
-  const [form, setForm] = useState({ name: "", email: "", service: "", details: "" });
+  const [form, setForm] = useState({ name: "", email: "", company: "", service: "", details: "" });
   const [sent, setSent] = useState(false);
 
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -134,87 +105,183 @@ export default function Contact() {
     }
     const subject = encodeURIComponent(`New project inquiry: ${form.service || "General"}`);
     const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nService: ${form.service}\n\n${form.details}`,
+      `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company || "-"}\nService: ${form.service}\n\n${form.details}`,
     );
     window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
     setSent(true);
   };
 
   return (
-    <section className="container-page grid gap-12 pt-[150px] pb-28 md:pt-[193px] lg:grid-cols-[520px_1fr] lg:gap-20 lg:pb-[120px]">
-      {/* Left column */}
-      <div className="flex flex-col gap-6">
-        <PageTitle
-          label="Start a project"
-          white="Tell me what you're building."
-          grey="Let's make it real."
-          intro="Tell me about your logo, website or pitch deck project and I'll get back to you. Prefer to talk? Book a free 30-min call."
-        />
-        <Reveal delay={400} className="flex flex-col gap-5 pt-4">
-          <UpworkCard />
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-1">
-            <ContactCard
+    <>
+      {/* Hero card (Orenza style) with the Home background */}
+      <section className="px-3 pt-[82px] md:px-4 md:pt-[92px]">
+        <div className="relative isolate mx-auto flex min-h-[480px] max-w-[1440px] flex-col justify-between gap-12 overflow-hidden rounded-[14px] border border-ink-800 bg-ink-900 px-5 pt-6 pb-7 md:min-h-[580px] md:px-10 md:pt-8 md:pb-9">
+          <HeroBackground edge="rgba(13,22,49,0.9)" className="-z-10" />
+          <Reveal className="flex items-center justify-between gap-4">
+            <Eyebrow>Contact</Eyebrow>
+            <span className="flex items-center gap-2 text-xs leading-[1.4] font-medium tracking-[0.12em] text-slate-400 uppercase">
+              <span className="relative flex size-2">
+                <span className="absolute inline-flex size-full animate-ping rounded-full bg-blue-500 opacity-60" />
+                <span className="relative inline-flex size-2 rounded-full bg-blue-500" />
+              </span>
+              Open for new projects
+            </span>
+          </Reveal>
+
+          <h1 className="max-w-[1100px] font-display text-[44px] leading-[1] font-bold tracking-[-0.035em] sm:text-[60px] md:text-[80px] lg:text-[96px]">
+            <span className="line-mask" style={{ "--delay": "120ms" }}>
+              <span>
+                Tell me what you're building. <span className="text-slate-500">Let's make it real.</span>
+              </span>
+            </span>
+          </h1>
+
+          <Reveal delay={240} className="flex items-end justify-between gap-6 border-t border-ink-800 pt-6">
+            <p className="max-w-[460px] text-lg leading-[1.6] text-slate-300">
+              Have a logo, website, app or pitch deck in mind? Tell me a little about it.
+            </p>
+            <span className="hidden items-center gap-2 text-xs font-medium tracking-[0.12em] text-slate-400 uppercase sm:flex">
+              Scroll
+              <span className="size-1.5 animate-bounce rounded-full bg-white" />
+            </span>
+          </Reveal>
+        </div>
+      </section>
+
+      {/* Info + form */}
+      <section className="container-page grid gap-12 pt-16 md:pt-24 lg:grid-cols-[380px_1fr] lg:gap-16">
+        {/* Left: ways to reach me */}
+        <Reveal className="flex flex-col gap-7">
+          {site.email && (
+            <InfoBlock label="Prefer email?">
+              <a
+                href={`mailto:${site.email}`}
+                className="w-fit font-display text-[24px] leading-[1.2] font-medium break-all text-white transition-colors hover:text-blue-400 md:text-[28px]"
+              >
+                {site.email}
+              </a>
+            </InfoBlock>
+          )}
+          <InfoBlock label="Prefer to talk?">
+            <button
+              type="button"
               onClick={() => openBooking()}
-              icon={<CalendarMark />}
-              title="Book a free call"
-              text="30 minutes, on video"
-            />
-            {site.email ? (
-              <ContactCard href={`mailto:${site.email}`} icon={<GoogleMark />} title="Email me" text={site.email} />
-            ) : (
-              <ContactCard icon={<GoogleMark />} title="Email coming soon" text="Reach me on Upwork for now" />
-            )}
+              className="group flex w-fit cursor-pointer items-center gap-2 font-display text-[22px] leading-[1.3] font-medium text-white transition-colors hover:text-blue-400"
+            >
+              Book a free 30-min call
+              <Icon
+                name="arrow-up-right"
+                className="size-5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              />
+            </button>
+          </InfoBlock>
+          <InfoBlock label="Response time">
+            <p className="text-lg leading-[1.5] text-white">Usually within a few hours.</p>
+          </InfoBlock>
+          <div className="flex flex-col gap-3">
+            <Eyebrow>Follow</Eyebrow>
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
+              {socialLinks.map((l) => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-slate-300 transition-colors hover:text-white"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </div>
           </div>
+          <UpworkCard />
         </Reveal>
-      </div>
 
-      {/* Form */}
-      <Reveal delay={250} className="self-start">
-        <form
-          onSubmit={handleSubmit}
-          className="flex flex-col gap-5 rounded-2xl border border-ink-800 bg-ink-900 p-6 md:p-8"
-        >
-          <div className="flex flex-col gap-5 sm:flex-row sm:gap-4">
-            <Field label="Name" id="name">
-              <input id="name" name="name" required value={form.name} onChange={update} placeholder="Your name" className={inputClass} />
+        {/* Right: the form */}
+        <Reveal delay={150} className="self-start">
+          <form
+            onSubmit={handleSubmit}
+            className="flex flex-col gap-5 rounded-[14px] border border-ink-800 bg-ink-900 p-5 md:p-8"
+          >
+            <h2 className="mb-1 font-display text-[28px] leading-[1.15] font-bold tracking-[-0.02em] md:text-[36px]">
+              Tell me about <span className="text-slate-500">your project</span>
+            </h2>
+            <div className="flex flex-col gap-5 sm:flex-row sm:gap-4">
+              <Field label="Your name" id="name">
+                <input id="name" name="name" required value={form.name} onChange={update} placeholder="Enter your name" className={inputClass} />
+              </Field>
+              <Field label="Email address" id="email">
+                <input id="email" name="email" type="email" required value={form.email} onChange={update} placeholder="you@company.com" className={inputClass} />
+              </Field>
+            </div>
+            <div className="flex flex-col gap-5 sm:flex-row sm:gap-4">
+              <Field label="Company (optional)" id="company">
+                <input id="company" name="company" value={form.company} onChange={update} placeholder="Your company" className={inputClass} />
+              </Field>
+              <Select
+                label="Service"
+                name="service"
+                placeholder="Select a service"
+                options={serviceOptions}
+                value={form.service}
+                onChange={(service) => setForm({ ...form, service })}
+                labelClassName={labelClass}
+                fieldClassName="rounded-[10px] bg-ink-950"
+              />
+            </div>
+            <Field label="Tell me about your project" id="details">
+              <textarea
+                id="details"
+                name="details"
+                rows={6}
+                value={form.details}
+                onChange={update}
+                placeholder="What are you building? What would success look like?"
+                className={`${inputClass} resize-none`}
+              />
             </Field>
-            <Field label="Email" id="email">
-              <input id="email" name="email" type="email" required value={form.email} onChange={update} placeholder="you@company.com" className={inputClass} />
-            </Field>
-          </div>
 
-          <Select
-            label="Service"
-            name="service"
-            placeholder="Select a service"
-            options={serviceOptions}
-            value={form.service}
-            onChange={(service) => setForm({ ...form, service })}
-          />
-
-          <Field label="Project details" id="details">
-            <textarea
-              id="details"
-              name="details"
-              rows={5}
-              value={form.details}
-              onChange={update}
-              placeholder="Tell me about your goals, timeline and what success looks like…"
-              className={`${inputClass} resize-none`}
-            />
-          </Field>
-
-          <div className="flex flex-wrap items-center gap-4">
-            <Button type="submit">Send Inquiry</Button>
+            <button
+              type="submit"
+              className="group flex h-[52px] w-full cursor-pointer items-center justify-center gap-2.5 rounded-[10px] bg-white text-[13px] font-semibold tracking-[0.06em] text-ink-950 uppercase transition-all duration-300 ease-(--ease-premium) hover:bg-blue-100 active:scale-[0.99]"
+            >
+              <span className="size-1.5 rounded-full bg-blue-600 transition-transform duration-300 group-hover:scale-150" />
+              Send inquiry
+            </button>
             {sent && (
               <span className="animate-fade-in flex items-center gap-2 text-sm text-slate-400">
                 <Icon name="check" className="size-4 text-blue-500" />
                 Your email app should open with the message ready.
               </span>
             )}
-          </div>
-        </form>
-      </Reveal>
-    </section>
+          </form>
+        </Reveal>
+      </section>
+
+      {/* Where I work (Vesper style) */}
+      <section className="container-page flex flex-col gap-10 pt-24 pb-28 md:pt-32 lg:pb-[120px]">
+        <Reveal className="flex flex-col items-start gap-4">
+          <Eyebrow>Where I work</Eyebrow>
+          <h2 className={sectionHeading}>
+            Based in Lagos, <span className="text-slate-500">working worldwide</span>
+          </h2>
+        </Reveal>
+        <div className="grid gap-8 md:grid-cols-3 md:gap-8">
+          {places.map((p, i) => (
+            <Reveal key={p.name} delay={i * 100} className="flex flex-col gap-2 border-t border-ink-800 pt-6">
+              <h3 className="font-display text-2xl leading-[1.2] font-bold tracking-[-0.02em]">{p.name}</h3>
+              <p className="text-xs leading-[1.4] font-medium tracking-[0.12em] text-blue-400 uppercase">{p.meta}</p>
+              <p className="mt-1 leading-[1.6] text-slate-400">{p.text}</p>
+            </Reveal>
+          ))}
+        </div>
+        <Reveal className="flex">
+          <span className="flex items-center gap-3 rounded-full border border-ink-800 bg-ink-900 px-5 py-3 text-sm text-slate-300">
+            <span className="size-1.5 shrink-0 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.9)]" />
+            Open for new projects. Message me to check dates.
+          </span>
+        </Reveal>
+      </section>
+    </>
   );
 }

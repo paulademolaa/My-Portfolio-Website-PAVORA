@@ -4,7 +4,16 @@ import Icon from "./Icons.jsx";
 // Custom dropdown that looks the same on every browser and system
 // (the built-in <select> menu can't be styled and shows dark text on Windows).
 //   label, options (list of strings), value, onChange(value), placeholder
-export default function Select({ label, options, value, onChange, placeholder = "Select…", name }) {
+export default function Select({
+  label,
+  options,
+  value,
+  onChange,
+  placeholder = "Select…",
+  name,
+  labelClassName = "font-medium leading-[1.6]",
+  fieldClassName = "rounded-xl bg-ink-900",
+}) {
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
   const wrapRef = useRef(null);
@@ -55,7 +64,7 @@ export default function Select({ label, options, value, onChange, placeholder = 
 
   return (
     <div ref={wrapRef} className="relative flex flex-1 flex-col gap-2">
-      <span id={`${id}-label`} className="font-medium leading-[1.6]">
+      <span id={`${id}-label`} className={labelClassName}>
         {label}
       </span>
       {name && <input type="hidden" name={name} value={value} />}
@@ -69,10 +78,10 @@ export default function Select({ label, options, value, onChange, placeholder = 
         aria-labelledby={`${id}-label`}
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={onKeyDown}
-        className={`flex w-full cursor-pointer items-center justify-between gap-3 rounded-xl border bg-ink-900 px-4 py-3.5 text-left leading-[1.6] transition-all duration-300 focus:outline-none ${
+        className={`flex w-full cursor-pointer items-center justify-between gap-3 border ${fieldClassName} px-4 py-3.5 text-left leading-[1.6] transition-all duration-300 focus:outline-none ${
           open
             ? "border-blue-500 ring-4 ring-blue-600/20"
-            : "border-ink-700 hover:border-slate-500/60 focus-visible:border-blue-500 focus-visible:ring-4 focus-visible:ring-blue-600/20"
+            : "border-ink-800 hover:border-slate-500/60 focus-visible:border-blue-500 focus-visible:ring-4 focus-visible:ring-blue-600/20"
         }`}
       >
         <span className={value ? "text-white" : "text-slate-500"}>{value || placeholder}</span>

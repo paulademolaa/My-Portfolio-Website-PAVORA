@@ -39,23 +39,22 @@ export const pageHeading =
 //   label  -> small dot label
 //   white  -> first part of the heading (white)
 //   grey   -> second part of the heading (grey)
-//   count  -> optional small number after the heading, e.g. "18"
+//   count  -> optional number shown after the label, e.g. "18"
 //   intro  -> one short line underneath
 export default function PageTitle({ label, white, grey, count, intro, align = "left", className = "" }) {
   const center = align === "center";
   return (
     <div className={`flex flex-col gap-5 ${center ? "items-center text-center" : "items-start"} ${className}`}>
       <Reveal>
-        <Eyebrow>{label}</Eyebrow>
+        <Eyebrow>
+          {label}
+          {count && <span className="text-slate-500">({count})</span>}
+        </Eyebrow>
       </Reveal>
       <h1 className={`max-w-[920px] ${pageHeading}`}>
         <span className="line-mask" style={{ "--delay": "120ms" }}>
           <span>
-            <TwoTone white={white} grey={grey}>
-              {count && (
-                <sup className="ml-2 align-top text-[13px] font-medium tracking-[0.1em] text-slate-400">({count})</sup>
-              )}
-            </TwoTone>
+            <TwoTone white={white} grey={grey} />
           </span>
         </span>
       </h1>

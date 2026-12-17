@@ -6,13 +6,14 @@ export default function SectionTitle({ label, title, grey, count, intro, as: Hea
   return (
     <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
       <Reveal className="flex flex-col items-start gap-4">
-        {label && <Eyebrow>{label}</Eyebrow>}
+        {label && (
+          <Eyebrow>
+            {label}
+            {count && <span className="text-slate-500">({count})</span>}
+          </Eyebrow>
+        )}
         <Heading className={sectionHeading}>
-          <TwoTone white={title} grey={grey}>
-            {count && (
-              <sup className="ml-2 align-top text-[13px] font-medium tracking-[0.1em] text-slate-400">({count})</sup>
-            )}
-          </TwoTone>
+          <TwoTone white={title} grey={grey} />
         </Heading>
       </Reveal>
       {intro && (
