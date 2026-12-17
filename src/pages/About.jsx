@@ -43,13 +43,15 @@ export default function About() {
         </div>
         <h1 className="font-display text-[40px] leading-[1.1] font-bold tracking-[-0.02em] md:text-[64px]">
           <span className="line-mask" style={{ "--delay": "250ms" }}>
-            <span>The person behind the pixels</span>
+            <span>It started with a problem</span>
           </span>
         </h1>
         <Reveal delay={400} as="p" className="max-w-[720px] text-lg leading-[1.6] text-slate-400">
-          I'm Paul Ademola, the designer and developer behind PAVORA, based in Nigeria and working with
-          clients worldwide. I create your logo and brand, design your website or app in Figma, then
-          build it with React and Tailwind CSS, so what you approve is what ships.
+          I'm Paul Ademola. I've designed logos and brands for 7+ years, and in 2024 I moved into web design
+          and development. Founders kept telling me the same thing: they had a great idea, but had to hire a
+          logo designer, a web designer and a developer, and nothing matched. So I started PAVORA to do all
+          three. Today I create your brand, design your website or app in Figma and build it in React, so
+          everything feels connected.
         </Reveal>
       </section>
 
