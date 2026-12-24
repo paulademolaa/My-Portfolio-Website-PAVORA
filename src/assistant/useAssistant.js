@@ -163,9 +163,11 @@ export default function useAssistant(storageKey = "pavora-assistant") {
     [state, deliver],
   );
 
-  // 📎 Attach inspiration files (PDF, images or any file) to the brief
+  // 📎 Attach inspiration files (documents and images) to the brief.
+  // The same file types are checked again on the server (api/lead.js).
   const MAX_TOTAL = 3 * 1024 * 1024; // Vercel accepts ~4.5 MB per request; base64 adds a third
   const MAX_FILES = 5;
+  const OK_TYPES = /\.(pdf|png|jpe?g|gif|webp|docx?|pptx?|xlsx|txt)$/i;
   const attach = useCallback(
     async (fileList) => {
       const picked = Array.from(fileList || []);
@@ -174,7 +176,7 @@ export default function useAssistant(storageKey = "pavora-assistant") {
       const ok = [];
       const rejected = [];
       for (const file of picked) {
-        if (filesRef.current.length + ok.length >= MAX_FILES || total + file.size > MAX_TOTAL) {
+        if (!OK_TYPES.test(file.name) || filesRef.current.length + ok.length >= MAX_FILES || total + file.size > MAX_TOTAL) {
           rejected.push(file.name);
           continue;
         }
