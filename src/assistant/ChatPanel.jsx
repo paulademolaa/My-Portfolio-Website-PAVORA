@@ -133,6 +133,7 @@ export default function ChatPanel({ onClose, onNavigate, storageKey, className =
               ref={fileRef}
               type="file"
               multiple
+              accept=".pdf,.png,.jpg,.jpeg,.gif,.webp,.doc,.docx,.ppt,.pptx,.xlsx,.txt"
               className="hidden"
               onChange={(e) => {
                 attach(e.target.files);
@@ -143,7 +144,7 @@ export default function ChatPanel({ onClose, onNavigate, storageKey, className =
               type="button"
               onClick={() => fileRef.current?.click()}
               disabled={typing}
-              title="Attach files (PDF, PNG, JPEG or any file, up to 3 MB)"
+              title="Attach files (PDF, images, Word or PowerPoint, up to 3 MB)"
               aria-label="Attach files"
               className="grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border border-ink-700 text-slate-300 transition-all duration-300 hover:border-blue-500 hover:bg-blue-600/15 hover:text-white active:scale-90 disabled:opacity-40"
             >

@@ -9,6 +9,70 @@
 //
 // Nothing secret lives in the code, so the repo can stay public.
 
+// ---- Security guards -------------------------------------------------------
+// Only accept briefs sent from this website (not from other sites or scripts
+// that copy the address). Extra allowed origins can be listed, comma separated,
+// in the SITE_ORIGINS environment variable, e.g. "https://pavorastudio.com".
+function sameSite(req) {
+  const origin = req.headers.origin || req.headers.referer || "";
+  let host = "";
+  try {
+    host = new URL(origin).host;
+  } catch {
+    return false;
+  }
+  const extra = String(process.env.SITE_ORIGINS || "")
+    .split(",")
+    .map((o) => o.trim())
+    .filter(Boolean)
+    .map((o) => {
+      try {
+        return new URL(o).host;
+      } catch {
+        return o;
+      }
+    });
+  return host === req.headers.host || extra.includes(host) || /^localhost(:\d+)?$/.test(host) || /^127\.0\.0\.1(:\d+)?$/.test(host);
+}
+
+// Simple rate limit: at most 5 briefs per visitor (IP address) every 15 minutes.
+// It lives in the function's memory, so it slows down spam bursts; for a hard
+// limit across all servers, add a rate limit rule in Vercel's Firewall.
+const hits = new Map();
+const WINDOW = 15 * 60 * 1000;
+function tooMany(req) {
+  const ip = String(req.headers["x-forwarded-for"] || req.socket?.remoteAddress || "unknown").split(",")[0].trim();
+  const now = Date.now();
+  const recent = (hits.get(ip) || []).filter((t) => now - t < WINDOW);
+  recent.push(now);
+  hits.set(ip, recent);
+  if (hits.size > 5000) hits.clear(); // keep memory small
+  return recent.length > 5;
+}
+
+// Files a visitor can attach: documents and images only (no programs, scripts,
+// web pages or archives). Each file's first bytes must match its type.
+const FILE_TYPES = {
+  pdf: ["JVBER"], // %PDF
+  png: ["iVBORw0KGgo"],
+  jpg: ["/9j/"],
+  jpeg: ["/9j/"],
+  gif: ["R0lGOD"],
+  webp: ["UklGR"], // RIFF
+  docx: ["UEsDB"], // zip-based Office files
+  pptx: ["UEsDB"],
+  xlsx: ["UEsDB"],
+  doc: ["0M8R4K"], // older Office files
+  ppt: ["0M8R4K"],
+  txt: null, // plain text: no fixed first bytes
+};
+function allowedFile(name, base64) {
+  const ext = String(name).toLowerCase().split(".").pop();
+  if (!(ext in FILE_TYPES)) return false;
+  const starts = FILE_TYPES[ext];
+  return !starts || starts.some((s) => base64.startsWith(s));
+}
+
 const clean = (v, max = 2000) => String(v ?? "").replace(/[\u0000-\u001f\u007f]/g, " ").trim().slice(0, max);
 // make pasted inspiration links clickable in the email
 const linkify = (s) => s.replace(/(https?:\/\/[^\s<]+)/g, '<a href="$1" style="color:#2563eb">$1</a>');
@@ -18,6 +82,16 @@ export default async function handler(req, res) {
   if (req.method !== "POST") {
     res.setHeader("Allow", "POST");
     return res.status(405).json({ error: "Method not allowed" });
+  }
+
+  // Block requests that don't come from this website, aren't JSON, or come too often
+  if (!sameSite(req)) return res.status(403).json({ error: "Not allowed" });
+  if (!String(req.headers["content-type"] || "").includes("application/json")) {
+    return res.status(415).json({ error: "Send JSON" });
+  }
+  if (tooMany(req)) {
+    res.setHeader("Retry-After", "900");
+    return res.status(429).json({ error: "Too many briefs. Please try again in 15 minutes." });
   }
 
   const { RESEND_API_KEY, LEAD_TO_EMAIL, LEAD_FROM_EMAIL } = process.env;
@@ -52,7 +126,7 @@ export default async function handler(req, res) {
     return res.status(400).json({ error: "Please include a name, a valid email and a few project details" });
   }
 
-  // Inspiration files attached in the chat (PDF, images or any file), max 5 / ~3 MB
+  // Inspiration files attached in the chat (documents and images only), max 5 / ~3 MB
   const MAX_BYTES = 3.2 * 1024 * 1024;
   let total = 0;
   const attachments = (Array.isArray(body.attachments) ? body.attachments : [])
@@ -63,7 +137,7 @@ export default async function handler(req, res) {
     }))
     .filter((a) => {
       const bytes = Math.floor((a.content.length * 3) / 4);
-      if (!a.content || total + bytes > MAX_BYTES) return false;
+      if (!a.content || !allowedFile(a.filename, a.content) || total + bytes > MAX_BYTES) return false;
       total += bytes;
       return true;
     });

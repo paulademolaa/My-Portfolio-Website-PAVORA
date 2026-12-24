@@ -436,7 +436,7 @@ function resumeBrief(state) {
 
 // Files attached with the 📎 button. `files` = [{ name, size }] (the file data
 // itself stays in the browser until the brief is sent). `rejected` = names
-// that were too big or over the limit.
+// that were too big, over the limit or not an allowed file type.
 export function attachFiles(state, files, rejected = []) {
   const lead = state.lead;
   if (!lead) return { messages: [], state };
@@ -448,7 +448,7 @@ export function attachFiles(state, files, rejected = []) {
   }
   if (rejected.length) {
     texts.push(
-      `Sorry, I couldn't attach **${rejected.join(", ")}**. Files can be up to 3 MB in total (5 files max). For bigger files, share a **Google Drive or Dropbox link** here instead.`,
+      `Sorry, I couldn't attach **${rejected.join(", ")}**. I can take PDFs, images, Word and PowerPoint files, up to 3 MB in total (5 files max). For other or bigger files, share a **Google Drive or Dropbox link** here instead.`,
     );
   }
   const onInspiration = lead.step === "inspiration";
