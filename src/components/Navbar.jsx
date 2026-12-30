@@ -3,11 +3,48 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import Logo from "./Logo.jsx";
 import Button from "./Button.jsx";
 import Icon from "./Icons.jsx";
-import { navLinks } from "../data/site.js";
+import { navLinks, site } from "../data/site.js";
+
+// Mobile menu: small caption on the right of each link, and the word on the
+// cursor tag that pops up when a link is touched or hovered
+const menuMeta = {
+  Home: { caption: "Start here", tag: "Start" },
+  Work: { caption: `Selected projects`, tag: "Portfolio" },
+  Services: { caption: "", tag: "Brand & web" },
+  About: { caption: "The studio", tag: "Paul" },
+  FAQ: { caption: "Questions", tag: "Answers" },
+  Contact: { caption: "Start a project", tag: "Let's talk" },
+};
+const serviceLinks = [
+  { title: "Design", text: "Logo, UI/UX and pitch decks", color: "#2563EB" },
+  { title: "Build", text: "Websites that work on every screen", color: "#60A5FA" },
+  { title: "Visibility", text: "Brand strategy, flyers and ads", color: "#DBEAFE" },
+];
+
+// Figma-style cursor with a name tag
+function CursorTag({ label, here = false, className = "" }) {
+  return (
+    <span className={`pointer-events-none flex items-start ${className}`} aria-hidden="true">
+      <svg viewBox="0 0 12 12" className={`size-3 ${here ? "text-[#DBEAFE]" : "text-blue-500"}`}>
+        <path d="M1 1L11 5L6.5 6.5L5 11L1 1Z" fill="currentColor" />
+      </svg>
+      <span
+        className={`mt-2.5 -ml-0.5 rounded-[5px] px-1.5 py-0.5 text-[11px] leading-none font-medium whitespace-nowrap ${
+          here ? "bg-[#DBEAFE] text-ink-950" : "bg-blue-600 text-white"
+        }`}
+      >
+        {label}
+      </span>
+    </span>
+  );
+}
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [servicesOpen, setServicesOpen] = useState(false);
+  // which menu link is being touched or hovered (phones have no hover, so touch drives it)
+  const [hot, setHot] = useState(null);
   const closeRef = useRef(null);
   const location = useLocation();
 
@@ -21,6 +58,12 @@ export default function Navbar() {
 
   // Close the mobile menu when the page changes
   useEffect(() => setOpen(false), [location.pathname, location.hash]);
+  useEffect(() => {
+    if (!open) {
+      setServicesOpen(false);
+      setHot(null);
+    }
+  }, [open]);
 
   // Stop the page scrolling behind the open mobile menu, close it with Escape
   useEffect(() => {
@@ -77,95 +120,208 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile menu button: two thin lines */}
+          {/* Mobile menu button: MENU and a round blue icon */}
           <button
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open menu"
             aria-expanded={open}
-            className="group grid size-11 cursor-pointer place-items-center md:hidden"
+            className="group flex h-11 cursor-pointer items-center gap-3 rounded-full border border-white/15 bg-white/[0.03] pr-1.5 pl-4 text-[12px] font-medium tracking-[0.16em] text-white uppercase md:hidden"
           >
-            <span className="flex w-[22px] flex-col items-end gap-[7px]">
-              <span className="h-[1.5px] w-full rounded-full bg-white" />
-              <span className="h-[1.5px] w-[15px] rounded-full bg-white transition-all duration-300 ease-(--ease-premium) group-hover:w-full" />
+            Menu
+            <span className="grid size-8 place-items-center rounded-full bg-blue-600 shadow-[0_0_16px_rgba(37,99,235,0.6)] transition-transform duration-300 ease-(--ease-premium) group-hover:scale-110">
+              <span className="flex w-[14px] flex-col items-end gap-[4px]">
+                <span className="h-[1.5px] w-full rounded-full bg-white" />
+                <span className="h-[1.5px] w-[9px] rounded-full bg-white transition-all duration-300 group-hover:w-full" />
+              </span>
             </span>
           </button>
         </nav>
       </header>
 
-      {/* Mobile menu: a panel that slides in from the right, the page blurs behind it */}
+      {/* Mobile menu: full screen. Big numbered links rise in while the lines draw across.
+          Touching a link turns it blue, slides it over and shows a cursor tag. */}
       <div
-        className={`fixed inset-0 z-[64] md:hidden ${open ? "visible" : "invisible delay-500"}`}
+        className={`fixed inset-0 z-[68] flex flex-col bg-[#050a1c] transition-[clip-path,visibility] duration-700 ease-(--ease-premium) md:hidden ${
+          open ? "visible [clip-path:inset(0_0_0_0_round_0px)]" : "invisible [clip-path:inset(0_0_100%_0_round_28px)]"
+        }`}
         role="dialog"
         aria-modal="true"
         aria-label="Menu"
         aria-hidden={!open}
       >
-        <button
-          type="button"
-          tabIndex={-1}
-          aria-label="Close menu"
-          onClick={() => setOpen(false)}
-          className={`absolute inset-0 cursor-default bg-ink-950/55 backdrop-blur-md transition-opacity duration-500 ease-(--ease-premium) ${
-            open ? "opacity-100" : "opacity-0"
-          }`}
-        />
-        <div
-          className={`absolute inset-y-0 right-0 flex w-[84%] max-w-[380px] flex-col bg-[#050a1c] shadow-[-40px_0_80px_-30px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-(--ease-premium) ${
-            open ? "translate-x-0" : "translate-x-full"
-          }`}
-        >
-          <div className="mt-3 flex h-[60px] items-center justify-between pr-5 pl-7">
-            <Logo />
-            <button
-              ref={closeRef}
-              type="button"
-              onClick={() => setOpen(false)}
-              aria-label="Close menu"
-              className="grid size-11 cursor-pointer place-items-center text-white transition-transform duration-300 hover:rotate-90"
-            >
-              <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
-                <path d="M5 5l14 14M19 5L5 19" />
-              </svg>
-            </button>
-          </div>
+        {/* faint dot grid + glow */}
+        <div className="pointer-events-none absolute inset-0 opacity-[0.35] [background-image:radial-gradient(rgba(148,163,184,0.18)_1px,transparent_1px)] [background-size:22px_22px]" />
+        <div className="pointer-events-none absolute -top-32 left-1/2 h-[300px] w-[420px] -translate-x-1/2 rounded-full bg-blue-600/20 blur-[120px]" />
 
-          <ul className="mt-10 flex flex-col px-7">
-            {[{ label: "Home", to: "/" }, ...navLinks].map((link, i) => (
-              <li
-                key={link.label}
-                className={`transition-all duration-700 ease-(--ease-premium) ${
-                  open ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"
-                }`}
-                style={{ transitionDelay: open ? `${140 + i * 50}ms` : "0ms" }}
-              >
-                <NavLink
-                  to={link.to}
-                  end={link.to === "/"}
-                  className={({ isActive }) =>
-                    `flex items-center gap-3 py-[15px] text-[20px] leading-[1.2] font-normal tracking-[-0.01em] transition-colors duration-300 ${
-                      isActive && !link.to.includes("#") ? "text-white" : "text-slate-300 hover:text-white"
-                    }`
-                  }
-                >
-                  {({ isActive }) => (
-                    <>
-                      {link.label}
-                      {isActive && !link.to.includes("#") && <span className="size-1.5 rounded-full bg-blue-500" />}
-                    </>
+        {/* Same bar as the header, with CLOSE in place of MENU */}
+        <div className="relative mx-3 mt-3 flex h-[60px] shrink-0 items-center justify-between rounded-full border border-white/10 bg-ink-900/85 pr-2 pl-4">
+          <Logo />
+          <button
+            ref={closeRef}
+            type="button"
+            onClick={() => setOpen(false)}
+            aria-label="Close menu"
+            className="group flex h-11 cursor-pointer items-center gap-3 rounded-full border border-white/15 bg-white/[0.03] pr-1.5 pl-4 text-[12px] font-medium tracking-[0.16em] text-white uppercase"
+          >
+            Close
+            <span className="grid size-8 place-items-center rounded-full bg-blue-600 shadow-[0_0_16px_rgba(37,99,235,0.6)]">
+              <svg viewBox="0 0 24 24" className="size-4 transition-transform duration-300 group-hover:rotate-90" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                <path d="M6 6l12 12M18 6L6 18" />
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <div className="relative flex flex-1 flex-col overflow-y-auto overscroll-contain px-5 pt-7 pb-8">
+          <p
+            className={`flex items-center gap-2.5 text-[11px] font-medium tracking-[0.18em] text-slate-500 uppercase transition-opacity duration-700 ${open ? "opacity-100" : "opacity-0"}`}
+            style={{ transitionDelay: open ? "150ms" : "0ms" }}
+          >
+            <span className="size-2 bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.9)]" />
+            Navigate
+          </p>
+
+          <ul className="mt-auto pt-8">
+            {[{ label: "Home", to: "/" }, ...navLinks].map((link, i) => {
+              const meta = menuMeta[link.label] || {};
+              const isServices = link.label === "Services";
+              return (
+                <li key={link.label} className="relative">
+                  {/* divider that draws across */}
+                  <span
+                    className={`absolute inset-x-0 top-0 h-px origin-left bg-white/[0.1] transition-transform duration-[900ms] ease-(--ease-premium) ${open ? "scale-x-100" : "scale-x-0"}`}
+                    style={{ transitionDelay: open ? `${120 + i * 70}ms` : "0ms" }}
+                  />
+                  <div className="flex items-center">
+                    <NavLink
+                      to={link.to}
+                      end={link.to === "/"}
+                      onPointerEnter={() => setHot(i)}
+                      onPointerLeave={(e) => e.pointerType === "mouse" && setHot(null)}
+                      onTouchStart={() => setHot(i)}
+                      onFocus={() => setHot(i)}
+                      onBlur={() => setHot(null)}
+                      className="relative flex min-w-0 flex-1 items-start gap-4 py-3"
+                    >
+                      {({ isActive }) => {
+                        const lit = hot === i;
+                        return (
+                        <>
+                          <span
+                            className={`mt-2.5 w-5 shrink-0 text-[12px] font-medium tabular-nums transition-colors duration-300 ${
+                              isActive || lit ? "text-blue-400" : "text-slate-500"
+                            }`}
+                          >
+                            {String(i + 1).padStart(2, "0")}
+                          </span>
+                          <span className="relative flex shrink-0 items-start">
+                            {/* the word rises out of a mask */}
+                            <span className="block overflow-hidden pr-4 pb-1">
+                              <span
+                                className={`block transition-transform duration-[900ms] ease-(--ease-premium) ${open ? "translate-y-0" : "translate-y-[110%]"}`}
+                                style={{ transitionDelay: open ? `${180 + i * 70}ms` : "0ms" }}
+                              >
+                                <span
+                                  className={`block font-display text-[38px] leading-[1.05] font-semibold tracking-[-0.035em] transition-all duration-500 ease-(--ease-premium) min-[380px]:text-[42px] min-[420px]:text-[48px] ${
+                                    lit ? "translate-x-3 text-blue-400" : isActive ? "text-white" : "text-slate-100"
+                                  }`}
+                                >
+                                  {link.label}
+                                </span>
+                              </span>
+                            </span>
+                            {/* cursor tag: "You are here" on this page, the link's own word on touch */}
+                            {isActive ? (
+                              <CursorTag
+                                label="You are here"
+                                here
+                                className={`absolute top-[26px] left-full -ml-2.5 transition-all duration-500 ease-(--ease-premium) ${lit ? "translate-x-3" : ""} ${open ? "opacity-100" : "opacity-0"}`}
+                              />
+                            ) : (
+                              <CursorTag
+                                label={meta.tag}
+                                className={`absolute top-[26px] left-full -ml-2.5 origin-top-left transition-all duration-300 ease-(--ease-premium) ${
+                                  lit ? "translate-x-3 translate-y-0 scale-100 opacity-100" : "translate-y-1 scale-90 opacity-0"
+                                }`}
+                              />
+                            )}
+                          </span>
+                          {meta.caption && (
+                            <span
+                              className={`mt-auto mb-2.5 ml-auto max-w-[120px] pl-2 text-right text-[10px] leading-[1.4] font-medium tracking-[0.16em] text-slate-500 uppercase transition-opacity duration-700 ${open ? "opacity-100" : "opacity-0"}`}
+                              style={{ transitionDelay: open ? `${300 + i * 70}ms` : "0ms" }}
+                            >
+                              {meta.caption}
+                            </span>
+                          )}
+                        </>
+                        );
+                      }}
+                    </NavLink>
+                    {isServices && (
+                      <button
+                        type="button"
+                        onClick={() => setServicesOpen((v) => !v)}
+                        aria-expanded={servicesOpen}
+                        aria-label={servicesOpen ? "Hide services" : "Show services"}
+                        className={`grid size-11 shrink-0 cursor-pointer place-items-center rounded-full border transition-all duration-500 ease-(--ease-premium) ${
+                          servicesOpen ? "border-white bg-white text-ink-950" : "border-white/15 bg-white/[0.03] text-white"
+                        } ${open ? "scale-100 opacity-100" : "scale-75 opacity-0"}`}
+                        style={{ transitionDelay: open ? "320ms" : "0ms" }}
+                      >
+                        <svg viewBox="0 0 24 24" className={`size-4 transition-transform duration-500 ease-(--ease-premium) ${servicesOpen ? "rotate-45" : ""}`} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                          <path d="M12 5v14M5 12h14" />
+                        </svg>
+                      </button>
+                    )}
+                  </div>
+                  {isServices && (
+                    <div className={`grid transition-[grid-template-rows] duration-500 ease-(--ease-premium) ${servicesOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}>
+                      <ul className="overflow-hidden">
+                        {serviceLinks.map((sv, k) => (
+                          <li
+                            key={sv.title}
+                            className={`transition-all duration-500 ease-(--ease-premium) ${servicesOpen ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"}`}
+                            style={{ transitionDelay: servicesOpen ? `${80 + k * 60}ms` : "0ms" }}
+                          >
+                            <Link to="/services" className="flex items-start gap-3 py-2.5 pl-9 first:pt-1">
+                              <span className="mt-[7px] size-2 shrink-0 rounded-[2px]" style={{ background: sv.color }} />
+                              <span className="flex flex-col">
+                                <span className="text-[17px] font-medium text-white">{sv.title}</span>
+                                <span className="text-[14px] text-slate-500">{sv.text}</span>
+                              </span>
+                            </Link>
+                          </li>
+                        ))}
+                        <li className="h-3" />
+                      </ul>
+                    </div>
                   )}
-                </NavLink>
-              </li>
-            ))}
+                </li>
+              );
+            })}
           </ul>
+          <span
+            className={`h-px origin-left bg-white/[0.1] transition-transform duration-[900ms] ease-(--ease-premium) ${open ? "scale-x-100" : "scale-x-0"}`}
+            style={{ transitionDelay: open ? "540ms" : "0ms" }}
+          />
 
           <div
-            className={`mt-10 px-7 transition-all duration-700 ease-(--ease-premium) ${
-              open ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"
+            className={`mt-7 flex flex-col items-start gap-5 min-[380px]:flex-row min-[380px]:items-center min-[380px]:justify-between min-[380px]:gap-4 transition-all duration-700 ease-(--ease-premium) ${
+              open ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
             }`}
-            style={{ transitionDelay: open ? "460ms" : "0ms" }}
+            style={{ transitionDelay: open ? "600ms" : "0ms" }}
           >
-            <Button to="/contact">Start a project</Button>
+            <Button to="/contact" icon="arrow-up-right" className="shrink-0">
+              Start a project
+            </Button>
+            <div className="flex min-w-0 flex-col gap-1 min-[380px]:items-end min-[380px]:text-right">
+              <span className="text-[10px] font-medium tracking-[0.16em] text-slate-500 uppercase">Say hello</span>
+              <a href={`mailto:${site.email}`} className="max-w-full truncate text-[13px] font-medium text-white transition-colors hover:text-blue-400">
+                {site.email}
+              </a>
+            </div>
           </div>
         </div>
       </div>
