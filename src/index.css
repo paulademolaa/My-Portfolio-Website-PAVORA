@@ -452,12 +452,6 @@
   opacity: var(--dim, 0);
   pointer-events: none;
 }
-/* Soft coloured light behind glass sections */
-.ambient-orb {
-  position: absolute;
-  border-radius: 9999px;
-  filter: blur(120px);
-}
 }
 
 /* Fine film grain over the whole site */

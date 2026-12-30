@@ -5,7 +5,7 @@
 // "art" picks which illustration shows next to the service:
 // "web", "brand", "mobile" or "deck" (see src/components/Mockups.jsx)
 // Services, grouped the way most projects run: Design, then Build, then Visibility.
-// Shown on the Home page (short) and the Services page (with "includes").
+// Home page shows "summary", the Services page shows the longer "details".
 // icon: one of the names in src/components/ServiceIcon.jsx
 export const serviceGroups = [
   {
@@ -17,19 +17,19 @@ export const serviceGroups = [
         icon: "identity",
         title: "Logo & Brand Identity",
         summary: "A logo, colours and fonts that make your brand easy to recognise, with simple guidelines to keep it consistent everywhere.",
-        includes: ["Logo and its variations", "Colours and typography", "Brand guidelines"],
+        details: "Your brand is more than a logo. We design the logo, colours and fonts that tell your story, then put them in simple guidelines so your brand looks the same on every flyer, website and post.",
       },
       {
         icon: "interface",
         title: "UI/UX Design",
         summary: "Websites and apps designed screen by screen, with a clickable prototype you can try before anything is built.",
-        includes: ["Website and app screens", "Clickable prototype", "Phone and desktop layouts"],
+        details: "We design every screen of your website or app so it is simple to use and good to look at. You get a clickable prototype to try on your phone or computer before anything is built.",
       },
       {
         icon: "deck",
         title: "Presentation Design",
         summary: "Pitch decks that tell your story clearly and look like your brand, ready for investors, partners and customers.",
-        includes: ["Pitch decks for investors", "Business presentations", "Slides in your brand style"],
+        details: "We turn your idea into a pitch deck that is clear, easy to follow and in your brand style, so investors, partners and customers understand it in minutes.",
       },
     ],
   },
@@ -42,7 +42,7 @@ export const serviceGroups = [
         icon: "website",
         title: "Website Development",
         summary: "Your design turned into a fast, secure website that works on every phone, tablet and computer, tested and launched for you.",
-        includes: ["Works on every screen", "Fast and secure", "Tested and launched"],
+        details: "We turn your design into a clean, fast and secure website that works on every phone, tablet and computer. We test everything carefully and launch it for you.",
       },
     ],
   },
@@ -55,13 +55,13 @@ export const serviceGroups = [
         icon: "strategy",
         title: "Brand Strategy",
         summary: "We get clear on your audience, your goals and what makes you different, so every design speaks to the right people.",
-        includes: ["Audience and goals", "Brand message", "Direction for every design"],
+        details: "Before we design anything, we get clear on who you are speaking to, what you want to achieve and what makes you different. That direction shapes every design that follows.",
       },
       {
         icon: "ads",
         title: "Flyers & Ads",
         summary: "Flyers, social media ads and campaign visuals that get your brand seen, even before you have a website.",
-        includes: ["Flyers and posters", "Social media ads", "Campaign visuals"],
+        details: "Flyers, posters, social media ads and campaign visuals that keep your brand consistent and put it in front of the right people, even before you have a website.",
       },
     ],
   },
