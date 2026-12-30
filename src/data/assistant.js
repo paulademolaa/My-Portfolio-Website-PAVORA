@@ -115,7 +115,7 @@ export const topics = [
     phrases: ["who are you", "who is paul", "tell me about", "about you", "your background", "how many years"],
     answer: [
       {
-        text: "**Paul Ademola** is a product designer, brand strategist and web developer based in Nigeria, working with clients worldwide. He designs in Figma and builds with React and Tailwind CSS, so what you approve is what ships.",
+        text: "**Paul Ademola** is a product designer, brand strategist and web developer based in Nigeria, working with clients worldwide. He designs in Figma and builds the website too, so what you approve is what ships.",
       },
       { card: "rating" },
       { actions: ["about", "work"] },
@@ -125,7 +125,7 @@ export const topics = [
       group: "Working together",
       question: "Who is behind PAVORA?",
       answer:
-        "PAVORA is the studio of Paul Ademola, a product designer, brand strategist and web developer based in Nigeria who works with clients worldwide. He designs in Figma and builds with React and Tailwind CSS.",
+        "PAVORA is the studio of Paul Ademola, a product designer, brand strategist and web developer based in Nigeria who works with clients worldwide. He designs in Figma and builds the websites himself.",
     },
   },
   {
@@ -142,7 +142,7 @@ export const topics = [
       group: "Services",
       question: "What services do you offer?",
       answer:
-        "Six services: brand strategy, logo and brand identity, flyers and ads, UI/UX design in Figma, website development with React and Tailwind CSS, and presentation design. Every project starts with the logo, and you can stop after any phase. See the Services page for the full guide.",
+        "Six services: brand strategy, logo and brand identity, flyers and ads, UI/UX design in Figma, website development and presentation design. Every project starts with the logo, and you can stop after any phase. See the Services page for the full guide.",
     },
   },
   {
@@ -173,7 +173,7 @@ export const topics = [
       group: "Services",
       question: "What does UI/UX design in Figma include?",
       answer:
-        "It can include user flows, wireframes, high-fidelity UI in Figma, clickable prototypes, reusable components and a developer-ready handoff, or Paul can build the design himself in React and Tailwind CSS.",
+        "It can include user flows, wireframes, high-fidelity UI in Figma, clickable prototypes, reusable components and a developer-ready handoff, or Paul can build the design into a live website himself.",
     },
   },
   {
@@ -250,14 +250,14 @@ export const topics = [
     phrases: ["build a website", "build my website", "landing page", "design and build", "can you build", "build it too", "figma to code"],
     answer: [
       {
-        text: "**Website Development**: your Figma design built into a fast, responsive website with **React** and **Tailwind CSS**, designed and developed by one person. That means no hand-off gaps between designer and developer.",
+        text: "**Website Development**: your Figma design built into a fast, responsive website, designed and developed by one person. That means no hand-off gaps between designer and developer.",
       },
       {
         list: [
           "Landing pages, portfolios and business websites",
           "Turning Figma designs into clean, responsive code",
           "Smooth animations and interactions",
-          "Deployment to modern hosting like Vercel or Netlify",
+          "Launch on fast, secure hosting",
           "WordPress or no-code builds when they suit the project better",
         ],
       },
@@ -270,7 +270,7 @@ export const topics = [
       group: "Tools & tech",
       question: "Can you design and build my website?",
       answer:
-        "Yes. Paul designs in Figma and builds with React and Tailwind CSS, so one person takes your site from first idea to launch. It's responsive, animated and deployed to modern hosting like Vercel or Netlify.",
+        "Yes. Paul designs in Figma and builds the website himself, so one person takes your site from first idea to launch. It's responsive, animated and launched on fast, secure hosting.",
     },
   },
   {
@@ -287,7 +287,7 @@ export const topics = [
       group: "Tools & tech",
       question: "Which tools do you work with?",
       answer:
-        "Figma for UI/UX and prototyping, Adobe Photoshop and Illustrator for imagery and vector work, and VS Code with React and Tailwind CSS for building websites.",
+        "Figma for UI/UX and prototyping, Adobe Photoshop and Illustrator for imagery and vector work. For building websites, Paul works with the setup your project needs.",
     },
   },
   {
@@ -519,7 +519,7 @@ export const topics = [
     keywords: { hosting: 5 },
     answer: [
       {
-        text: "Websites are deployed to modern hosting like **Vercel** or **Netlify**: fast, secure and reliable. Paul can help you connect your own domain.",
+        text: "Websites are launched on fast, secure and reliable hosting. Paul can help you connect your own domain.",
       },
     ],
     chips: ["Do you offer maintenance?", "Website development"],

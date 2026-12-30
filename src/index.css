@@ -177,7 +177,30 @@
     transform: rotateY(360deg);
   }
 
-  /* Outline symbol that draws itself (footer) */
+  /* Footer logo: a light that keeps running round every outline */
+  .logo-glow {
+    overflow: visible;
+  }
+  .logo-light {
+    fill: none;
+    stroke: #60a5fa;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-dasharray: 160 840;
+    filter: drop-shadow(0 0 3px rgba(96, 165, 250, 0.9)) drop-shadow(0 0 10px rgba(37, 99, 235, 0.7));
+    animation: logo-light 5s linear infinite;
+    animation-delay: calc(var(--i, 0) * -0.55s);
+  }
+  @keyframes logo-light {
+    from {
+      stroke-dashoffset: 1000;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  /* Outline symbol that draws itself */
   .draw-path path {
     stroke-dasharray: 900;
     stroke-dashoffset: 900;
@@ -381,6 +404,11 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .logo-light {
+    animation: none;
+    stroke-dasharray: none;
+    stroke-opacity: 0.5;
+  }
   .btn-glow .glow-ring,
   .btn-glow .glow-halo {
     animation: none;

@@ -20,7 +20,7 @@ export const projects = [
     slug: "freshfind-farmers-market",
     title: "FreshFind Farmers Market",
     type: "Website & Mobile UI/UX",
-    tags: ["Responsive Web", "UI/UX Design", "Figma", "React", "Tailwind CSS"],
+    tags: ["Responsive Web", "UI/UX Design", "Figma", "Web Development"],
     category: ["Product Design", "Web Development"],
     cover: "/images/projects/freshfind.webp",
     summary: "A local market companion that helps Lagos shoppers find farmers markets, see what's open and in season, and plan their next fresh-food stop.",
@@ -28,7 +28,7 @@ export const projects = [
     role: "Product Designer, Team Lead",
     services: "UI/UX Design & Web Development",
     year: "2026",
-    tools: "Figma, React, Tailwind CSS",
+    tools: "Figma",
     link: "https://fresh-find-one.vercel.app/",
     challenge:
       "Market days in Lagos live on flyers, church notice boards and WhatsApp forwards. So it's hard to know which farmers markets are near you, when they open and what's in season. For the Aptech TechWiz brief, our team set out to put all of that in one place.",
