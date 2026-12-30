@@ -3,6 +3,7 @@ import Reveal from "../components/Reveal.jsx";
 import { whatIDo, tools, process, experience } from "../data/content.js";
 import { useSeo } from "../components/Seo.jsx";
 import { Eyebrow, pageHeading, sectionHeading } from "../components/PageTitle.jsx";
+import { Selected } from "../components/FigmaCursor.jsx";
 
 function ListColumn({ title, items, delay = 0 }) {
   return (
@@ -79,7 +80,10 @@ export default function About() {
           <Reveal className="flex flex-col items-start gap-4">
             <Eyebrow>Skills</Eyebrow>
             <h2 className={sectionHeading}>
-              What <span className="text-slate-500">I do</span>
+              What{" "}
+              <Selected>
+                <span className="text-slate-500">I do</span>
+              </Selected>
             </h2>
           </Reveal>
           <ListColumn items={whatIDo} />
@@ -92,7 +96,10 @@ export default function About() {
           <Reveal className="flex flex-col items-center gap-4">
             <Eyebrow>Toolkit</Eyebrow>
             <h2 className={sectionHeading}>
-              Tools I <span className="text-slate-500">work with</span>
+              Tools I{" "}
+              <Selected>
+                <span className="text-slate-500">work with</span>
+              </Selected>
             </h2>
           </Reveal>
           <Reveal delay={100} as="p" className="mx-auto max-w-[520px] leading-[1.6] text-slate-400">

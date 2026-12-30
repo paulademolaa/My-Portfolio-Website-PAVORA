@@ -19,6 +19,7 @@ function DownloadButton({ variant = "primary", className = "" }) {
     <a
       href={servicesGuide.href}
       download
+      data-cursor-label="Download"
       className={`group/btn inline-flex cursor-pointer items-center justify-center gap-2 rounded-full py-3 pr-5 pl-[18px] text-[15px] leading-[1.5] font-medium transition-all duration-300 ease-(--ease-premium) active:scale-[0.97] ${styles} ${className}`}
     >
       {variant !== "light" && <GlowLayers />}

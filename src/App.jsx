@@ -12,6 +12,7 @@ import NotFound from "./pages/NotFound.jsx";
 import Faq from "./pages/Faq.jsx";
 import ChatWidget from "./assistant/ChatWidget.jsx";
 import Cursor from "./components/Cursor.jsx";
+import { TapRipples } from "./components/FigmaCursor.jsx";
 
 // Scrolls to the top (or to a #section) whenever the page changes
 function ScrollManager() {
@@ -61,6 +62,7 @@ export default function App() {
 
       {/* Fine film grain over everything */}
       <div aria-hidden="true" className="grain" />
+      <TapRipples />
 
       {/* Glowing PAVORA cursor (mouse only) */}
       <Cursor />

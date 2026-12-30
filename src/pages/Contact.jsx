@@ -9,6 +9,7 @@ import { useSeo } from "../components/Seo.jsx";
 import { Eyebrow, pageHeading, sectionHeading } from "../components/PageTitle.jsx";
 import Button from "../components/Button.jsx";
 import LocalTime from "../components/LocalTime.jsx";
+import { Selected } from "../components/FigmaCursor.jsx";
 
 // Form fields: underline only, with small capital labels (Vesper style)
 const inputClass =
@@ -235,7 +236,10 @@ export default function Contact() {
         <Reveal className="flex flex-col items-start gap-4">
           <Eyebrow>Where I work</Eyebrow>
           <h2 className={sectionHeading}>
-            Based in Lagos, <span className="text-slate-500">working worldwide</span>
+            Based in Lagos,{" "}
+            <Selected label="Client">
+              <span className="text-slate-500">working worldwide</span>
+            </Selected>
           </h2>
         </Reveal>
         <div className="grid gap-8 md:grid-cols-3 md:gap-8">

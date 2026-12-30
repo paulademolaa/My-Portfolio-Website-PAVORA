@@ -1,4 +1,5 @@
 import Reveal from "./Reveal.jsx";
+import { Selected } from "./FigmaCursor.jsx";
 
 // Small label with a glowing blue dot, e.g. "• SELECTED WORK"
 export function Eyebrow({ children, className = "" }) {
@@ -13,14 +14,15 @@ export function Eyebrow({ children, className = "" }) {
 }
 
 // Big bold page heading: the first part in white, the second part in grey.
-export function TwoTone({ white, grey, children }) {
+export function TwoTone({ white, grey, children, select = false }) {
+  const greyWords = <span className="text-slate-500">{grey}</span>;
   return (
     <>
       {white}
       {grey && (
         <>
           {" "}
-          <span className="text-slate-500">{grey}</span>
+          {select ? <Selected>{greyWords}</Selected> : greyWords}
         </>
       )}
       {children}
