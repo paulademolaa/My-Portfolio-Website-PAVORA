@@ -169,7 +169,7 @@ export default function Faq() {
             <SymbolHairline className="h-full w-auto animate-float-slow" />
           </div>
           {/* Tablet: heading and buttons centred; desktop: side by side */}
-          <h2 className="relative max-w-[560px] font-display text-[28px] leading-[1.15] font-bold tracking-[-0.02em] md:text-[36px]">
+          <h2 className="relative max-w-[560px] font-display text-[28px] leading-[1.15] font-medium tracking-[-0.02em] md:text-[36px]">
             Still have a question? <span className="text-blue-200">Book a free call or send Paul a message.</span>
           </h2>
           {/* Buttons always side by side (a little more compact on phones) */}

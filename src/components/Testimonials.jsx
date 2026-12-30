@@ -78,7 +78,7 @@ function ReviewCard({ item }) {
         <Avatar name={item.name} source={item.source} />
         <span className="min-w-0">
           <span className="flex items-center gap-2">
-            <span className="text-[14px] font-semibold tracking-wide text-white uppercase">{item.name}</span>
+            <span className="text-[14px] font-medium tracking-wide text-white uppercase">{item.name}</span>
             <span
               className={`rounded-full px-2 py-0.5 text-[10px] font-medium tracking-wide uppercase ${
                 item.source === "upwork" ? "bg-upwork/15 text-[#4ade80]" : "bg-slate-500/20 text-slate-300"
@@ -91,6 +91,171 @@ function ReviewCard({ item }) {
         </span>
       </figcaption>
     </figure>
+  );
+}
+
+// Auto-scrolling row that visitors can take over.
+// Touch it, drag it or scroll it and the movement stops; it starts again 2.5s after they let go.
+const PACE_SECONDS = 70; // time for one full set of reviews to pass (same pace as before)
+const RESUME_MS = 2500;
+
+function ReviewRail({ items }) {
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let setW = 0;
+    let pos = 0;
+    let last = 0;
+    let raf = 0;
+    let timer = 0;
+    let paused = false;
+    let holding = false;
+    let visible = true;
+    let drag = null;
+
+    // The list is repeated 3 times, so we can jump back by one set without anyone noticing
+    const wrap = (x) => {
+      if (!setW) return x;
+      while (x >= setW * 1.5) x -= setW;
+      while (x < setW * 0.5) x += setW;
+      return x;
+    };
+    const measure = () => {
+      const first = !setW;
+      setW = el.scrollWidth / 3;
+      pos = first ? setW : wrap(el.scrollLeft);
+      el.scrollLeft = pos;
+    };
+    const tick = (t) => {
+      raf = requestAnimationFrame(tick);
+      const dt = last ? Math.min(0.05, (t - last) / 1000) : 0;
+      last = t;
+      if (paused || !visible || reduce || !setW) return;
+      pos = wrap(pos + (setW / PACE_SECONDS) * dt);
+      el.scrollLeft = pos;
+    };
+    const pause = () => {
+      paused = true;
+      clearTimeout(timer);
+    };
+    const resumeLater = () => {
+      clearTimeout(timer);
+      timer = setTimeout(() => {
+        if (holding) return;
+        pos = wrap(el.scrollLeft);
+        el.scrollLeft = pos;
+        paused = false;
+      }, RESUME_MS);
+    };
+
+    // Phones and tablets: native swipe
+    const onTouchStart = () => {
+      holding = true;
+      pause();
+    };
+    const onTouchEnd = () => {
+      holding = false;
+      resumeLater();
+    };
+    // Mouse: click and drag
+    const onPointerDown = (e) => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      e.preventDefault();
+      holding = true;
+      pause();
+      drag = { x: e.clientX, left: el.scrollLeft };
+      el.setPointerCapture(e.pointerId);
+      el.classList.add("is-dragging");
+    };
+    const onPointerMove = (e) => {
+      if (!drag) return;
+      el.scrollLeft = drag.left - (e.clientX - drag.x);
+    };
+    const onPointerUp = (e) => {
+      if (e.pointerType !== "mouse" || !drag) return;
+      drag = null;
+      holding = false;
+      el.classList.remove("is-dragging");
+      resumeLater();
+    };
+    // Mouse over the row pauses it so a review can be read
+    const onEnter = (e) => {
+      if (e.pointerType === "mouse") pause();
+    };
+    const onLeave = (e) => {
+      if (e.pointerType === "mouse" && !holding) resumeLater();
+    };
+    // Trackpad sideways scroll
+    const onWheel = (e) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+        pause();
+        resumeLater();
+      }
+    };
+    // While the visitor's own scroll is still moving, keep waiting
+    const onScroll = () => {
+      if (!paused) return;
+      if (setW && (el.scrollLeft < 40 || el.scrollLeft > el.scrollWidth - el.clientWidth - 40)) {
+        el.scrollLeft = wrap(el.scrollLeft);
+      }
+      if (!holding) resumeLater();
+    };
+
+    measure();
+    raf = requestAnimationFrame(tick);
+    const ro = new ResizeObserver(measure);
+    ro.observe(el);
+    const io = new IntersectionObserver(([entry]) => (visible = entry.isIntersecting));
+    io.observe(el);
+    el.addEventListener("touchstart", onTouchStart, { passive: true });
+    el.addEventListener("touchend", onTouchEnd);
+    el.addEventListener("touchcancel", onTouchEnd);
+    el.addEventListener("pointerdown", onPointerDown);
+    el.addEventListener("pointermove", onPointerMove);
+    el.addEventListener("pointerup", onPointerUp);
+    el.addEventListener("pointercancel", onPointerUp);
+    el.addEventListener("pointerenter", onEnter);
+    el.addEventListener("pointerleave", onLeave);
+    el.addEventListener("wheel", onWheel, { passive: true });
+    el.addEventListener("scroll", onScroll, { passive: true });
+    el.addEventListener("focusin", pause);
+    el.addEventListener("focusout", resumeLater);
+    return () => {
+      cancelAnimationFrame(raf);
+      clearTimeout(timer);
+      ro.disconnect();
+      io.disconnect();
+      el.removeEventListener("touchstart", onTouchStart);
+      el.removeEventListener("touchend", onTouchEnd);
+      el.removeEventListener("touchcancel", onTouchEnd);
+      el.removeEventListener("pointerdown", onPointerDown);
+      el.removeEventListener("pointermove", onPointerMove);
+      el.removeEventListener("pointerup", onPointerUp);
+      el.removeEventListener("pointercancel", onPointerUp);
+      el.removeEventListener("pointerenter", onEnter);
+      el.removeEventListener("pointerleave", onLeave);
+      el.removeEventListener("wheel", onWheel);
+      el.removeEventListener("scroll", onScroll);
+      el.removeEventListener("focusin", pause);
+      el.removeEventListener("focusout", resumeLater);
+    };
+  }, []);
+
+  return (
+    <div
+      ref={ref}
+      role="region"
+      aria-label="Client reviews. Swipe or drag to scroll."
+      tabIndex={0}
+      className="review-rail flex gap-10 overflow-x-auto overscroll-x-contain outline-none md:gap-14"
+    >
+      {[...items, ...items, ...items].map((item, i) => (
+        <ReviewCard key={i} item={item} />
+      ))}
+    </div>
   );
 }
 
@@ -151,7 +316,7 @@ export default function Testimonials() {
           <span className="text-white">/Client stories</span>
         </Reveal>
 
-        <Reveal as="h2" delay={80} className="mt-10 flex items-end gap-3 font-display text-[56px] leading-[0.9] font-bold tracking-[-0.05em] lowercase md:text-[104px]">
+        <Reveal as="h2" delay={80} className="mt-10 flex items-end gap-3 font-display text-[56px] leading-[0.9] font-medium tracking-[-0.05em] lowercase md:text-[104px]">
           <span className="mb-[0.12em] flex gap-1.5" aria-hidden="true">
             <span className="size-3 rounded-full bg-blue-500 md:size-4" />
             <span className="size-3 rounded-full bg-slate-500 md:size-4" />
@@ -160,13 +325,9 @@ export default function Testimonials() {
         </Reveal>
       </div>
 
-      {/* Endless row of reviews (pauses on hover) */}
-      <Reveal delay={150} className="group mt-14 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
-        <div className="flex w-max animate-marquee-slow gap-10 group-hover:[animation-play-state:paused] md:gap-14">
-          {[...mixed, ...mixed].map((item, i) => (
-            <ReviewCard key={i} item={item} />
-          ))}
-        </div>
+      {/* Endless row of reviews: scrolls by itself, visitors can also swipe or drag it */}
+      <Reveal delay={150} className="mt-14 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+        <ReviewRail items={mixed} />
       </Reveal>
 
       {/* Featured quote */}
@@ -186,7 +347,7 @@ export default function Testimonials() {
                 <span className="flex items-center gap-3">
                   <Avatar name={featured.client || "Upwork client"} source="upwork" />
                   <span>
-                    <span className="block text-[14px] font-semibold tracking-wide uppercase">{featured.client || "Upwork client"}</span>
+                    <span className="block text-[14px] font-medium tracking-wide uppercase">{featured.client || "Upwork client"}</span>
                     <span className="block text-[13px] tracking-wide text-slate-400 uppercase">Upwork client</span>
                   </span>
                 </span>

@@ -30,10 +30,10 @@ export function TwoTone({ white, grey, children }) {
 
 // Section headings further down a page: same look, a step smaller.
 export const sectionHeading =
-  "font-display text-[32px] leading-[1.1] font-bold tracking-[-0.025em] md:text-[48px]";
+  "font-display text-[32px] leading-[1.1] font-medium tracking-[-0.025em] md:text-[48px]";
 
 export const pageHeading =
-  "font-display text-[40px] leading-[1.05] font-bold tracking-[-0.03em] md:text-[64px]";
+  "font-display text-[40px] leading-[1.05] font-medium tracking-[-0.03em] md:text-[64px]";
 
 // The title at the top of every inner page (same style on every page):
 //   label  -> small dot label

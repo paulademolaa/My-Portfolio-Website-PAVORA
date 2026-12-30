@@ -68,9 +68,9 @@ export default function ChatWidget() {
 
       {/* "Questions?" teaser bubble */}
       {teaser && !open && (
-        <div className="animate-fade-in fixed right-6 bottom-24 z-[65] flex max-w-[260px] items-start gap-2 rounded-2xl rounded-br-md border border-ink-700 bg-ink-900 p-3.5 shadow-2xl">
+        <div className="animate-fade-in fixed right-4 bottom-[88px] z-[65] sm:right-6 sm:bottom-24 flex max-w-[260px] items-start gap-2 rounded-2xl rounded-br-md border border-ink-700 bg-ink-900 p-3.5 shadow-2xl">
           <button type="button" onClick={openChat} className="cursor-pointer text-left text-[13px] leading-relaxed text-slate-200">
-            Questions about working with Paul? <span className="font-semibold text-white">Ask me anything.</span>
+            Questions about working with Paul? <span className="font-medium text-white">Ask PAVORA anything.</span>
           </button>
           <button type="button" onClick={hideTeaser} aria-label="Dismiss" className="cursor-pointer text-slate-500 hover:text-white">
             <Icon name="close" className="size-4" />
@@ -78,21 +78,25 @@ export default function ChatWidget() {
         </div>
       )}
 
-      {/* Launcher button */}
+      {/* Launcher: "Ask PAVORA" pill */}
       <button
         type="button"
         onClick={() => (open ? setOpen(false) : openChat())}
-        aria-label={open ? "Close chat" : "Ask the PAVORA assistant"}
-        className={`group fixed right-5 bottom-5 z-[66] grid size-14 cursor-pointer place-items-center rounded-full bg-gradient-to-br from-blue-400 via-blue-600 to-blue-800 shadow-[0_12px_40px_-8px_rgba(37,99,235,0.8)] transition-all duration-500 ease-(--ease-premium) hover:scale-110 active:scale-95 sm:right-6 sm:bottom-6 ${
+        aria-label={open ? "Close chat" : "Ask PAVORA, the studio assistant"}
+        className={`group fixed right-4 bottom-4 z-[66] flex h-[58px] cursor-pointer items-center gap-3 rounded-full border border-blue-500/35 bg-ink-950/90 py-[6px] pr-5 pl-[6px] shadow-[0_14px_44px_-14px_rgba(37,99,235,0.75)] backdrop-blur-md transition-all duration-500 ease-(--ease-premium) hover:border-blue-400/60 active:scale-[0.97] sm:right-6 sm:bottom-6 ${
           open ? "max-sm:hidden" : ""
         }`}
       >
-        {!open && <span className="absolute inset-0 animate-ping rounded-full bg-blue-500/40 [animation-duration:2.5s]" />}
-        <span className={`relative transition-all duration-500 ${open ? "rotate-90 scale-0 opacity-0" : "scale-100 opacity-100"}`}>
-          <Symbol color="#FFFFFF" className="h-6 w-auto" />
+        <span className="relative grid size-[44px] shrink-0 place-items-center rounded-full bg-gradient-to-br from-blue-400 via-blue-600 to-blue-800 shadow-[0_0_24px_-4px_rgba(59,130,246,0.8)] transition-transform duration-500 ease-(--ease-premium) group-hover:scale-105">
+          <span className={`transition-all duration-500 ${open ? "rotate-90 scale-0 opacity-0" : "scale-100 opacity-100"}`}>
+            <Symbol color="#FFFFFF" className="h-5 w-auto" />
+          </span>
+          <span className={`absolute transition-all duration-500 ${open ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0"}`}>
+            <Icon name="close" className="size-5 text-white" />
+          </span>
         </span>
-        <span className={`absolute transition-all duration-500 ${open ? "rotate-0 scale-100 opacity-100" : "-rotate-90 scale-0 opacity-0"}`}>
-          <Icon name="close" className="size-6 text-white" />
+        <span className="text-[16px] leading-none font-normal tracking-[-0.01em] whitespace-nowrap text-white">
+          {open ? "Close" : "Ask PAVORA"}
         </span>
       </button>
     </>

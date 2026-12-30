@@ -92,7 +92,7 @@ export function StatCards() {
                 ))}
               </span>
             </div>
-            <p className="font-display text-[34px] leading-none font-bold min-[360px]:text-[44px] tracking-[-0.03em] transition-transform duration-500 ease-(--ease-premium) group-hover:-translate-y-1 md:text-[72px] xl:text-[64px]">
+            <p className="font-display text-[34px] leading-none font-medium min-[360px]:text-[44px] tracking-[-0.03em] transition-transform duration-500 ease-(--ease-premium) group-hover:-translate-y-1 md:text-[72px] xl:text-[64px]">
               <Count {...stat} start={visible} />
             </p>
           </div>
@@ -131,7 +131,7 @@ export function ToolGrid({ tools }) {
                   className="size-full object-contain drop-shadow-[0_8px_20px_rgba(0,0,0,0.45)]"
                 />
               ) : (
-                <span className="font-display text-2xl font-bold text-blue-300">
+                <span className="font-display text-2xl font-medium text-blue-300">
                   {tool.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}
                 </span>
               )}
@@ -163,7 +163,7 @@ function Card({ step, i }) {
       className={`flex aspect-square w-full flex-col justify-between rounded-[28px] bg-gradient-to-br p-6 shadow-[0_30px_80px_-20px_rgba(37,99,235,0.55)] ${cardStyles[i % 4].bg}`}
     >
       <div className="flex items-center gap-3">
-        <span className="grid size-10 place-items-center rounded-xl bg-white/90 font-display text-sm font-bold text-ink-950">
+        <span className="grid size-10 place-items-center rounded-xl bg-white/90 font-display text-sm font-medium text-ink-950">
           {String(i + 1).padStart(2, "0")}
         </span>
         <span className="font-display text-2xl font-medium">{step.title}</span>
@@ -311,12 +311,12 @@ export function ClientInsights() {
             <span className="flex items-center justify-between gap-6">
               <span className="flex items-baseline gap-4 md:gap-6">
                 <span className="w-6 shrink-0 text-xs font-medium text-blue-400">{String(i + 1).padStart(2, "0")}</span>
-                <span className="font-display text-[22px] leading-[1.2] font-bold tracking-[-0.02em] transition-transform duration-500 ease-(--ease-premium) group-hover:translate-x-2 md:text-[32px]">
+                <span className="font-display text-[22px] leading-[1.2] font-medium tracking-[-0.02em] transition-transform duration-500 ease-(--ease-premium) group-hover:translate-x-2 md:text-[32px]">
                   {item.label}
                 </span>
               </span>
               <span className="shrink-0 text-sm text-slate-400">
-                <span className="font-display text-2xl font-bold text-white md:text-[32px]">{item.count}</span>{" "}
+                <span className="font-display text-2xl font-medium text-white md:text-[32px]">{item.count}</span>{" "}
                 {item.count === 1 ? "client" : "clients"}
               </span>
             </span>

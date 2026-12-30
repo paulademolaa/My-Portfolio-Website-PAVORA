@@ -153,7 +153,7 @@ export default function Project() {
           <Eyebrow>{project.type}</Eyebrow>
         </Reveal>
 
-        <h1 className="mt-5 font-display text-[44px] leading-[1] font-bold tracking-[-0.035em] sm:text-[64px] md:text-[96px]">
+        <h1 className="mt-5 font-display text-[44px] leading-[1] font-medium tracking-[-0.035em] sm:text-[64px] md:text-[96px]">
           <span className="line-mask" style={{ "--delay": "120ms" }}>
             <span>{project.title}</span>
           </span>
@@ -245,7 +245,7 @@ export default function Project() {
       {nextProjects.length > 0 && (
         <section className="pt-12 pb-28 md:pt-20 md:pb-40">
           <div className="mb-8 flex items-end justify-between gap-6 md:mb-10">
-            <Reveal as="h2" className="font-display text-[40px] leading-[1] font-bold tracking-[-0.03em] md:text-[64px]">
+            <Reveal as="h2" className="font-display text-[40px] leading-[1] font-medium tracking-[-0.03em] md:text-[64px]">
               Next <span className="text-slate-500">project</span>
             </Reveal>
             <Reveal delay={100}>

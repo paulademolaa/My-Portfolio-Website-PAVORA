@@ -37,7 +37,7 @@ function Hero() {
         </div>
 
         {/* Big headline. Everything inside uses "em" so it scales with the font size. */}
-        <h1 className="relative mt-8 font-display text-[54px] leading-[0.95] min-[360px]:text-[64px] font-bold tracking-[-0.04em] uppercase sm:text-[104px] lg:text-[160px]">
+        <h1 className="relative mt-8 font-display text-[54px] leading-[0.95] min-[360px]:text-[64px] font-medium tracking-[-0.04em] uppercase sm:text-[104px] lg:text-[160px]">
           <span className="line-mask" style={{ "--delay": "150ms" }}>
             <span>Creative</span>
           </span>
@@ -49,7 +49,7 @@ function Hero() {
           <img
             src="/images/paul-ademola.jpg"
             alt="Paul Ademola"
-            className="pop-in absolute top-[-0.21em] left-[0.25em] size-[0.75em] rounded-full border-[3px] border-white object-cover shadow-[0_10px_40px_rgba(37,99,235,0.45)]"
+            className="pop-in absolute top-[-0.44em] left-[-0.1em] size-[0.62em] rounded-full border-[3px] border-white object-cover shadow-[0_10px_40px_rgba(37,99,235,0.45)]"
             style={{ "--delay": "650ms" }}
           />
 

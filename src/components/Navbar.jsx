@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation } from "react-router-dom";
 import Logo from "./Logo.jsx";
 import Button from "./Button.jsx";
@@ -8,6 +8,7 @@ import { navLinks } from "../data/site.js";
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const closeRef = useRef(null);
   const location = useLocation();
 
   // Add a blurred background once the page is scrolled
@@ -21,9 +22,14 @@ export default function Navbar() {
   // Close the mobile menu when the page changes
   useEffect(() => setOpen(false), [location.pathname, location.hash]);
 
-  // Stop the page scrolling behind the open mobile menu
+  // Stop the page scrolling behind the open mobile menu, close it with Escape
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    closeRef.current?.focus({ preventScroll: true });
+    return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
   return (
@@ -61,67 +67,103 @@ export default function Navbar() {
           <div className="hidden justify-self-end md:block">
             <Link
               to="/contact"
-              className="group flex h-[42px] items-center gap-2.5 rounded-[9px] bg-white pr-[18px] pl-4 text-[13px] font-semibold tracking-[0.04em] text-ink-950 uppercase transition-all duration-300 ease-(--ease-premium) hover:bg-blue-100 active:scale-[0.97]"
+              className="group flex h-[42px] items-center gap-2.5 rounded-[9px] bg-white pr-[18px] pl-4 text-[13px] font-medium tracking-[0.04em] text-ink-950 uppercase transition-all duration-300 ease-(--ease-premium) hover:bg-blue-100 active:scale-[0.97]"
             >
               <span className="size-1.5 rounded-full bg-blue-600 transition-transform duration-300 group-hover:scale-150" />
               Start a project
             </Link>
           </div>
 
-          {/* Mobile menu button */}
+          {/* Mobile menu button: two thin lines */}
           <button
             type="button"
             onClick={() => setOpen(true)}
             aria-label="Open menu"
-            className="grid size-11 cursor-pointer place-items-center rounded-full bg-ink-800 transition-colors duration-300 hover:bg-ink-700 md:hidden"
+            aria-expanded={open}
+            className="group -mr-2.5 grid size-11 cursor-pointer place-items-center md:hidden"
           >
-            <Icon name="menu" />
+            <span className="flex w-[22px] flex-col items-end gap-[7px]">
+              <span className="h-[1.5px] w-full rounded-full bg-white" />
+              <span className="h-[1.5px] w-[15px] rounded-full bg-white transition-all duration-300 ease-(--ease-premium) group-hover:w-full" />
+            </span>
           </button>
         </nav>
       </header>
 
-      {/* Mobile full-screen menu */}
+      {/* Mobile menu: a panel that slides in from the right, the page blurs behind it */}
       <div
-        className={`fixed inset-0 z-[60] flex flex-col bg-ink-950 px-5 pt-[18px] pb-10 transition-all duration-500 ease-(--ease-premium) md:hidden ${
-          open ? "visible opacity-100" : "invisible opacity-0"
-        }`}
+        className={`fixed inset-0 z-[64] md:hidden ${open ? "visible" : "invisible delay-500"}`}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Menu"
         aria-hidden={!open}
       >
-        <div className="flex items-center justify-between">
-          <Logo />
-          <button
-            type="button"
-            onClick={() => setOpen(false)}
-            aria-label="Close menu"
-            className="grid size-11 cursor-pointer place-items-center rounded-full bg-ink-800 transition-transform duration-300 hover:rotate-90"
-          >
-            <Icon name="close" />
-          </button>
-        </div>
-
-        <ul className="mt-14 flex flex-col gap-3">
-          {[{ label: "Home", to: "/" }, ...navLinks].map((link, i) => (
-            <li
-              key={link.label}
-              className={`transition-all duration-700 ease-(--ease-premium) ${
-                open ? "translate-y-0 opacity-100" : "translate-y-6 opacity-0"
-              }`}
-              style={{ transitionDelay: open ? `${120 + i * 60}ms` : "0ms" }}
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-label="Close menu"
+          onClick={() => setOpen(false)}
+          className={`absolute inset-0 cursor-default bg-ink-950/55 backdrop-blur-md transition-opacity duration-500 ease-(--ease-premium) ${
+            open ? "opacity-100" : "opacity-0"
+          }`}
+        />
+        <div
+          className={`absolute inset-y-0 right-0 flex w-[84%] max-w-[380px] flex-col bg-[#050a1c] shadow-[-40px_0_80px_-30px_rgba(0,0,0,0.9)] transition-transform duration-500 ease-(--ease-premium) ${
+            open ? "translate-x-0" : "translate-x-full"
+          }`}
+        >
+          <div className="flex h-[70px] items-center justify-between pr-2.5 pl-7">
+            <Logo />
+            <button
+              ref={closeRef}
+              type="button"
+              onClick={() => setOpen(false)}
+              aria-label="Close menu"
+              className="grid size-11 cursor-pointer place-items-center text-white transition-transform duration-300 hover:rotate-90"
             >
-              <Link
-                to={link.to}
-                className="font-display text-[32px] leading-[1.2] font-medium text-white transition-colors hover:text-blue-500"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
-        </ul>
+              <svg viewBox="0 0 24 24" className="size-[22px]" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
+                <path d="M5 5l14 14M19 5L5 19" />
+              </svg>
+            </button>
+          </div>
 
-        <div className="mt-auto">
-          <Button to="/contact" className="w-full">
-            Let's talk
-          </Button>
+          <ul className="mt-10 flex flex-col px-7">
+            {[{ label: "Home", to: "/" }, ...navLinks].map((link, i) => (
+              <li
+                key={link.label}
+                className={`transition-all duration-700 ease-(--ease-premium) ${
+                  open ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"
+                }`}
+                style={{ transitionDelay: open ? `${140 + i * 50}ms` : "0ms" }}
+              >
+                <NavLink
+                  to={link.to}
+                  end={link.to === "/"}
+                  className={({ isActive }) =>
+                    `flex items-center gap-3 py-[15px] text-[20px] leading-[1.2] font-normal tracking-[-0.01em] transition-colors duration-300 ${
+                      isActive && !link.to.includes("#") ? "text-white" : "text-slate-300 hover:text-white"
+                    }`
+                  }
+                >
+                  {({ isActive }) => (
+                    <>
+                      {link.label}
+                      {isActive && !link.to.includes("#") && <span className="size-1.5 rounded-full bg-blue-500" />}
+                    </>
+                  )}
+                </NavLink>
+              </li>
+            ))}
+          </ul>
+
+          <div
+            className={`mt-10 px-7 transition-all duration-700 ease-(--ease-premium) ${
+              open ? "translate-x-0 opacity-100" : "translate-x-6 opacity-0"
+            }`}
+            style={{ transitionDelay: open ? "460ms" : "0ms" }}
+          >
+            <Button to="/contact">Start a project</Button>
+          </div>
         </div>
       </div>
     </>
