@@ -1,16 +1,16 @@
-import { useEffect, useRef, useState } from "react";
 import Button from "../components/Button.jsx";
 import Stats from "../components/Stats.jsx";
 import SectionTitle from "../components/SectionTitle.jsx";
 import WorkStack from "../components/WorkStack.jsx";
-import ServiceRow from "../components/ServiceRow.jsx";
+import ServiceGroups from "../components/ServiceGroups.jsx";
 import Testimonials from "../components/Testimonials.jsx";
 import Mockup from "../components/Mockups.jsx";
 import HeroBackground from "../components/HeroBackground.jsx";
 import Reveal from "../components/Reveal.jsx";
+import Icon from "../components/Icons.jsx";
 import { Symbol } from "../components/Logo.jsx";
 import { projects } from "../data/projects.js";
-import { services } from "../data/content.js";
+import { servicesGuide } from "../data/content.js";
 import { site } from "../data/site.js";
 import { useSeo } from "../components/Seo.jsx";
 import { Eyebrow, pageHeading } from "../components/PageTitle.jsx";
@@ -146,62 +146,27 @@ function SelectedWorks() {
 
 /* ---------------- Services ---------------- */
 function Services() {
-  const listRef = useRef(null);
-  const [fill, setFill] = useState(0);
-
-  useEffect(() => {
-    const el = listRef.current;
-    if (!el) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      setFill(el.offsetHeight);
-      return;
-    }
-    let frame;
-    const update = () => {
-      frame = null;
-      const r = el.getBoundingClientRect();
-      const drawn = window.innerHeight * 0.6 - r.top; // the line follows a point 60% down the screen
-      setFill(Math.max(0, Math.min(r.height, drawn)));
-    };
-    const onScroll = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    window.addEventListener("scroll", onScroll, { passive: true });
-    window.addEventListener("resize", onScroll);
-    return () => {
-      window.removeEventListener("scroll", onScroll);
-      window.removeEventListener("resize", onScroll);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
-
   return (
     <section id="services" className="container-page flex scroll-mt-24 flex-col gap-14 pt-28 lg:pt-40">
       <SectionTitle
         label="Services"
         title="Services"
         grey="from logo to launch"
-        intro="Logo and brand identity, flyers and ads, Figma design, website development and pitch decks. Everything your brand needs to launch."
+        intro="Three ways we help, in the order most projects follow. We design your brand, build your website, then help the right people find you."
       />
-      {/* The services as one connected process — the line draws itself as you scroll */}
-      <div ref={listRef} className="relative border-t border-ink-800 pl-12 md:pl-20">
-        <span className="pointer-events-none absolute top-0 bottom-0 left-[15.5px] w-px bg-ink-800 md:left-[23.5px]" aria-hidden="true" />
-        <span
-          className="pointer-events-none absolute top-0 left-[15px] w-[2px] bg-gradient-to-b from-blue-400/0 via-blue-500 to-blue-400 md:left-[23px]"
-          style={{ height: fill }}
-          aria-hidden="true"
-        >
-          <span className="absolute -bottom-1.5 left-1/2 size-3 -translate-x-1/2 rounded-full bg-blue-400 shadow-[0_0_16px_4px_rgba(96,165,250,0.7)]" />
-        </span>
-        {services.map((service, i) => (
-          <ServiceRow key={service.title} service={service} index={i} fill={fill} />
-        ))}
-      </div>
-      <Reveal className="flex justify-center">
-        <Button to="/services" variant="secondary">
-          Explore all services
+      <ServiceGroups />
+      <Reveal className="flex flex-col items-center gap-3 sm:flex-row sm:justify-center">
+        <Button to="/services" variant="secondary" icon="arrow-up-right" className="w-full sm:w-auto">
+          See all services
         </Button>
+        <a
+          href={servicesGuide.href}
+          download
+          className="group inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] leading-[1.5] font-medium text-slate-300 transition-colors duration-300 hover:text-white sm:w-auto"
+        >
+          <Icon name="download" className="size-5 transition-transform duration-300 group-hover:translate-y-0.5" />
+          Get the free guide (PDF)
+        </a>
       </Reveal>
     </section>
   );

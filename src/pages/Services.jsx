@@ -1,11 +1,11 @@
 import Button, { GlowLayers } from "../components/Button.jsx";
 import PageTitle, { Eyebrow, sectionHeading } from "../components/PageTitle.jsx";
 import Icon from "../components/Icons.jsx";
-import Mockup from "../components/Mockups.jsx";
+import ServiceGroups from "../components/ServiceGroups.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { ProcessCards } from "../components/AboutCards.jsx";
 import { SymbolHairline } from "../components/Logo.jsx";
-import { phases, services, servicesGuide } from "../data/content.js";
+import { phases, servicesGuide } from "../data/content.js";
 import { useSeo } from "../components/Seo.jsx";
 
 // The full-detail PDF lives in public/files/ — replace the file to update it
@@ -28,7 +28,7 @@ function DownloadButton({ variant = "primary", className = "" }) {
 }
 
 export default function Services() {
-  useSeo({ title: "Services", description: "Brand strategy, logo and brand identity, UI/UX design in Figma, website development and pitch decks. One designer takes your idea from brand to launch." });
+  useSeo({ title: "Services", description: "Logo and brand identity, UI/UX design, pitch decks, website development, brand strategy and flyers & ads. One studio takes your brand from idea to launch." });
   return (
     <>
       {/* Header */}
@@ -40,7 +40,7 @@ export default function Services() {
           label="Services"
           white="Everything your brand needs."
           grey="From logo to launch."
-          intro="Brand identity, websites, apps and pitch decks, designed and built by one studio."
+          intro="Design, Build and Visibility. Everything your brand needs, from the first logo to the day people find you online."
         />
         <Reveal delay={240} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <DownloadButton className="w-full py-3.5 sm:w-auto sm:py-3" />
@@ -51,29 +51,9 @@ export default function Services() {
       </section>
       </div>
 
-      {/* Service cards */}
-      <section className="container-page pt-14 md:pt-28">
-        <div className="grid grid-cols-1 gap-6 sm:auto-rows-fr sm:grid-cols-2 lg:grid-cols-3">
-          {services.map((s, i) => (
-            <Reveal key={s.title} delay={(i % 3) * 100} className="h-full min-w-0">
-              <article className="group flex h-full min-w-0 flex-col gap-5 overflow-hidden glass-card rounded-3xl p-6 transition-all duration-500 ease-(--ease-premium) hover:-translate-y-1.5 hover:border-blue-500/60 hover:shadow-[0_24px_60px_-24px_rgba(37,99,235,0.55)] md:p-7">
-                <div className="min-w-0 overflow-hidden rounded-2xl">
-                  <Mockup
-                    kind={s.art}
-                    className="aspect-[420/240] w-full transition-transform duration-700 ease-(--ease-premium) group-hover:scale-[1.04] group-hover:-rotate-1"
-                  />
-                </div>
-                <span className="text-[13px] font-medium tracking-[0.1em] text-slate-500 transition-colors duration-300 group-hover:text-blue-400">
-                  {String(i + 1).padStart(2, "0")}
-                </span>
-                <h2 className="-mt-2 font-display text-xl leading-[1.3] font-medium transition-transform duration-500 ease-(--ease-premium) group-hover:translate-x-1.5">
-                  {s.title}
-                </h2>
-                <p className="leading-[1.6] text-slate-400">{s.description}</p>
-              </article>
-            </Reveal>
-          ))}
-        </div>
+      {/* The three service groups, with what each service includes */}
+      <section className="container-page pt-14 md:pt-24">
+        <ServiceGroups detailed />
       </section>
 
       {/* How it works — same scroll animation as "How I work" on the About page */}
@@ -105,7 +85,7 @@ export default function Services() {
               Want the <span className="text-blue-200">full picture?</span>
             </h2>
             <p className="mt-3 leading-[1.6] text-blue-100">
-              Download the free guide to see every service step by step, the tools we use and what you get at each phase.
+              Download the free guide to see every service step by step and what you get at each phase.
             </p>
           </div>
           <DownloadButton variant="light" className="relative mt-2 w-full shrink-0 py-3.5 text-[13px] whitespace-nowrap min-[360px]:text-[14px] sm:w-auto sm:text-[15px] md:mt-0 md:py-3" />
