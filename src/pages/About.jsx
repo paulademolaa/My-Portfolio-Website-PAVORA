@@ -96,7 +96,7 @@ export default function About() {
             </h2>
           </Reveal>
           <Reveal delay={100} as="p" className="mx-auto max-w-[520px] leading-[1.6] text-slate-400">
-            The design software behind every project, from the first sketch to the final file.
+            The software behind every project, from the first wireframe to the shipped build.
           </Reveal>
         </div>
         <ToolGrid tools={tools} />

@@ -110,7 +110,7 @@ export function ToolGrid({ tools }) {
   const [ref, visible] = useInView({ threshold: 0.2 });
 
   return (
-    <div ref={ref} className="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-4">
+    <div ref={ref} className="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
       {tools.map((tool, i) => (
         <div
           key={tool.name}

@@ -66,7 +66,15 @@ function Hero() {
             </span>
           </span>
 
-          {/* Tool icon */}
+          {/* Tool icons */}
+          <span className="pop-in absolute top-[1.69em] left-[-0.16em] w-max" style={{ "--delay": "950ms" }}>
+            <img
+              src="/images/vscode.webp"
+              alt=""
+              className="w-[0.45em] max-w-none animate-float-slow drop-shadow-[0_12px_24px_rgba(37,99,235,0.5)]"
+              style={{ "--tilt": "-12deg", animationDelay: "1s" }}
+            />
+          </span>
           <span
             className="pop-in absolute top-[1.75em] left-[4.1em] w-max sm:top-[2.75em] sm:left-[4.4em]"
             style={{ "--delay": "1100ms" }}
