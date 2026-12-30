@@ -20,7 +20,9 @@ export const site = {
   links: {
     upwork: "https://www.upwork.com/freelancers/~01c9c0334f82ec5468",
     linkedin: "https://www.linkedin.com/in/paul-ademola-68697226b",
-    instagram: "https://www.instagram.com/designerpaul1",
+    instagram: "https://www.instagram.com/pavorastudio",
+    // Your X profile link. Leave it empty ("") to hide the X icon.
+    x: "",
     // Your Calendly booking page (used by the chatbot's "Book a call" button)
     calendly: "https://calendly.com/pauladebaria/30min",
   },
@@ -59,8 +61,10 @@ export const navLinks = [
   { label: "Contact", to: "/contact" },
 ];
 
+// Links with an empty href are left out automatically.
 export const socialLinks = [
+  { label: "X", href: site.links.x, icon: "x" },
   { label: "LinkedIn", href: site.links.linkedin, icon: "linkedin" },
-  { label: "Upwork", href: site.links.upwork, icon: "upwork" },
   { label: "Instagram", href: site.links.instagram, icon: "instagram" },
-];
+  { label: "Upwork", href: site.links.upwork, icon: "upwork" },
+].filter((link) => link.href);
