@@ -61,7 +61,7 @@ function Card({ type, filter, limit, onAsk, onNavigate }) {
             onClick={() => onAsk(serviceAsk[s.title] || s.title)}
             className="group flex cursor-pointer items-center gap-3 rounded-xl border border-ink-700 bg-ink-950/60 p-3 text-left transition-all duration-300 hover:border-blue-500/60 hover:bg-ink-800"
           >
-            <span className="font-display text-xs font-medium text-blue-400">{String(i + 1).padStart(2, "0")}</span>
+            <span className="font-display text-xs font-semibold text-blue-400">{String(i + 1).padStart(2, "0")}</span>
             <span className="flex-1">
               <span className="block text-sm font-medium text-white">{s.title}</span>
               <span className="line-clamp-1 text-xs text-slate-400">{s.description}</span>
@@ -81,7 +81,7 @@ function Card({ type, filter, limit, onAsk, onNavigate }) {
             {t.logo ? (
               <img src={t.logo} alt="" className="size-8 object-contain" />
             ) : (
-              <span className="grid size-8 place-items-center rounded-lg bg-ink-800 font-display text-[11px] font-medium text-blue-300">
+              <span className="grid size-8 place-items-center rounded-lg bg-ink-800 font-display text-[11px] font-semibold text-blue-300">
                 {t.name.split(" ").map((w) => w[0]).join("").slice(0, 2)}
               </span>
             )}
@@ -100,7 +100,7 @@ function Card({ type, filter, limit, onAsk, onNavigate }) {
       <ol className="grid gap-2">
         {process.map((p, i) => (
           <li key={p.title} className="flex gap-3 rounded-xl bg-gradient-to-r from-blue-600/25 to-transparent p-3">
-            <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white/90 font-display text-[11px] font-medium text-ink-950">
+            <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white/90 font-display text-[11px] font-semibold text-ink-950">
               {i + 1}
             </span>
             <span>
@@ -181,7 +181,7 @@ function Card({ type, filter, limit, onAsk, onNavigate }) {
         rel="noreferrer"
         className="flex items-center gap-3 rounded-xl border border-upwork/40 bg-upwork/10 p-3 transition-colors hover:bg-upwork/20"
       >
-        <span className="font-display text-3xl font-medium text-white">{upworkRating.score}</span>
+        <span className="font-display text-3xl font-semibold text-white">{upworkRating.score}</span>
         <span className="flex-1">
           <Stars value={upworkRating.score} />
           <span className="mt-1 block text-xs text-slate-300">

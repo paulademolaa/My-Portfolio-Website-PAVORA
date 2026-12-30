@@ -24,7 +24,7 @@ export default function WorkCard({ project, delay = 0 }) {
           </span>
         </div>
         <div className="flex flex-col gap-1 px-1">
-          <h3 className="font-display text-xl leading-[1.3] font-medium tracking-[-0.005em] transition-colors duration-300 group-hover:text-blue-400">
+          <h3 className="font-display text-xl leading-[1.3] font-semibold tracking-[-0.005em] transition-colors duration-300 group-hover:text-blue-400">
             {project.title}
           </h3>
           <p className="leading-[1.6] text-slate-400">{project.type}</p>

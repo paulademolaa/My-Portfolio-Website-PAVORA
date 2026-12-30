@@ -60,7 +60,7 @@ function Avatar({ name, source, size = "size-12" }) {
   }
   return (
     <span
-      className={`grid ${size} shrink-0 place-items-center rounded-xl bg-gradient-to-br font-display text-lg font-medium text-white ${
+      className={`grid ${size} shrink-0 place-items-center rounded-xl bg-gradient-to-br font-display text-lg font-semibold text-white ${
         source === "direct" ? "from-slate-500 to-ink-700" : "from-blue-500 to-blue-800"
       }`}
     >
@@ -287,7 +287,7 @@ function FeaturedQuote({ text }) {
   return (
     <blockquote
       ref={ref}
-      className="font-display text-[26px] leading-[1.3] font-medium tracking-[-0.02em] md:text-[40px] lg:text-[44px]"
+      className="font-display text-[26px] leading-[1.3] font-semibold tracking-[-0.02em] md:text-[40px] lg:text-[44px]"
     >
       {words.map((w, i) => (
         <span key={i} className={`transition-colors duration-300 ${i < lit ? "text-white" : "text-slate-700"}`}>
@@ -316,7 +316,7 @@ export default function Testimonials() {
           <span className="text-white">/Client stories</span>
         </Reveal>
 
-        <Reveal as="h2" delay={80} className="mt-10 flex items-end gap-3 font-display text-[56px] leading-[0.9] font-medium tracking-[-0.05em] lowercase md:text-[104px]">
+        <Reveal as="h2" delay={80} className="mt-10 flex items-end gap-3 font-display text-[56px] leading-[0.9] font-semibold tracking-[-0.05em] lowercase md:text-[104px]">
           <span className="mb-[0.12em] flex gap-1.5" aria-hidden="true">
             <span className="size-3 rounded-full bg-blue-500 md:size-4" />
             <span className="size-3 rounded-full bg-slate-500 md:size-4" />
