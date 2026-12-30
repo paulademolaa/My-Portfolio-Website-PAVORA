@@ -34,13 +34,16 @@ export default function Navbar() {
 
   return (
     <>
-      {/* Top bar: logo, tab-style links in the middle, button on the right (like Orenza) */}
+      {/* Top bar. Phones: a floating rounded bar set in from the edges (like The Profixr).
+          Desktop: full-width bar with tab-style links in the middle (like Orenza). */}
       <header
-        className={`fixed inset-x-0 top-0 z-50 border-b backdrop-blur-[18px] transition-colors duration-500 ease-(--ease-premium) ${
-          scrolled ? "border-ink-800/80 bg-ink-950/80" : "border-transparent bg-ink-950/40"
+        className={`fixed inset-x-3 top-3 z-50 rounded-full border backdrop-blur-[18px] transition-colors duration-500 ease-(--ease-premium) md:inset-x-0 md:top-0 md:rounded-none md:border-x-0 md:border-t-0 ${
+          scrolled
+            ? "border-white/10 bg-ink-900/85 shadow-[0_12px_40px_-16px_rgba(0,0,0,0.8)] md:border-ink-800/80 md:bg-ink-950/80 md:shadow-none"
+            : "border-white/[0.07] bg-ink-900/55 md:border-transparent md:bg-ink-950/40"
         }`}
       >
-        <nav className="mx-auto flex h-[70px] max-w-[1440px] items-center justify-between px-5 md:grid md:h-[78px] md:grid-cols-[1fr_auto_1fr] md:gap-4 md:px-6">
+        <nav className="mx-auto flex h-[60px] max-w-[1440px] items-center justify-between pr-2 pl-4 md:grid md:h-[78px] md:grid-cols-[1fr_auto_1fr] md:gap-4 md:px-6">
           <Logo />
 
           {/* Desktop links, shown as tabs */}
@@ -80,7 +83,7 @@ export default function Navbar() {
             onClick={() => setOpen(true)}
             aria-label="Open menu"
             aria-expanded={open}
-            className="group -mr-2.5 grid size-11 cursor-pointer place-items-center md:hidden"
+            className="group grid size-11 cursor-pointer place-items-center md:hidden"
           >
             <span className="flex w-[22px] flex-col items-end gap-[7px]">
               <span className="h-[1.5px] w-full rounded-full bg-white" />
@@ -112,7 +115,7 @@ export default function Navbar() {
             open ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          <div className="flex h-[70px] items-center justify-between pr-2.5 pl-7">
+          <div className="mt-3 flex h-[60px] items-center justify-between pr-5 pl-7">
             <Logo />
             <button
               ref={closeRef}
