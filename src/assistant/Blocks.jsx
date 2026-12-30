@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import Icon from "../components/Icons.jsx";
 import { ACTIONS, upworkRating, upworkReviews } from "../data/assistant.js";
-import { services, tools, process } from "../data/content.js";
+import { services, tools, processSteps, phases } from "../data/content.js";
 import { projects } from "../data/projects.js";
 import { clientInsights, site } from "../data/site.js";
 import { openBooking } from "./calendly.js";
@@ -98,14 +98,14 @@ function Card({ type, filter, limit, onAsk, onNavigate }) {
   if (type === "process") {
     return (
       <ol className="grid gap-2">
-        {process.map((p, i) => (
-          <li key={p.title} className="flex gap-3 rounded-xl bg-gradient-to-r from-blue-600/25 to-transparent p-3">
+        {processSteps.map((p, i) => (
+          <li key={p.short} className="flex gap-3 rounded-xl bg-gradient-to-r from-blue-600/25 to-transparent p-3">
             <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-white/90 font-display text-[11px] font-semibold text-ink-950">
               {i + 1}
             </span>
             <span>
-              <span className="block text-sm font-medium text-white">{p.title}</span>
-              <span className="block text-xs leading-relaxed text-slate-300">{p.text}</span>
+              <span className="block text-sm font-medium text-white">{p.short}</span>
+              <span className="block text-xs leading-relaxed text-slate-300">{phases[i]?.text}</span>
             </span>
           </li>
         ))}

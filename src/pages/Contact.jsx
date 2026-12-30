@@ -8,6 +8,7 @@ import { site, socialLinks, stats } from "../data/site.js";
 import { useSeo } from "../components/Seo.jsx";
 import { Eyebrow, pageHeading, sectionHeading } from "../components/PageTitle.jsx";
 import Button from "../components/Button.jsx";
+import LocalTime from "../components/LocalTime.jsx";
 
 // Form fields: underline only, with small capital labels (Vesper style)
 const inputClass =
@@ -127,7 +128,7 @@ export default function Contact() {
             </span>
           </h1>
           <Reveal delay={240} as="p" className="max-w-[560px] text-lg leading-[1.6] text-slate-400">
-            New projects, collaborations or questions. I read every message and usually reply within a few hours.
+            New projects, collaborations or questions. I read every message and usually reply {site.replyTime}.
           </Reveal>
         </div>
         <div className="mt-14 h-px w-full bg-ink-800 md:mt-16" />
@@ -196,7 +197,10 @@ export default function Contact() {
               </InfoRow>
             )}
             <InfoRow label="Response time">
-              <p className="text-slate-300">Usually within a few hours</p>
+              <p className="text-slate-300">Usually {site.replyTime}</p>
+            </InfoRow>
+            <InfoRow label="Local time">
+              <LocalTime showYours className="text-slate-300" />
             </InfoRow>
             <InfoRow label="Prefer to talk?">
               <button

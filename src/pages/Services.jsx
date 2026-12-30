@@ -1,11 +1,12 @@
 import Button, { GlowLayers } from "../components/Button.jsx";
-import PageTitle, { Eyebrow, sectionHeading } from "../components/PageTitle.jsx";
+import PageTitle from "../components/PageTitle.jsx";
 import Icon from "../components/Icons.jsx";
 import ServiceGroups from "../components/ServiceGroups.jsx";
 import Reveal from "../components/Reveal.jsx";
-import { ProcessCards } from "../components/AboutCards.jsx";
+import ProcessSteps, { WorkingTogether } from "../components/ProcessSteps.jsx";
 import { SymbolHairline } from "../components/Logo.jsx";
-import { phases, servicesGuide } from "../data/content.js";
+import { servicesGuide } from "../data/content.js";
+import { site } from "../data/site.js";
 import { useSeo } from "../components/Seo.jsx";
 
 // The full-detail PDF lives in public/files/ — replace the file to update it
@@ -28,7 +29,7 @@ function DownloadButton({ variant = "primary", className = "" }) {
 }
 
 export default function Services() {
-  useSeo({ title: "Services", description: "Logo and brand identity, UI/UX design, pitch decks, website development, brand strategy and flyers & ads. One studio takes your brand from idea to launch." });
+  useSeo({ title: "Services", description: "Logo and brand identity, UI/UX design, pitch decks, website development, brand strategy and flyers & ads. See every step, what you bring and what you get, from idea to launch." });
   return (
     <>
       {/* Header */}
@@ -56,22 +57,18 @@ export default function Services() {
         <ServiceGroups detailed />
       </section>
 
-      {/* How it works — same scroll animation as "How I work" on the About page */}
+      {/* How it works: one card per step with what you bring and what you get */}
       <section className="container-page pt-24 lg:pt-[120px]">
-        <ProcessCards
-          steps={phases}
-          heading={
-            <div className="flex flex-col items-center gap-4 text-center">
-              <Eyebrow>Process</Eyebrow>
-              <h2 className={sectionHeading}>
-                How it <span className="text-slate-500">works</span>
-              </h2>
-              <p className="mx-auto max-w-[520px] leading-[1.6] text-slate-400">
-                Every project starts with the logo. You can stop after any phase.
-              </p>
-            </div>
-          }
-        />
+        <ProcessSteps />
+      </section>
+
+      {/* What working together feels like */}
+      <section className="container-page pt-24 lg:pt-[120px]">
+        <WorkingTogether />
+        <Reveal className="mt-4 flex flex-col items-start gap-4 sm:flex-row sm:items-center sm:gap-6">
+          <Button to="/contact">Start a project</Button>
+          {site.replyTime && <p className="text-[15px] text-slate-400">I usually reply {site.replyTime}.</p>}
+        </Reveal>
       </section>
 
       {/* Download CTA */}

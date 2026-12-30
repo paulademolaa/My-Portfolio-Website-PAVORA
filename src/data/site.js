@@ -16,6 +16,11 @@ export const site = {
   // Shown on the Contact page, in the footer and by the chatbot.
   // The contact form opens the visitor's email app addressed to this.
   email: "pavorastudio@gmail.com",
+  // How fast you usually reply. Shown on the Contact page and under "Start a project" buttons.
+  replyTime: "within a few hours",
+  // Your time zone, for the live "local time" clock
+  timeZone: "Africa/Lagos",
+  city: "Lagos",
 
   links: {
     upwork: "https://www.upwork.com/freelancers/~01c9c0334f82ec5468",

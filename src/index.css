@@ -177,6 +177,41 @@
     transform: rotateY(360deg);
   }
 
+  /* Home process strip: a light running between the steps */
+  .strip-light-x {
+    left: -40%;
+    animation: strip-x 2.8s linear infinite;
+  }
+  .strip-light-y {
+    top: -40%;
+    animation: strip-y 2.8s linear infinite;
+  }
+  @keyframes strip-x {
+    to {
+      left: 100%;
+    }
+  }
+  @keyframes strip-y {
+    to {
+      top: 100%;
+    }
+  }
+
+  /* Process card: one ring that grows out of the clicked button */
+  .animate-ping-once {
+    animation: ping-once 0.9s var(--ease-premium) forwards;
+  }
+  @keyframes ping-once {
+    from {
+      opacity: 1;
+      transform: scale(1);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1.6);
+    }
+  }
+
   /* Footer logo: a light that keeps running round every outline */
   .logo-glow {
     overflow: visible;

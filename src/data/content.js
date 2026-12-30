@@ -80,6 +80,56 @@ export const phases = [
   { title: "Presentation", text: "A pitch deck in your brand style, ready for investors, partners or customers.", tag: "Phase 4" },
 ];
 
+// The step-by-step process on the Services page (and the short version on Home).
+// fromYou: what the client brings. youGet: what they walk away with.
+// visual: which live card is drawn next to the step (brand, design, build, pitch).
+export const processSteps = [
+  {
+    short: "Brand",
+    title: "Start with your brand.",
+    text: "Your logo is the foundation. Your website, social media and presentations are all built around it, so it always comes first.",
+    quote: "We get to know your idea, your audience and what makes you different before we design anything.",
+    fromYou: ["Your idea and what makes you different", "Who your customers are", "Feedback on the logo concepts"],
+    youGet: ["Brand vision, personality and tone of voice", "Your logo shown in real-life mockups", "Colours, fonts and brand guidelines", "Final logo files, plus flyers and ads if you want them"],
+    visual: "brand",
+  },
+  {
+    short: "Design",
+    title: "See it before it's built.",
+    text: "We design your website or app in Figma, page by page for desktop and phone, so you can click through it before any code is written.",
+    quote: "You click through your website like it's already live, and your feedback shapes every page.",
+    fromYou: ["The pages, features and goals you have in mind", "Your feedback at each review"],
+    youGet: ["Sitemap and user flows", "Every page designed for desktop and mobile", "A clickable prototype", "A design that's ready to build"],
+    visual: "design",
+  },
+  {
+    short: "Build",
+    title: "Build it and launch it.",
+    text: "If you want to go live, the Figma design becomes a fast website that works on phones, tablets and computers.",
+    quote: "What you approved in Figma is what goes live.",
+    fromYou: ["Your final text and images", "Access to your domain, or help picking one"],
+    youGet: ["Every page built to match the design", "Contact forms and animations", "Testing on different devices and browsers", "Launch, a walkthrough and support after launch"],
+    visual: "build",
+  },
+  {
+    short: "Pitch",
+    title: "Pitch it with confidence.",
+    text: "When you're ready to show your business to investors, partners or customers, we design the deck in your brand style.",
+    quote: "Your story, your brand and your website, all in one deck.",
+    fromYou: ["Who you're pitching to and why", "Your key facts and numbers"],
+    youGet: ["A clear story outline", "Every slide in your brand style", "Website mockups, charts and images", "A deck ready to share or present"],
+    visual: "pitch",
+  },
+];
+
+// "What working with me feels like" on the Services page
+export const workingTogether = [
+  { title: "One person, start to finish", text: "You talk to the person who designs and builds your brand. No hand-offs between freelancers, and nothing lost along the way." },
+  { title: "You see it early", text: "Logo concepts in mockups, then a clickable prototype. You see the work before it's final, so your feedback shapes it." },
+  { title: "Clear steps", text: "You always know which step we're on and what comes next. Start with the logo and stop after any step." },
+  { title: "It's yours at the end", text: "Final logo files, brand guidelines, designs and your live website all belong to you." },
+];
+
 // The downloadable guide on the Services page (file lives in public/files/)
 export const servicesGuide = { href: "/files/PAVORA-What-We-Do.pdf", label: "What We Do at PAVORA (PDF)" };
 
