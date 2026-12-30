@@ -9,6 +9,7 @@ import { topics, upworkRating } from "../data/assistant.js";
 import { site } from "../data/site.js";
 import { useSeo } from "../components/Seo.jsx";
 import PageTitle, { Eyebrow, sectionHeading } from "../components/PageTitle.jsx";
+import { Selected } from "../components/FigmaCursor.jsx";
 
 // FAQ questions come from src/data/assistant.js (any topic with a `faq`),
 // so the page and the assistant always say the same thing.
@@ -121,7 +122,10 @@ export default function Faq() {
         <Reveal className="flex flex-col items-start gap-4">
           <Eyebrow>FAQ</Eyebrow>
           <h2 className={sectionHeading}>
-            Frequently asked <span className="text-slate-500">questions</span>
+            Frequently asked{" "}
+            <Selected label="You">
+              <span className="text-slate-500">questions</span>
+            </Selected>
           </h2>
         </Reveal>
 

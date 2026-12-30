@@ -177,6 +177,26 @@
     transform: rotateY(360deg);
   }
 
+  /* Hero: Figma cursors that drift slowly */
+  .hero-drift-a {
+    animation: hero-drift-a 9s ease-in-out infinite alternate;
+  }
+  .hero-drift-b {
+    animation: hero-drift-b 11s ease-in-out infinite alternate;
+  }
+  @keyframes hero-drift-a {
+    0% { transform: translate(0, 0); }
+    35% { transform: translate(-46px, 28px); }
+    70% { transform: translate(18px, 64px); }
+    100% { transform: translate(-24px, -18px); }
+  }
+  @keyframes hero-drift-b {
+    0% { transform: translate(0, 0); }
+    40% { transform: translate(52px, -30px); }
+    75% { transform: translate(14px, 36px); }
+    100% { transform: translate(64px, 10px); }
+  }
+
   /* Home process strip: a light running between the steps */
   .strip-light-x {
     left: -40%;
@@ -245,6 +265,11 @@
   .is-visible .draw-path path {
     stroke-dashoffset: 0;
   }
+}
+
+/* Decorations (glows, cursors) must never make the page scroll sideways */
+body {
+  overflow-x: clip;
 }
 
 /* Respect people who prefer less motion */
@@ -337,6 +362,39 @@
   opacity: 0;
 }
 /* the glow pulse that spreads out from each click */
+/* Tag next to the mouse cursor, e.g. "View project" */
+.cursor-tag {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  pointer-events: none;
+  padding: 4px 7px;
+  border-radius: 6px;
+  background: #2563eb;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+  white-space: nowrap;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
+  opacity: 0;
+  scale: 0.85;
+  transform-origin: top left;
+  transition: opacity 0.2s, scale 0.3s var(--ease-premium);
+}
+[data-cursor-label-on="true"] .cursor-tag {
+  opacity: 1;
+  scale: 1;
+}
+[data-cursor-hidden="true"] .cursor-tag {
+  opacity: 0;
+}
+.tap-pulse {
+  width: 34px;
+  height: 34px;
+  margin: -17px 0 0 -17px;
+}
 .cursor-pulse {
   position: fixed;
   z-index: 9998;

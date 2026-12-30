@@ -15,11 +15,13 @@ import { site } from "../data/site.js";
 import { useSeo } from "../components/Seo.jsx";
 import { Eyebrow, pageHeading } from "../components/PageTitle.jsx";
 import { ProcessStrip } from "../components/ProcessSteps.jsx";
+import { HeroCursors, TapCursor } from "../components/FigmaCursor.jsx";
 
 /* ---------------- Hero ---------------- */
 function Hero() {
   return (
     <section className="relative overflow-hidden pt-[150px] pb-20 md:pt-[180px] lg:pb-[120px]">
+      <HeroCursors />
       {/* Background: grid, glow and drifting stars (src/components/HeroBackground.jsx) */}
       <HeroBackground />
 
@@ -101,7 +103,7 @@ function Hero() {
           </p>
         </Reveal>
         <Reveal delay={650} className="mt-8 flex flex-col items-center gap-3 sm:flex-row sm:justify-center sm:gap-2.5">
-          <Button to="/work" className="min-w-[220px] sm:min-w-0">
+          <Button to="/work" data-hero-cta="" className="min-w-[220px] sm:min-w-0">
             Explore the Work
           </Button>
           <Button to="/contact" variant="secondary" className="min-w-[220px] sm:min-w-0">
@@ -183,6 +185,7 @@ function Services() {
           See all services
         </Button>
         <a
+          data-cursor-label="Download"
           href={servicesGuide.href}
           download
           className="group inline-flex w-full items-center justify-center gap-2 rounded-full px-5 py-3 text-[15px] leading-[1.5] font-medium text-slate-300 transition-colors duration-300 hover:text-white sm:w-auto"

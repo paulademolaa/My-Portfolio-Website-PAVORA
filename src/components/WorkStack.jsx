@@ -2,6 +2,7 @@ import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import Button from "./Button.jsx";
 import Reveal from "./Reveal.jsx";
+import { TapCursor } from "./FigmaCursor.jsx";
 
 // Selected Works as stacking glass cards.
 // Each card sticks near the top of the screen. As the next card slides
@@ -57,6 +58,7 @@ function StackCard({ project, index }) {
       <Link
         to={`/work/${project.slug}`}
         aria-label={`Open ${project.title}`}
+        data-cursor-label="View project"
         className="relative z-[1] block aspect-[4/3] cursor-pointer overflow-hidden rounded-[20px] bg-ink-800 md:aspect-auto md:min-h-[480px]"
       >
         <img
@@ -65,6 +67,7 @@ function StackCard({ project, index }) {
           loading="lazy"
           className="absolute inset-0 size-full object-cover transition-transform duration-[1400ms] ease-(--ease-premium) group-hover:scale-[1.05]"
         />
+        <TapCursor label={project.tags?.[0]} tone="pale" x={46} y={52} threshold={0.55} delay={250} />
       </Link>
     </article>
   );

@@ -250,6 +250,7 @@ function ReviewRail({ items }) {
       role="region"
       aria-label="Client reviews. Swipe or drag to scroll."
       tabIndex={0}
+      data-cursor-label="Drag"
       className="review-rail flex gap-10 overflow-x-auto overscroll-x-contain outline-none md:gap-14"
     >
       {[...items, ...items, ...items].map((item, i) => (

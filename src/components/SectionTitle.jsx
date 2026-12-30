@@ -13,7 +13,7 @@ export default function SectionTitle({ label, title, grey, count, intro, as: Hea
           </Eyebrow>
         )}
         <Heading className={sectionHeading}>
-          <TwoTone white={title} grey={grey} />
+          <TwoTone white={title} grey={grey} select />
         </Heading>
       </Reveal>
       {intro && (

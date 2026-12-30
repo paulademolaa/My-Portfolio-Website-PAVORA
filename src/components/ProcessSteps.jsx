@@ -4,6 +4,7 @@ import Reveal from "./Reveal.jsx";
 import ProcessVisual from "./ProcessVisuals.jsx";
 import { Eyebrow, sectionHeading } from "./PageTitle.jsx";
 import { phases, processSteps, workingTogether } from "../data/content.js";
+import { Selected } from "./FigmaCursor.jsx";
 
 const pad = (n) => String(n).padStart(2, "0");
 
@@ -127,7 +128,10 @@ export default function ProcessSteps() {
       <Reveal className="flex flex-col items-center gap-4 text-center">
         <Eyebrow>Process</Eyebrow>
         <h2 className={sectionHeading}>
-          How it <span className="text-slate-500">works</span>
+          How it{" "}
+          <Selected>
+            <span className="text-slate-500">works</span>
+          </Selected>
         </h2>
         <p className="mx-auto max-w-[540px] leading-[1.6] text-slate-400">
           Every project follows the same four steps, so you always know where things stand. Start with the logo and
@@ -158,7 +162,10 @@ export function WorkingTogether() {
       <Reveal className="flex flex-col items-start gap-4">
         <Eyebrow>Working together</Eyebrow>
         <h2 className={sectionHeading}>
-          What it feels like <span className="text-slate-500">on your side</span>
+          What it feels like{" "}
+          <Selected label="Client">
+            <span className="text-slate-500">on your side</span>
+          </Selected>
         </h2>
       </Reveal>
       <div className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
