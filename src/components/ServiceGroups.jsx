@@ -1,4 +1,3 @@
-import Icon from "./Icons.jsx";
 import Reveal from "./Reveal.jsx";
 import ServiceIcon from "./ServiceIcon.jsx";
 import { serviceGroups } from "../data/content.js";
@@ -11,7 +10,7 @@ function spotlight(e) {
 }
 
 // The three service groups (Design, Build, Visibility) as glass cards.
-//   detailed: also lists what each service includes (Services page)
+//   detailed: shows the longer description of each service (Services page)
 export default function ServiceGroups({ detailed = false }) {
   return (
     <div className="flex flex-col gap-5 md:gap-6">
@@ -25,10 +24,7 @@ export default function ServiceGroups({ detailed = false }) {
 
             {/* Group name */}
             <div className="relative z-[1] flex flex-col gap-3 lg:self-start">
-              <div className="flex items-center gap-3">
-                <span className="text-[15px] leading-none font-medium tracking-[0.02em] text-blue-400 tabular-nums">{group.number}</span>
-                <span className="h-px w-10 bg-gradient-to-r from-blue-500/70 to-transparent" />
-              </div>
+              <span className="text-[15px] leading-none font-medium tracking-[0.02em] text-blue-400 tabular-nums">{group.number}</span>
               <h3 className="font-display text-[34px] leading-[1.1] font-medium tracking-[-0.025em] md:text-[44px]">{group.title}</h3>
               <p className="max-w-[300px] text-[17px] leading-[1.55] text-slate-400">{group.line}</p>
             </div>
@@ -47,17 +43,7 @@ export default function ServiceGroups({ detailed = false }) {
                   </span>
                   <div className="flex min-w-0 flex-col gap-2 pt-0.5">
                     <h4 className="font-display text-[19px] leading-[1.3] font-medium tracking-[-0.01em] md:text-[22px]">{service.title}</h4>
-                    <p className="max-w-[560px] leading-[1.6] text-slate-400">{service.summary}</p>
-                    {detailed && (
-                      <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-2">
-                        {service.includes.map((item) => (
-                          <li key={item} className="flex items-center gap-2 text-[14px] leading-[1.4] text-slate-300">
-                            <Icon name="check" className="size-4 text-blue-400" />
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    )}
+                    <p className="max-w-[600px] leading-[1.65] text-slate-400">{detailed ? service.details : service.summary}</p>
                   </div>
                 </li>
               ))}

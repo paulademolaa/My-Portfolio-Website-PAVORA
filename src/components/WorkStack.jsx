@@ -137,11 +137,6 @@ export default function WorkStack({ projects }) {
 
   return (
     <div className="relative isolate flex flex-col gap-6 md:gap-10">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-        <span className="ambient-orb top-[4%] -left-[12%] size-[520px] bg-blue-600/30" />
-        <span className="ambient-orb top-[38%] -right-[14%] size-[600px] bg-indigo-500/20" />
-        <span className="ambient-orb top-[72%] left-[18%] size-[520px] bg-blue-500/20" />
-      </div>
       {projects.map((project, i) => (
         <div
           key={project.slug}
