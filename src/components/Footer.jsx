@@ -132,7 +132,7 @@ export default function Footer() {
               </p>
             </Reveal>
 
-            <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-[auto_auto_minmax(0,320px)] sm:gap-x-14">
+            <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-[auto_minmax(0,360px)] sm:gap-x-20">
               <Reveal delay={100}>
                 <Column title="Explore">
                   {[{ label: "Home", to: "/" }, ...navLinks].map((link) => (
@@ -143,17 +143,7 @@ export default function Footer() {
                 </Column>
               </Reveal>
 
-              <Reveal delay={180}>
-                <Column title="Social">
-                  {socialLinks.map((s) => (
-                    <a key={s.label} href={s.href} target="_blank" rel="noreferrer" className={linkClass}>
-                      {s.label}
-                    </a>
-                  ))}
-                </Column>
-              </Reveal>
-
-              <Reveal delay={260} className="col-span-2 sm:col-span-1">
+              <Reveal delay={180} className="col-span-2 sm:col-span-1">
                 <Column title="Contact">
                   {site.email && (
                     <a
@@ -163,6 +153,13 @@ export default function Footer() {
                       {site.email}
                     </a>
                   )}
+                  <div className="mt-1 flex gap-2.5">
+                    {socialLinks
+                      .filter((s) => s.icon !== "upwork")
+                      .map((s) => (
+                        <SocialButton key={s.label} href={s.href} icon={s.icon} label={`PAVORA on ${s.label}`} />
+                      ))}
+                  </div>
                   <p className="mt-3 text-sm leading-[1.6] text-slate-400">
                     Logo, brand, Figma design, website or pitch deck. Tell me what you need.
                   </p>
