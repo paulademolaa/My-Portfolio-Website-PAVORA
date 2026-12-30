@@ -14,6 +14,7 @@ import { servicesGuide } from "../data/content.js";
 import { site } from "../data/site.js";
 import { useSeo } from "../components/Seo.jsx";
 import { Eyebrow, pageHeading } from "../components/PageTitle.jsx";
+import { ProcessStrip } from "../components/ProcessSteps.jsx";
 
 /* ---------------- Hero ---------------- */
 function Hero() {
@@ -108,6 +109,26 @@ function Hero() {
           </Button>
         </Reveal>
       </div>
+    </section>
+  );
+}
+
+/* ---------------- How it works (short) ---------------- */
+function HowItWorks() {
+  return (
+    <section className="container-page flex flex-col gap-12 pt-28 lg:gap-14 lg:pt-40">
+      <SectionTitle
+        label="Process"
+        title="How it works"
+        grey="four clear steps"
+        intro="Start with your brand, see it designed, then build and launch it. You can stop after any step."
+      />
+      <ProcessStrip />
+      <Reveal>
+        <Button to="/services#process" variant="secondary">
+          See the full process
+        </Button>
+      </Reveal>
     </section>
   );
 }
@@ -233,6 +254,7 @@ export default function Home() {
       <UpworkStats />
       <SelectedWorks />
       <Services />
+      <HowItWorks />
       <AboutTeaser />
       <Testimonials />
     </>

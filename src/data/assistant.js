@@ -298,14 +298,14 @@ export const topics = [
     answer: [
       { text: "Every project follows four clear steps:" },
       { card: "process" },
-      { text: "You'll see progress at each stage and give feedback before anything is final." },
+      { text: "You can stop after any step. The Services page shows what you bring and what you get at each one." },
     ],
     chips: ["How many revisions?", "How long does it take?", "Start a project"],
     faq: {
       group: "Working together",
       question: "What is your design process?",
       answer:
-        "Four steps: Discover (understand your business, users and goals), Define (turn research into a clear plan), Design (shape the brand and interface, tested early and refined with you) and Deliver (polished files or a live build).",
+        "Four steps: Brand (logo, colours, fonts and guidelines, always first), Design (your website or app designed in Figma and clickable before it's built), Build (built, tested and launched on every screen) and Pitch (a deck in your brand style). You can stop after any step, and the Services page shows what you bring and what you get at each one.",
     },
   },
   {

@@ -4,6 +4,7 @@ import Button from "./Button.jsx";
 import Icon from "./Icons.jsx";
 import Reveal from "./Reveal.jsx";
 import { navLinks, site, socialLinks } from "../data/site.js";
+import LocalTime from "./LocalTime.jsx";
 
 // Words that slide across the top of the footer — edit freely
 const MARQUEE = ["Designed with vision", "Built for impact", "Brand identity", "UI/UX design", "Website development"];
@@ -174,9 +175,12 @@ export default function Footer() {
 
           {/* Bottom bar */}
           <div className="flex flex-col gap-4 border-t border-ink-800 px-6 py-5 md:flex-row md:items-center md:justify-between md:px-8">
-            <p className="text-sm text-slate-500">
-              © {new Date().getFullYear()} {site.brand} by {site.name}. All rights reserved.
-            </p>
+            <div className="flex flex-col gap-2 text-sm text-slate-500 md:flex-row md:items-center md:gap-6">
+              <p>
+                © {new Date().getFullYear()} {site.brand} by {site.name}. All rights reserved.
+              </p>
+              <LocalTime className="text-slate-400" />
+            </div>
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
