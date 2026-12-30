@@ -55,7 +55,7 @@ function UpworkCard() {
           Hire with confidence
         </span>
       </div>
-      <h2 className="font-display text-[32px] leading-[1.1] font-bold tracking-[-0.025em] md:text-[40px]">
+      <h2 className="font-display text-[32px] leading-[1.1] font-medium tracking-[-0.025em] md:text-[40px]">
         Prefer Upwork? <span className="text-white/70">Hire me there.</span>
       </h2>
       <p className="leading-[1.6]">
@@ -237,7 +237,7 @@ export default function Contact() {
         <div className="grid gap-8 md:grid-cols-3 md:gap-8">
           {places.map((p, i) => (
             <Reveal key={p.name} delay={i * 100} className="flex flex-col gap-2 border-t border-ink-800 pt-6">
-              <h3 className="font-display text-2xl leading-[1.2] font-bold tracking-[-0.02em]">{p.name}</h3>
+              <h3 className="font-display text-2xl leading-[1.2] font-medium tracking-[-0.02em]">{p.name}</h3>
               <p className="text-xs leading-[1.4] font-medium tracking-[0.12em] text-blue-400 uppercase">{p.meta}</p>
               <p className="mt-1 leading-[1.6] text-slate-400">{p.text}</p>
             </Reveal>

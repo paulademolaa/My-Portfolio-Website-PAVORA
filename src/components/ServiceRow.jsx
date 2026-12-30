@@ -23,7 +23,7 @@ export default function ServiceRow({ service, index, fill = 0 }) {
     <div ref={ref} className="relative">
       {/* Node on the process line */}
       <span
-        className={`absolute top-9 -left-12 md:top-1/2 md:-translate-y-1/2 z-10 grid size-8 place-items-center rounded-full border text-[11px] font-semibold transition-all duration-500 ease-(--ease-premium) md:-left-20 md:size-12 md:text-[13px] ${
+        className={`absolute top-9 -left-12 md:top-1/2 md:-translate-y-1/2 z-10 grid size-8 place-items-center rounded-full border text-[11px] font-medium transition-all duration-500 ease-(--ease-premium) md:-left-20 md:size-12 md:text-[13px] ${
           active
             ? "scale-100 border-blue-400 bg-blue-600 text-white shadow-[0_0_0_6px_rgba(37,99,235,0.15),0_8px_30px_-4px_rgba(37,99,235,0.7)]"
             : "scale-90 border-ink-700 bg-ink-900 text-slate-500"

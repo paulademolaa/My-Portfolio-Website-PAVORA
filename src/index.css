@@ -387,3 +387,16 @@
     --orbit: 40deg;
   }
 }
+
+/* Client reviews row: no visible scrollbar, grab cursor on desktop */
+.review-rail {
+  scrollbar-width: none;
+  cursor: grab;
+}
+.review-rail::-webkit-scrollbar {
+  display: none;
+}
+.review-rail.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+}

@@ -101,7 +101,7 @@ export default function Services() {
             <SymbolHairline className="h-full w-auto animate-float-slow" />
           </div>
           <div className="relative max-w-[560px]">
-            <h2 className="font-display text-[28px] leading-[1.15] font-bold tracking-[-0.02em] md:text-[36px]">
+            <h2 className="font-display text-[28px] leading-[1.15] font-medium tracking-[-0.02em] md:text-[36px]">
               Want the <span className="text-blue-200">full picture?</span>
             </h2>
             <p className="mt-3 leading-[1.6] text-blue-100">
