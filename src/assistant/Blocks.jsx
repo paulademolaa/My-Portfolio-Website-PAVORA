@@ -77,7 +77,7 @@ function Card({ type, filter, limit, onAsk, onNavigate }) {
     return (
       <div className="grid grid-cols-2 gap-2">
         {tools.map((t) => (
-          <div key={t.name} className="flex items-center gap-2.5 rounded-xl border border-ink-700 bg-ink-950/60 p-2.5">
+          <div key={t.name} className="flex items-center gap-2.5 odd:last:col-span-2 rounded-xl border border-ink-700 bg-ink-950/60 p-2.5">
             {t.logo ? (
               <img src={t.logo} alt="" className="size-8 object-contain" />
             ) : (

@@ -172,7 +172,7 @@ export default function Contact() {
               />
             </Field>
             <div className="flex flex-wrap items-center gap-4">
-              <Button type="submit" variant="secondary" icon="arrow-up-right">
+              <Button type="submit" icon="arrow-up-right">
                 Send enquiry
               </Button>
               {sent && (

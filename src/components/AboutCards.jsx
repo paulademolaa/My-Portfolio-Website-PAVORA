@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { clientInsights, site, stats } from "../data/site.js";
 import { useInView } from "./Reveal.jsx";
 import { Eyebrow, sectionHeading } from "./PageTitle.jsx";
+import Button from "./Button.jsx";
 
 // Returns how far an element has moved through the screen while scrolling:
 // 0 when its top touches the bottom of the screen, 1 when its top reaches
@@ -113,7 +114,7 @@ export function ToolGrid({ tools }) {
       {tools.map((tool, i) => (
         <div
           key={tool.name}
-          className="tool-tile group"
+          className="tool-tile group odd:last:col-span-2 md:odd:last:col-span-1"
           style={{
             opacity: visible ? 1 : 0,
             transform: visible ? "none" : "translateY(40px) scale(0.94)",
@@ -284,14 +285,9 @@ export function ClientInsights() {
         </div>
         <div className="flex flex-col items-start gap-3">
           <p className="leading-[1.6] text-slate-400">The qualities clients endorsed most after working with me on Upwork.</p>
-          <a
-            href={site.links.upwork}
-            target="_blank"
-            rel="noreferrer"
-            className="text-[15px] font-medium text-white underline-offset-4 transition-colors hover:text-blue-400 hover:underline"
-          >
-            See my Upwork profile ↗
-          </a>
+          <Button href={site.links.upwork} variant="secondary" icon="arrow-up-right">
+            See my Upwork profile
+          </Button>
         </div>
       </div>
 

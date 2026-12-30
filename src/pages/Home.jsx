@@ -37,7 +37,7 @@ function Hero() {
         </div>
 
         {/* Big headline. Everything inside uses "em" so it scales with the font size. */}
-        <h1 className="relative mt-8 font-display text-[54px] leading-[0.95] min-[360px]:text-[64px] font-semibold tracking-[-0.04em] uppercase sm:text-[104px] lg:text-[160px]">
+        <h1 className="relative mt-8 font-display text-[54px] leading-[0.95] min-[360px]:text-[64px] font-bold tracking-[-0.04em] uppercase sm:text-[104px] lg:text-[160px]">
           <span className="line-mask" style={{ "--delay": "150ms" }}>
             <span>Creative</span>
           </span>
@@ -66,15 +66,7 @@ function Hero() {
             </span>
           </span>
 
-          {/* Tool icons */}
-          <span className="pop-in absolute top-[1.69em] left-[-0.16em] w-max" style={{ "--delay": "950ms" }}>
-            <img
-              src="/images/vscode.webp"
-              alt=""
-              className="w-[0.45em] max-w-none animate-float-slow drop-shadow-[0_12px_24px_rgba(37,99,235,0.5)]"
-              style={{ "--tilt": "-12deg", animationDelay: "1s" }}
-            />
-          </span>
+          {/* Tool icon */}
           <span
             className="pop-in absolute top-[1.75em] left-[4.1em] w-max sm:top-[2.75em] sm:left-[4.4em]"
             style={{ "--delay": "1100ms" }}
@@ -115,7 +107,7 @@ function UpworkStats() {
   return (
     <section className="container-page flex flex-col items-center gap-5 pt-6">
       <Stats className="w-full" />
-      <Button href={site.links.upwork} variant="link" icon="arrow-up-right">
+      <Button href={site.links.upwork} variant="secondary" icon="arrow-up-right">
         View my Upwork profile
       </Button>
     </section>

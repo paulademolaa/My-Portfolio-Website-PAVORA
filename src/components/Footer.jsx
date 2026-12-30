@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import Logo, { SYMBOL_PATHS, WORDMARK_PATHS } from "./Logo.jsx";
 import Button from "./Button.jsx";
 import Icon from "./Icons.jsx";
-import Reveal, { useInView } from "./Reveal.jsx";
+import Reveal from "./Reveal.jsx";
 import { navLinks, site, socialLinks } from "../data/site.js";
 
 // Words that slide across the top of the footer — edit freely
@@ -76,7 +76,6 @@ function Divider() {
 }
 
 export default function Footer() {
-  const [logoRef, logoVisible] = useInView({ threshold: 0.2 });
 
   const row = (
     <div className="flex shrink-0 items-center gap-10 pr-10 md:gap-16 md:pr-16">
@@ -193,28 +192,36 @@ export default function Footer() {
             </button>
           </div>
 
-          {/* Giant outline logo that draws itself */}
-          <div
-            ref={logoRef}
-            className={`flex items-end gap-[4%] px-6 pt-6 pb-8 md:px-8 md:pb-10 ${logoVisible ? "is-visible" : ""}`}
-            aria-hidden="true"
-          >
-            <svg viewBox="-1 -1 134 162" className="draw-path h-auto w-[17%] shrink-0" fill="none">
+          {/* Giant outline logo with a light that keeps running round every line */}
+          <div className="flex items-end gap-[4%] px-6 pt-6 pb-8 md:px-8 md:pb-10" aria-hidden="true">
+            <svg viewBox="-1 -1 134 162" className="logo-glow h-auto w-[17%] shrink-0" fill="none">
               {SYMBOL_PATHS.map((d) => (
-                <path key={d} d={d} pathLength="900" fill="#0B1226" stroke="#2563EB" strokeOpacity="0.7" strokeWidth="1" />
+                <path key={d} d={d} fill="#0B1226" stroke="#2563EB" strokeOpacity="0.45" strokeWidth="1" />
+              ))}
+              {SYMBOL_PATHS.map((d, i) => (
+                <path key={`l${d}`} d={d} pathLength="1000" className="logo-light" style={{ "--i": i }} />
               ))}
             </svg>
-            <svg viewBox="-2 -2 572 104" className="draw-path h-auto flex-1" fill="none">
+            <svg viewBox="-2 -2 572 104" className="logo-glow h-auto flex-1" fill="none">
               {WORDMARK_PATHS.map((d) => (
                 <path
                   key={d}
                   d={d}
-                  pathLength="900"
                   fill="#0B1226"
                   fillRule="evenodd"
                   stroke="#2563EB"
-                  strokeOpacity="0.7"
+                  strokeOpacity="0.45"
                   strokeWidth="1"
+                  vectorEffect="non-scaling-stroke"
+                />
+              ))}
+              {WORDMARK_PATHS.map((d, i) => (
+                <path
+                  key={`l${d}`}
+                  d={d}
+                  pathLength="1000"
+                  className="logo-light"
+                  style={{ "--i": i + 1 }}
                   vectorEffect="non-scaling-stroke"
                 />
               ))}

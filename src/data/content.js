@@ -90,22 +90,19 @@ export const whatIDo = [
   "Logo & Brand Identity",
   "Flyers & Ads",
   "UI/UX Design in Figma",
-  "Website Development (React, Tailwind CSS)",
+  "Website Development",
   "Presentation Design",
 ];
 
 // Tool tiles on the About page.
 // "logo" is optional: drop an official logo file in public/images/tools/
 // and put its path here. Without one, the tool's name is shown instead.
-// tilt: true turns a flat logo slightly to match the 3D Figma / VS Code icons
+// tilt: true turns a flat logo slightly to match the 3D Figma icon
 // scale: logo size inside its square (1 = full size)
 export const tools = [
   { name: "Figma", caption: "UI/UX & prototyping", logo: "/images/figma.webp" },
   { name: "Adobe Photoshop", caption: "Photo editing & mockups", logo: "/images/photoshop.webp", tilt: true, scale: 0.74 },
   { name: "Adobe Illustrator", caption: "Logos & vector art", logo: "/images/illustrator.webp", tilt: true, scale: 0.74 },
-  { name: "VS Code", caption: "Writing the code", logo: "/images/vscode.webp", scale: 1.08 },
-  { name: "React", caption: "Front-end builds", logo: "/images/react.webp", tilt: true, scale: 0.92 },
-  { name: "Tailwind CSS", caption: "Fast, clean styling", logo: "/images/tailwind.webp", tilt: true, scale: 0.95 },
 ];
 
 // "How I work" cards on the About page
@@ -113,7 +110,7 @@ export const process = [
   { title: "Discover", text: "Understand your business, users and goals before a single pixel moves." },
   { title: "Define", text: "Turn research into a clear plan, structure and success measures." },
   { title: "Design", text: "Shape the brand and interface, then test it early and refine it with you." },
-  { title: "Deliver", text: "Hand off polished files or ship the live build in React and Tailwind." },
+  { title: "Deliver", text: "Hand off polished files, or build and launch the live website for you." },
 ];
 
 export const experience = [
