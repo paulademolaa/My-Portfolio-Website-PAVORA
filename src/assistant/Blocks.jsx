@@ -44,7 +44,7 @@ const serviceAsk = {
   "Brand Strategy": "What is included in brand identity?",
   "Logo & Brand Identity": "What is included in brand identity?",
   "Flyers & Ads": "Do you do graphic design?",
-  "UI/UX Design in Figma": "What does product design include?",
+  "UI/UX Design": "What does product design include?",
   "Website Development": "Can you build my website?",
   "Presentation Design": "Do you design pitch decks?",
 };
