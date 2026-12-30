@@ -37,7 +37,7 @@ function Hero() {
         </div>
 
         {/* Big headline. Everything inside uses "em" so it scales with the font size. */}
-        <h1 className="relative mt-8 font-display text-[54px] leading-[0.95] min-[360px]:text-[64px] font-medium tracking-[-0.04em] uppercase sm:text-[104px] lg:text-[160px]">
+        <h1 className="relative mt-8 font-display text-[54px] leading-[0.95] min-[360px]:text-[64px] font-semibold tracking-[-0.04em] uppercase sm:text-[104px] lg:text-[160px]">
           <span className="line-mask" style={{ "--delay": "150ms" }}>
             <span>Creative</span>
           </span>
@@ -89,7 +89,7 @@ function Hero() {
         </h1>
 
         <Reveal delay={450}>
-          <p className="mt-8 font-display text-[26px] leading-[1.2] font-medium tracking-[-0.01em] sm:text-[32px] lg:text-[40px]">
+          <p className="mt-8 font-display text-[26px] leading-[1.2] font-semibold tracking-[-0.01em] sm:text-[32px] lg:text-[40px]">
             for brands, websites &amp; apps
           </p>
         </Reveal>

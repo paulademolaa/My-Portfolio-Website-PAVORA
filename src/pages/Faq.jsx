@@ -96,7 +96,7 @@ export default function Faq() {
               <Icon name="upwork" className="size-5" /> Upwork client rating
             </span>
             <span className="flex items-end gap-3">
-              <span className="font-display text-5xl leading-none font-medium min-[360px]:text-6xl">{upworkRating.score}</span>
+              <span className="font-display text-5xl leading-none font-semibold min-[360px]:text-6xl">{upworkRating.score}</span>
               <span className="pb-1">
                 <Stars value={upworkRating.score} />
                 <span className="mt-1 block text-sm whitespace-nowrap opacity-80">{upworkRating.count} verified reviews</span>
@@ -108,7 +108,7 @@ export default function Faq() {
           </Reveal>
 
           <Reveal delay={180} className="flex flex-col justify-center gap-3 glass-card rounded-3xl p-5 min-[360px]:p-7 lg:justify-start">
-            <p className="font-display text-xl font-medium">Prices & delivery times</p>
+            <p className="font-display text-xl font-semibold">Prices & delivery times</p>
             <p className="leading-[1.6] text-slate-300">
               Every project is different, so Paul quotes each one personally. Send a short brief through the assistant and he’ll reply with a price and timeline.
             </p>
@@ -169,7 +169,7 @@ export default function Faq() {
             <SymbolHairline className="h-full w-auto animate-float-slow" />
           </div>
           {/* Tablet: heading and buttons centred; desktop: side by side */}
-          <h2 className="relative max-w-[560px] font-display text-[28px] leading-[1.15] font-medium tracking-[-0.02em] md:text-[36px]">
+          <h2 className="relative max-w-[560px] font-display text-[28px] leading-[1.15] font-semibold tracking-[-0.02em] md:text-[36px]">
             Still have a question? <span className="text-blue-200">Book a free call or send Paul a message.</span>
           </h2>
           {/* Buttons always side by side (a little more compact on phones) */}

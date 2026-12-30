@@ -41,7 +41,7 @@ function Panel({ to, word, text, className = "" }) {
       to={to}
       className={`group relative flex min-h-[220px] flex-col justify-between gap-10 p-6 transition-colors duration-500 ease-(--ease-premium) hover:bg-ink-800/60 md:min-h-[320px] md:p-8 ${className}`}
     >
-      <span className="font-display text-[56px] leading-[0.9] font-medium tracking-[-0.03em] text-slate-500 uppercase transition-colors duration-500 group-hover:text-white md:text-[96px]">
+      <span className="font-display text-[56px] leading-[0.9] font-semibold tracking-[-0.03em] text-slate-500 uppercase transition-colors duration-500 group-hover:text-white md:text-[96px]">
         {word}
       </span>
       <span className="flex items-end justify-between gap-6">
@@ -98,7 +98,7 @@ export default function Footer() {
         className="border-t border-ink-900 py-16 [mask-image:linear-gradient(to_right,transparent,black_15%,black_85%,transparent)] md:py-24"
         aria-hidden="true"
       >
-        <div className="flex w-max animate-marquee-slow font-display text-[64px] leading-none font-medium tracking-[-0.03em] uppercase md:text-[136px]">
+        <div className="flex w-max animate-marquee-slow font-display text-[64px] leading-none font-semibold tracking-[-0.03em] uppercase md:text-[136px]">
           {row}
           {row}
         </div>
@@ -122,7 +122,7 @@ export default function Footer() {
           <div className="grid gap-12 px-6 py-12 md:px-8 md:py-14 lg:grid-cols-[1fr_auto] lg:gap-16">
             <Reveal className="flex max-w-[360px] flex-col gap-5">
               <Logo />
-              <p className="font-display text-[24px] leading-[1.2] font-medium tracking-[-0.01em] text-white md:text-[28px]">
+              <p className="font-display text-[24px] leading-[1.2] font-semibold tracking-[-0.01em] text-white md:text-[28px]">
                 Designed with vision.
                 <br />
                 Built for impact.
@@ -159,7 +159,7 @@ export default function Footer() {
                   {site.email && (
                     <a
                       href={`mailto:${site.email}`}
-                      className="w-fit font-display text-xl font-medium break-all text-white transition-colors hover:text-blue-400 md:text-[22px]"
+                      className="w-fit font-display text-xl font-semibold break-all text-white transition-colors hover:text-blue-400 md:text-[22px]"
                     >
                       {site.email}
                     </a>

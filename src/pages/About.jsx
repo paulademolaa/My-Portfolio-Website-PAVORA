@@ -8,7 +8,7 @@ function ListColumn({ title, items, delay = 0 }) {
   return (
     <Reveal delay={delay} className="flex flex-col">
       {title && (
-        <h2 className="font-display text-2xl leading-[1.3] font-medium tracking-[-0.005em]">{title}</h2>
+        <h2 className="font-display text-2xl leading-[1.3] font-semibold tracking-[-0.005em]">{title}</h2>
       )}
       <ul className={title ? "pt-6" : ""}>
         {items.map((item) => (
@@ -132,7 +132,7 @@ export default function About() {
           {experience.map((job, i) => (
             <Reveal key={i} delay={i * 100}>
               <div className="grid gap-1 border-b border-ink-800 py-5 transition-colors duration-300 hover:bg-ink-900/60 md:grid-cols-[1fr_1fr_8.5rem] md:items-center md:gap-6 md:px-2">
-                <span className="font-display text-lg leading-[1.3] font-medium">{job.role}</span>
+                <span className="font-display text-lg leading-[1.3] font-semibold">{job.role}</span>
                 <span className="leading-[1.6] text-slate-400">{job.place}</span>
                 <span className="leading-[1.6] text-slate-500 md:text-right">{job.years}</span>
               </div>

@@ -40,7 +40,7 @@ function StorySection({ number, title, text }) {
       <Reveal as="span" className={`${label} pt-2 text-slate-500`}>
         {number}
       </Reveal>
-      <Reveal as="h2" delay={80} className="font-display text-[26px] leading-[1.2] font-medium tracking-[-0.01em] md:text-[30px]">
+      <Reveal as="h2" delay={80} className="font-display text-[26px] leading-[1.2] font-semibold tracking-[-0.01em] md:text-[30px]">
         {title}
       </Reveal>
       <Reveal as="p" delay={160} className="max-w-[520px] text-[17px] leading-[1.65] text-slate-400 md:text-lg">
@@ -78,7 +78,7 @@ function NextCard({ project }) {
       </div>
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0">
-          <h3 className="font-display text-xl leading-[1.3] font-medium transition-colors duration-300 group-hover:text-blue-400 md:text-2xl">
+          <h3 className="font-display text-xl leading-[1.3] font-semibold transition-colors duration-300 group-hover:text-blue-400 md:text-2xl">
             {project.title}
           </h3>
           <p className="mt-1 text-[15px] text-slate-500">{project.type}</p>
@@ -153,7 +153,7 @@ export default function Project() {
           <Eyebrow>{project.type}</Eyebrow>
         </Reveal>
 
-        <h1 className="mt-5 font-display text-[44px] leading-[1] font-medium tracking-[-0.035em] sm:text-[64px] md:text-[96px]">
+        <h1 className="mt-5 font-display text-[44px] leading-[1] font-semibold tracking-[-0.035em] sm:text-[64px] md:text-[96px]">
           <span className="line-mask" style={{ "--delay": "120ms" }}>
             <span>{project.title}</span>
           </span>
@@ -233,7 +233,7 @@ export default function Project() {
         {project.guidelines && (
           <Reveal className="glass-card mb-14 flex flex-col items-start gap-5 rounded-2xl p-6 md:mb-20 md:flex-row md:items-center md:justify-between md:p-8">
             <div>
-              <p className="font-display text-2xl leading-[1.2] font-medium">See the full brand guidelines</p>
+              <p className="font-display text-2xl leading-[1.2] font-semibold">See the full brand guidelines</p>
               <p className="mt-1.5 text-slate-400">All {project.guidelines.pages} pages, from the logo to the brand in use.</p>
             </div>
             <GuidelinesButton slug={project.slug} />
@@ -245,7 +245,7 @@ export default function Project() {
       {nextProjects.length > 0 && (
         <section className="pt-12 pb-28 md:pt-20 md:pb-40">
           <div className="mb-8 flex items-end justify-between gap-6 md:mb-10">
-            <Reveal as="h2" className="font-display text-[40px] leading-[1] font-medium tracking-[-0.03em] md:text-[64px]">
+            <Reveal as="h2" className="font-display text-[40px] leading-[1] font-semibold tracking-[-0.03em] md:text-[64px]">
               Next <span className="text-slate-500">project</span>
             </Reveal>
             <Reveal delay={100}>

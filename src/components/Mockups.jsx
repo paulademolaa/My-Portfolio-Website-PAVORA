@@ -55,7 +55,7 @@ function Phone({ dark }) {
 function Brand() {
   return (
     <div className="flex flex-col items-center gap-7">
-      <div className="grid size-[150px] place-items-center rounded-full bg-blue-600 font-display text-[64px] font-medium">
+      <div className="grid size-[150px] place-items-center rounded-full bg-blue-600 font-display text-[64px] font-semibold">
         A.
       </div>
       <div className="flex gap-2.5">

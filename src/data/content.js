@@ -49,7 +49,7 @@ export const serviceGroups = [
   {
     number: "03",
     title: "Visibility",
-    line: "How the right people find and remember you.",
+    line: "How people find and remember you.",
     services: [
       {
         icon: "strategy",

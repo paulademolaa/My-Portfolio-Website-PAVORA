@@ -98,7 +98,7 @@ export default function DeckViewer({ title, type, deck, closeTo = "/work" }) {
       {/* Top bar */}
       <div className="flex items-center justify-between gap-4 border-b border-ink-800 px-4 py-3 md:px-8 md:py-4">
         <div className="min-w-0">
-          <p className="truncate font-display text-[17px] font-medium md:text-xl">{title}</p>
+          <p className="truncate font-display text-[17px] font-semibold md:text-xl">{title}</p>
           <p className="text-[13px] text-slate-500">{type}</p>
         </div>
         <div className="flex shrink-0 items-center gap-3 md:gap-5">

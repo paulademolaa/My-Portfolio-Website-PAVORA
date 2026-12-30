@@ -47,7 +47,7 @@ export default function Stats({ className = "" }) {
               i % 2 === 1 ? "md:border-l" : ""
             } ${i >= 2 ? "md:border-t lg:border-t-0" : ""} ${i === 2 ? "lg:border-l" : ""}`}
           >
-            <p className="font-display text-[40px] leading-[1.1] font-medium tracking-[-0.02em] md:text-[56px] lg:text-[52px] xl:text-[64px]">
+            <p className="font-display text-[40px] leading-[1.1] font-semibold tracking-[-0.02em] md:text-[56px] lg:text-[52px] xl:text-[64px]">
               <CountUp {...stat} start={visible} />
             </p>
             <p className="text-sm leading-[1.6] text-slate-400 md:text-base">{stat.label}</p>

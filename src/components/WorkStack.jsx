@@ -11,22 +11,11 @@ import Reveal from "./Reveal.jsx";
 
 const STICKY_TOP = 104; // px from the top of the screen (just under the navbar)
 
-// Soft light that follows the mouse across the glass
-function spotlight(e) {
-  const r = e.currentTarget.getBoundingClientRect();
-  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
-  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
-}
-
 function StackCard({ project, index }) {
   const number = String(index + 1).padStart(2, "0");
 
   return (
-    <article
-      onPointerMove={spotlight}
-      className="glass-card group grid gap-5 rounded-3xl p-4 md:grid-cols-2 md:gap-6 md:p-5"
-    >
-      <span aria-hidden="true" className="glass-spot" />
+    <article className="glass-card group grid gap-5 rounded-[28px] p-4 md:grid-cols-2 md:gap-6 md:p-5">
       <span aria-hidden="true" className="stack-dim" />
       {/* Text side */}
       <div className="relative z-[1] flex flex-col p-2 md:p-8 lg:p-10">
@@ -34,7 +23,7 @@ function StackCard({ project, index }) {
         <span className="text-[15px] leading-none font-medium tracking-[0.02em] text-slate-500 tabular-nums">{number}</span>
 
         <div className="mt-4 flex flex-col gap-3">
-          <h3 className="font-display text-2xl leading-[1.2] font-medium tracking-[-0.01em] md:text-[32px]">
+          <h3 className="font-display text-2xl leading-[1.2] font-semibold tracking-[-0.01em] md:text-[32px]">
             {project.title}
           </h3>
           <p className="max-w-[440px] leading-[1.6] text-slate-400">
@@ -48,7 +37,7 @@ function StackCard({ project, index }) {
               {project.tags.map((tag) => (
                 <li
                   key={tag}
-                  className="rounded-full border border-white/[0.07] bg-white/[0.04] px-3 py-1.5 text-[13px] leading-none font-medium text-slate-400 transition-colors duration-300 group-hover:text-white"
+                  className="rounded-full border border-white/[0.08] px-3 py-1.5 text-[13px] leading-none font-medium text-slate-400 transition-colors duration-300 group-hover:text-white"
                 >
                   {tag}
                 </li>
@@ -68,7 +57,7 @@ function StackCard({ project, index }) {
       <Link
         to={`/work/${project.slug}`}
         aria-label={`Open ${project.title}`}
-        className="relative z-[1] block aspect-[4/3] cursor-pointer overflow-hidden rounded-2xl bg-ink-800 ring-1 ring-white/10 ring-inset md:aspect-auto md:min-h-[480px]"
+        className="relative z-[1] block aspect-[4/3] cursor-pointer overflow-hidden rounded-[20px] bg-ink-800 md:aspect-auto md:min-h-[480px]"
       >
         <img
           src={project.cover}
@@ -76,7 +65,6 @@ function StackCard({ project, index }) {
           loading="lazy"
           className="absolute inset-0 size-full object-cover transition-transform duration-[1400ms] ease-(--ease-premium) group-hover:scale-[1.05]"
         />
-        <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-white/10 ring-inset" />
       </Link>
     </article>
   );
