@@ -97,12 +97,13 @@ export const whatIDo = [
 // Tool tiles on the About page.
 // "logo" is optional: drop an official logo file in public/images/tools/
 // and put its path here. Without one, the tool's name is shown instead.
-// tilt: true turns a flat logo slightly to match the 3D Figma icon
+// tilt: true turns a flat logo slightly to match the 3D Figma / VS Code icons
 // scale: logo size inside its square (1 = full size)
 export const tools = [
   { name: "Figma", caption: "UI/UX & prototyping", logo: "/images/figma.webp" },
   { name: "Adobe Photoshop", caption: "Photo editing & mockups", logo: "/images/photoshop.webp", tilt: true, scale: 0.74 },
   { name: "Adobe Illustrator", caption: "Logos & vector art", logo: "/images/illustrator.webp", tilt: true, scale: 0.74 },
+  { name: "VS Code", caption: "Writing the code", logo: "/images/vscode.webp", scale: 1.08 },
 ];
 
 // "How I work" cards on the About page

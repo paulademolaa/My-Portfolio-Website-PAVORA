@@ -287,7 +287,7 @@ export const topics = [
       group: "Tools & tech",
       question: "Which tools do you work with?",
       answer:
-        "Figma for UI/UX and prototyping, Adobe Photoshop and Illustrator for imagery and vector work. For building websites, Paul works with the setup your project needs.",
+        "Figma for UI/UX and prototyping, Adobe Photoshop and Illustrator for imagery and vector work, and VS Code for building websites.",
     },
   },
   {
@@ -572,7 +572,7 @@ export const topics = [
     phrases: ["get in touch", "contact you", "reach you", "talk to paul", "speak to paul"],
     answer: [
       {
-        text: "The fastest way is to **start a project right here**: tell me about it in the chat, or **book a call with Paul** if you'd rather talk it through. You can also email him at [paulademolaa@gmail.com](mailto:paulademolaa@gmail.com) or message him on Upwork.",
+        text: "The fastest way is to **start a project right here**: tell me about it in the chat, or **book a call with Paul** if you'd rather talk it through. You can also email him at [pavorastudio@gmail.com](mailto:pavorastudio@gmail.com) or message him on Upwork.",
       },
       { actions: ["startProject", "bookCall", "upwork"] },
     ],

@@ -15,7 +15,7 @@ export const site = {
 
   // Shown on the Contact page, in the footer and by the chatbot.
   // The contact form opens the visitor's email app addressed to this.
-  email: "paulademolaa@gmail.com",
+  email: "pavorastudio@gmail.com",
 
   links: {
     upwork: "https://www.upwork.com/freelancers/~01c9c0334f82ec5468",
@@ -63,8 +63,8 @@ export const navLinks = [
 
 // Links with an empty href are left out automatically.
 export const socialLinks = [
-  { label: "X", href: site.links.x, icon: "x" },
+  { label: "Upwork", href: site.links.upwork, icon: "upwork" },
   { label: "LinkedIn", href: site.links.linkedin, icon: "linkedin" },
   { label: "Instagram", href: site.links.instagram, icon: "instagram" },
-  { label: "Upwork", href: site.links.upwork, icon: "upwork" },
+  { label: "X", href: site.links.x, icon: "x" },
 ].filter((link) => link.href);

@@ -154,11 +154,9 @@ export default function Footer() {
                     </a>
                   )}
                   <div className="mt-1 flex gap-2.5">
-                    {socialLinks
-                      .filter((s) => s.icon !== "upwork")
-                      .map((s) => (
-                        <SocialButton key={s.label} href={s.href} icon={s.icon} label={`PAVORA on ${s.label}`} />
-                      ))}
+                    {socialLinks.map((s) => (
+                      <SocialButton key={s.label} href={s.href} icon={s.icon} label={`PAVORA on ${s.label}`} />
+                    ))}
                   </div>
                   <p className="mt-3 text-sm leading-[1.6] text-slate-400">
                     Logo, brand, Figma design, website or pitch deck. Tell me what you need.
