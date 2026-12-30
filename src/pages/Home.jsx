@@ -99,9 +99,11 @@ function Hero() {
             businesses ready to stand out online.
           </p>
         </Reveal>
-        <Reveal delay={650} className="mt-8 flex flex-wrap justify-center gap-2.5">
-          <Button to="/work">Explore the Work</Button>
-          <Button to="/contact" variant="secondary">
+        <Reveal delay={650} className="mt-8 flex flex-col items-center gap-3">
+          <Button to="/work" className="min-w-[220px]">
+            Explore the Work
+          </Button>
+          <Button to="/contact" variant="secondary" className="min-w-[220px]">
             Start a Project
           </Button>
         </Reveal>
