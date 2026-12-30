@@ -231,7 +231,7 @@ export default function Project() {
           <Picture key={p.src + i} src={p.src} ratio={p.ratio} alt={`${project.title} detail`} className={`mb-14 md:mb-20 ${p.aspect || ""}`} />
         ))}
         {project.guidelines && (
-          <Reveal className="mb-14 flex flex-col items-start gap-5 rounded-2xl border border-ink-800 bg-ink-900 p-6 md:mb-20 md:flex-row md:items-center md:justify-between md:p-8">
+          <Reveal className="glass-card mb-14 flex flex-col items-start gap-5 rounded-2xl p-6 md:mb-20 md:flex-row md:items-center md:justify-between md:p-8">
             <div>
               <p className="font-display text-2xl leading-[1.2] font-medium">See the full brand guidelines</p>
               <p className="mt-1.5 text-slate-400">All {project.guidelines.pages} pages, from the logo to the brand in use.</p>

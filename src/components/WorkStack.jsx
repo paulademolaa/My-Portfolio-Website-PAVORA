@@ -3,20 +3,33 @@ import { Link } from "react-router-dom";
 import Button from "./Button.jsx";
 import Reveal from "./Reveal.jsx";
 
-// Selected Works as stacking cards.
+// Selected Works as stacking glass cards.
 // Each card sticks near the top of the screen. As the next card slides
-// up over it, the card underneath tilts back, shrinks and dims — like a
-// deck of cards. Projects come from src/data/projects.js.
+// up over it, the card underneath tilts back, shrinks and dims, like a
+// deck of cards, and shows through the frosted glass of the card on top.
+// Projects come from src/data/projects.js.
 
 const STICKY_TOP = 104; // px from the top of the screen (just under the navbar)
+
+// Soft light that follows the mouse across the glass
+function spotlight(e) {
+  const r = e.currentTarget.getBoundingClientRect();
+  e.currentTarget.style.setProperty("--mx", `${e.clientX - r.left}px`);
+  e.currentTarget.style.setProperty("--my", `${e.clientY - r.top}px`);
+}
 
 function StackCard({ project, index }) {
   const number = String(index + 1).padStart(2, "0");
 
   return (
-    <article className="group grid gap-5 rounded-3xl border border-ink-800 bg-ink-900 p-4 shadow-[0_-20px_60px_-20px_rgba(0,0,0,0.6)] md:grid-cols-2 md:gap-6 md:p-5">
+    <article
+      onPointerMove={spotlight}
+      className="glass-card group grid gap-5 rounded-3xl p-4 md:grid-cols-2 md:gap-6 md:p-5"
+    >
+      <span aria-hidden="true" className="glass-spot" />
+      <span aria-hidden="true" className="stack-dim" />
       {/* Text side */}
-      <div className="flex flex-col p-2 md:p-8 lg:p-10">
+      <div className="relative z-[1] flex flex-col p-2 md:p-8 lg:p-10">
         <span className="font-display text-5xl leading-none font-medium tracking-[-0.03em] md:text-[64px]">
           {number}
         </span>
@@ -35,7 +48,7 @@ function StackCard({ project, index }) {
             {project.tags.map((tag) => (
               <li
                 key={tag}
-                className="rounded-full bg-ink-800 px-3 py-1.5 text-[13px] leading-none font-medium text-slate-400 transition-colors duration-300 group-hover:text-white"
+                className="rounded-full border border-white/[0.07] bg-white/[0.04] px-3 py-1.5 text-[13px] leading-none font-medium text-slate-400 transition-colors duration-300 group-hover:text-white"
               >
                 {tag}
               </li>
@@ -54,7 +67,7 @@ function StackCard({ project, index }) {
       <Link
         to={`/work/${project.slug}`}
         aria-label={`Open ${project.title}`}
-        className="relative block aspect-[4/3] cursor-pointer overflow-hidden rounded-2xl bg-ink-800 md:aspect-auto md:min-h-[480px]"
+        className="relative z-[1] block aspect-[4/3] cursor-pointer overflow-hidden rounded-2xl bg-ink-800 ring-1 ring-white/10 ring-inset md:aspect-auto md:min-h-[480px]"
       >
         <img
           src={project.cover}
@@ -62,6 +75,7 @@ function StackCard({ project, index }) {
           loading="lazy"
           className="absolute inset-0 size-full object-cover transition-transform duration-[1400ms] ease-(--ease-premium) group-hover:scale-[1.05]"
         />
+        <span aria-hidden="true" className="pointer-events-none absolute inset-0 rounded-2xl ring-1 ring-white/10 ring-inset" />
       </Link>
     </article>
   );
@@ -83,7 +97,7 @@ export default function WorkStack({ projects }) {
         const next = cards[i + 1];
         if (!next || isPhone) {
           inner.style.transform = "";
-          inner.style.filter = "";
+          inner.style.setProperty("--dim", "0");
           return;
         }
 
@@ -92,8 +106,16 @@ export default function WorkStack({ projects }) {
         const gap = next.getBoundingClientRect().top - card.getBoundingClientRect().top;
         const progress = Math.min(Math.max(1 - gap / card.offsetHeight, 0), 1);
 
-        inner.style.transform = `perspective(1600px) translateY(${-progress * 36}px) rotateX(${progress * 12}deg) scale(${1 - progress * 0.1})`;
-        inner.style.filter = `brightness(${1 - progress * 0.5})`;
+        // Only tilt a card once another starts covering it. A 3D transform on the
+        // card in front would switch its frosted glass blur off in Chrome.
+        if (progress <= 0.001) {
+          inner.style.transform = "";
+          inner.style.willChange = "";
+        } else {
+          inner.style.transform = `perspective(1600px) translateY(${-progress * 36}px) rotateX(${progress * 12}deg) scale(${1 - progress * 0.1})`;
+          inner.style.willChange = "transform";
+        }
+        inner.style.setProperty("--dim", String(progress * 0.6));
       });
     };
 
@@ -113,7 +135,12 @@ export default function WorkStack({ projects }) {
   }, [projects]);
 
   return (
-    <div className="flex flex-col gap-6 md:gap-10">
+    <div className="relative isolate flex flex-col gap-6 md:gap-10">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <span className="ambient-orb top-[4%] -left-[12%] size-[520px] bg-blue-600/30" />
+        <span className="ambient-orb top-[38%] -right-[14%] size-[600px] bg-indigo-500/20" />
+        <span className="ambient-orb top-[72%] left-[18%] size-[520px] bg-blue-500/20" />
+      </div>
       {projects.map((project, i) => (
         <div
           key={project.slug}
@@ -121,7 +148,7 @@ export default function WorkStack({ projects }) {
           className="md:sticky"
           style={{ top: STICKY_TOP }}
         >
-          <div className="origin-top will-change-transform">
+          <div className="origin-top">
             <Reveal>
               <StackCard project={project} index={i} />
             </Reveal>
