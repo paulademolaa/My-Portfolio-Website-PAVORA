@@ -59,6 +59,9 @@ export default function App() {
       {/* "Ask PAVORA" chat button, on every page */}
       <ChatWidget />
 
+      {/* Fine film grain over everything */}
+      <div aria-hidden="true" className="grain" />
+
       {/* Glowing PAVORA cursor (mouse only) */}
       <Cursor />
     </>

@@ -107,7 +107,7 @@ export default function Faq() {
             </a>
           </Reveal>
 
-          <Reveal delay={180} className="flex flex-col justify-center gap-3 rounded-3xl border border-ink-800 bg-ink-900 p-5 min-[360px]:p-7 lg:justify-start">
+          <Reveal delay={180} className="flex flex-col justify-center gap-3 glass-card rounded-3xl p-5 min-[360px]:p-7 lg:justify-start">
             <p className="font-display text-xl font-medium">Prices & delivery times</p>
             <p className="leading-[1.6] text-slate-300">
               Every project is different, so Paul quotes each one personally. Send a short brief through the assistant and he’ll reply with a price and timeline.

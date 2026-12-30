@@ -187,7 +187,7 @@ export default function Contact() {
 
         {/* Right: details card + Upwork */}
         <Reveal delay={150} className="flex flex-col gap-5 self-start">
-          <div className="rounded-[14px] border border-ink-800 bg-ink-900 px-6 py-1">
+          <div className="glass-card rounded-[14px] px-6 py-1">
             {site.email && (
               <InfoRow label="Email">
                 <a href={`mailto:${site.email}`} className="w-fit font-medium break-all text-white transition-colors hover:text-blue-400">
