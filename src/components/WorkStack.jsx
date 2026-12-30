@@ -30,11 +30,10 @@ function StackCard({ project, index }) {
       <span aria-hidden="true" className="stack-dim" />
       {/* Text side */}
       <div className="relative z-[1] flex flex-col p-2 md:p-8 lg:p-10">
-        <span className="font-display text-5xl leading-none font-medium tracking-[-0.03em] md:text-[64px]">
-          {number}
-        </span>
+        {/* Small number above the title (like the Services cards) */}
+        <span className="text-[15px] leading-none font-medium tracking-[0.02em] text-slate-500 tabular-nums">{number}</span>
 
-        <div className="mt-10 flex flex-col gap-3 md:mt-auto md:pt-16">
+        <div className="mt-4 flex flex-col gap-3">
           <h3 className="font-display text-2xl leading-[1.2] font-medium tracking-[-0.01em] md:text-[32px]">
             {project.title}
           </h3>
@@ -43,23 +42,25 @@ function StackCard({ project, index }) {
           </p>
         </div>
 
-        {project.tags && (
-          <ul className="mt-7 flex flex-wrap gap-2">
-            {project.tags.map((tag) => (
-              <li
-                key={tag}
-                className="rounded-full border border-white/[0.07] bg-white/[0.04] px-3 py-1.5 text-[13px] leading-none font-medium text-slate-400 transition-colors duration-300 group-hover:text-white"
-              >
-                {tag}
-              </li>
-            ))}
-          </ul>
-        )}
+        <div className="md:mt-auto md:pt-12">
+          {project.tags && (
+            <ul className="mt-7 flex flex-wrap gap-2 md:mt-0">
+              {project.tags.map((tag) => (
+                <li
+                  key={tag}
+                  className="rounded-full border border-white/[0.07] bg-white/[0.04] px-3 py-1.5 text-[13px] leading-none font-medium text-slate-400 transition-colors duration-300 group-hover:text-white"
+                >
+                  {tag}
+                </li>
+              ))}
+            </ul>
+          )}
 
-        <div className="mt-9">
-          <Button to={`/work/${project.slug}`} variant="light" icon="arrow-up-right">
-            View project
-          </Button>
+          <div className="mt-9 md:mt-8">
+            <Button to={`/work/${project.slug}`} variant="light" icon="arrow-up-right">
+              View project
+            </Button>
+          </div>
         </div>
       </div>
 
