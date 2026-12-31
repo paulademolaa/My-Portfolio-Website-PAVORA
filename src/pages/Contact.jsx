@@ -10,6 +10,7 @@ import { Eyebrow, pageHeading, sectionHeading } from "../components/PageTitle.js
 import Button from "../components/Button.jsx";
 import LocalTime from "../components/LocalTime.jsx";
 import { Selected } from "../components/FigmaCursor.jsx";
+import { TypeLine, TypeWords } from "../components/Typing.jsx";
 
 // Form fields: underline only, with small capital labels (Vesper style)
 const inputClass =
@@ -124,12 +125,13 @@ export default function Contact() {
           <h1 className={`max-w-[1000px] ${pageHeading}`}>
             <span className="line-mask" style={{ "--delay": "120ms" }}>
               <span>
-                Tell me what you're building. <span className="text-slate-500">Let's make it real.</span>
+                Tell me what you're <TypeWords words={["building.", "launching.", "designing.", "dreaming up."]} />{" "}
+                <span className="text-slate-500">Let's make it real.</span>
               </span>
             </span>
           </h1>
           <Reveal delay={240} as="p" className="max-w-[560px] text-lg leading-[1.6] text-slate-400">
-            New projects, collaborations or questions. I read every message and usually reply {site.replyTime}.
+            <TypeLine text={`New projects, collaborations or questions. I read every message and usually reply ${site.replyTime}.`} />
           </Reveal>
         </div>
         <div className="mt-14 h-px w-full bg-ink-800 md:mt-16" />

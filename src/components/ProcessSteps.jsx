@@ -143,7 +143,7 @@ export default function ProcessSteps() {
         <Tracker active={active} onPick={pick} />
         <div className="mt-8 flex flex-col gap-6 md:mt-10 md:gap-8">
           {processSteps.map((step, i) => (
-            <Reveal key={step.short} delay={60}>
+            <Reveal key={step.short} delay={60} focus>
               <StepCard step={step} i={i} cardRef={(el) => (cards.current[i] = el)} />
             </Reveal>
           ))}
@@ -168,12 +168,14 @@ export function WorkingTogether() {
           </Selected>
         </h2>
       </Reveal>
-      <div className="mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+      <div className="focus-group mt-10 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
         {workingTogether.map((item, i) => (
-          <Reveal key={item.title} delay={i * 90} className="border-t border-white/[0.1] pt-6 pb-8">
+          <Reveal key={item.title} delay={i * 90} focus className="border-t border-white/[0.1] pt-6 pb-8">
+            <div className="focus-item">
             <span className="text-[15px] leading-none font-medium text-blue-400 tabular-nums">{pad(i + 1)}</span>
             <h3 className="mt-5 font-display text-[22px] leading-[1.2] font-semibold tracking-[-0.02em]">{item.title}</h3>
             <p className="mt-3 text-[15px] leading-[1.6] text-slate-400">{item.text}</p>
+            </div>
           </Reveal>
         ))}
       </div>
@@ -187,7 +189,7 @@ export function WorkingTogether() {
 ------------------------------------------------------------------- */
 export function ProcessStrip() {
   return (
-    <ol className="grid gap-y-9 lg:grid-cols-4 lg:gap-x-8">
+    <ol className="focus-group grid gap-y-9 lg:grid-cols-4 lg:gap-x-8">
       {processSteps.map((step, i) => {
         const last = i === processSteps.length - 1;
         return (
@@ -201,7 +203,7 @@ export function ProcessStrip() {
                 <span className="strip-light-x absolute inset-y-0 hidden w-[40%] bg-gradient-to-r from-transparent via-blue-400 to-transparent lg:block" style={{ animationDelay: `${i * 0.6}s` }} />
               </span>
             )}
-            <Link to={`/services#step-${i + 1}`} className="group flex gap-5 lg:flex-col lg:gap-0">
+            <Link to={`/services#step-${i + 1}`} className="focus-item group flex gap-5 lg:flex-col lg:gap-0">
               <span className="relative grid size-11 shrink-0 place-items-center rounded-full border border-blue-500/40 bg-[#0a1330] text-[14px] font-medium text-blue-300 tabular-nums shadow-[0_0_20px_rgba(37,99,235,0.25)] transition-colors duration-300 group-hover:bg-blue-600 group-hover:text-white">
                 {pad(i + 1)}
               </span>

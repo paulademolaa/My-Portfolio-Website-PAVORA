@@ -8,6 +8,7 @@ import { SymbolHairline } from "../components/Logo.jsx";
 import { servicesGuide } from "../data/content.js";
 import { site } from "../data/site.js";
 import { useSeo } from "../components/Seo.jsx";
+import { TypeWords } from "../components/Typing.jsx";
 
 // The full-detail PDF lives in public/files/ — replace the file to update it
 function DownloadButton({ variant = "primary", className = "" }) {
@@ -41,8 +42,13 @@ export default function Services() {
         <PageTitle
           label="Services"
           white="Everything your brand needs."
-          grey="From logo to launch."
+          grey={
+            <>
+              From <TypeWords words={["logo", "website", "web app", "pitch deck", "brand"]} /> to launch.
+            </>
+          }
           intro="Design, Build and Visibility. Everything your brand needs, from the first logo to the day people find you online."
+          typeIntro
         />
         <Reveal delay={240} className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
           <DownloadButton className="w-full py-3.5 sm:w-auto sm:py-3" />

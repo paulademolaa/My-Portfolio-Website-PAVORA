@@ -327,7 +327,7 @@ export default function Testimonials() {
       </div>
 
       {/* Endless row of reviews: scrolls by itself, visitors can also swipe or drag it */}
-      <Reveal delay={150} className="mt-14 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
+      <Reveal focus delay={150} className="mt-14 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)]">
         <ReviewRail items={mixed} />
       </Reveal>
 

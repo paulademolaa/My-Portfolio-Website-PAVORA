@@ -4,8 +4,9 @@ import { useEffect, useRef } from "react";
 // Over anything clickable (links, buttons, cards) the ring grows and glows,
 // and every click sends out a glow pulse. Mouse/trackpad only: phones and
 // tablets keep their normal touch behaviour.
-// Add data-cursor-label="View project" to anything to show a small tag
-// next to the cursor while it is over it.
+// A Figma-style name tag, "You", follows the cursor. Over a button or link
+// it adds what that does (its text), and data-cursor-label="View project"
+// sets the words for anything else.
 const CLICKABLE = 'a, button, [role="button"], summary, label[for], select, [data-cursor-link]';
 const TEXT = 'input, textarea, [contenteditable="true"]';
 
@@ -13,6 +14,7 @@ export default function Cursor() {
   const dot = useRef(null);
   const ring = useRef(null);
   const tag = useRef(null);
+  const tagText = useRef(null);
 
   useEffect(() => {
     if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
@@ -46,8 +48,14 @@ export default function Cursor() {
       const el = target instanceof Element ? target : null;
       const next = el?.closest(TEXT) ? "text" : el?.closest(CLICKABLE) ? "link" : "";
       if (root.dataset.cursor !== next) root.dataset.cursor = next;
-      const label = el?.closest("[data-cursor-label]")?.getAttribute("data-cursor-label") || "";
-      if (tag.current && label && tag.current.textContent !== label) tag.current.textContent = label;
+      const labelled = el?.closest("[data-cursor-label]");
+      let label = labelled?.getAttribute("data-cursor-label") || "";
+      if (!label && next === "link") {
+        const link = el.closest(CLICKABLE);
+        const words = (link.getAttribute("aria-label") || link.textContent || "").replace(/\s+/g, " ").trim();
+        label = words.length > 0 && words.length <= 24 ? words : "";
+      }
+      if (tagText.current && label && tagText.current.textContent !== label) tagText.current.textContent = label;
       const on = label ? "true" : "";
       if (root.dataset.cursorLabelOn !== on) root.dataset.cursorLabelOn = on;
     };
@@ -118,7 +126,10 @@ export default function Cursor() {
     <div className="cursor-layer" aria-hidden="true">
       <span ref={ring} className="cursor-ring" />
       <span ref={dot} className="cursor-dot" />
-      <span ref={tag} className="cursor-tag" />
+      <span ref={tag} className="cursor-tag">
+        <span className="cursor-tag-name">You</span>
+        <span ref={tagText} className="cursor-tag-text" />
+      </span>
     </div>
   );
 }

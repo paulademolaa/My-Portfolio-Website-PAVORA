@@ -155,7 +155,7 @@ export function Selected({ children, label = "Paul" }) {
 
 /* ------------------------------------------------------------------
    HeroCursors: a live Figma file feel on the home hero.
-   "Paul" and "Client" drift around the heading. "You" glides to the
+   "Paul" and "Client" drift around the heading. "Founder" glides to the
    Explore the Work button (marked data-hero-cta) and clicks it, on a loop.
    Put it inside the hero section (position: relative).
 ------------------------------------------------------------------- */
@@ -215,14 +215,14 @@ export function HeroCursors() {
   return (
     <div ref={wrap} aria-hidden="true" className="pointer-events-none absolute inset-0 z-20 overflow-hidden motion-reduce:hidden">
       <CursorTag label="Paul" tone="blue" className="hero-drift-a absolute top-[47%] left-[72%] hidden sm:flex" />
-      <CursorTag label="Client" tone="sky" className="hero-drift-b absolute top-[80%] left-[2%] sm:top-[66%] sm:left-[20%]" />
+      <CursorTag label="Client" tone="sky" className="hero-drift-b absolute top-[66%] left-[20%] hidden sm:flex" />
       <span
         className={`absolute top-0 left-0 ease-(--ease-premium) ${you.jump ? "" : "transition-[transform,opacity] duration-[1100ms]"}`}
         style={{ transform: `translate(${you.x}px, ${you.y}px)`, opacity: you.show ? 1 : 0 }}
       >
         <Ripple show={you.down} tone="pale" />
         <span className={`block transition-transform duration-200 ${you.down ? "scale-90" : ""}`}>
-          <CursorTag label="You" tone="pale" />
+          <CursorTag label="Founder" tone="pale" />
         </span>
       </span>
     </div>

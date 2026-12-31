@@ -1,5 +1,6 @@
 import Reveal from "./Reveal.jsx";
 import { Selected } from "./FigmaCursor.jsx";
+import { TypeLine } from "./Typing.jsx";
 
 // Small label with a glowing blue dot, e.g. "• SELECTED WORK"
 export function Eyebrow({ children, className = "" }) {
@@ -43,7 +44,8 @@ export const pageHeading =
 //   grey   -> second part of the heading (grey)
 //   count  -> optional number shown after the label, e.g. "18"
 //   intro  -> one short line underneath
-export default function PageTitle({ label, white, grey, count, intro, align = "left", className = "" }) {
+//   typeIntro -> type the intro out live, with a "Paul typing…" cursor
+export default function PageTitle({ label, white, grey, count, intro, typeIntro = false, align = "left", className = "" }) {
   const center = align === "center";
   return (
     <div className={`flex flex-col gap-5 ${center ? "items-center text-center" : "items-start"} ${className}`}>
@@ -62,7 +64,7 @@ export default function PageTitle({ label, white, grey, count, intro, align = "l
       </h1>
       {intro && (
         <Reveal delay={240} as="p" className="max-w-[580px] text-lg leading-[1.6] text-slate-400">
-          {intro}
+          {typeIntro && typeof intro === "string" ? <TypeLine text={intro} /> : intro}
         </Reveal>
       )}
     </div>

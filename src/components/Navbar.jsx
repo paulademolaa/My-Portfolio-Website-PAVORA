@@ -4,6 +4,8 @@ import Logo from "./Logo.jsx";
 import Button from "./Button.jsx";
 import Icon from "./Icons.jsx";
 import { navLinks, site } from "../data/site.js";
+import ServiceIcon from "./ServiceIcon.jsx";
+import { serviceGroups, servicesGuide } from "../data/content.js";
 
 // Mobile menu: small caption on the right of each link, and the word on the
 // cursor tag that pops up when a link is touched or hovered
@@ -39,10 +41,85 @@ function CursorTag({ label, here = false, className = "" }) {
   );
 }
 
+// Desktop dropdown under "Services": the three groups with their services,
+// plus a way into the process and the free guide.
+function ServicesPanel({ hidden, onPick }) {
+  return (
+    <div
+      className={`absolute top-full left-1/2 z-10 w-[min(900px,calc(100vw-48px))] -translate-x-1/2 pt-3 transition-all duration-300 ease-(--ease-premium) ${
+        hidden
+          ? "pointer-events-none invisible translate-y-2 opacity-0"
+          : "pointer-events-none invisible translate-y-2 opacity-0 group-focus-within/svc:pointer-events-auto group-focus-within/svc:visible group-focus-within/svc:translate-y-0 group-focus-within/svc:opacity-100 group-hover/svc:pointer-events-auto group-hover/svc:visible group-hover/svc:translate-y-0 group-hover/svc:opacity-100"
+      }`}
+    >
+      <div className="grid grid-cols-[1fr_1fr_1fr_220px] gap-2 rounded-[20px] border border-white/10 bg-[#081028] p-3 shadow-[0_30px_80px_-20px_rgba(0,0,0,0.8)] backdrop-blur-xl">
+        {serviceGroups.map((group) => (
+          <div key={group.title} className="rounded-[14px] p-4">
+            <p className="flex items-center gap-2 text-[11px] font-medium tracking-[0.16em] text-slate-500 uppercase">
+              <span className="text-blue-400 tabular-nums">{group.number}</span>
+              {group.title}
+            </p>
+            <p className="mt-1.5 text-[13px] leading-[1.4] text-slate-500">{group.line}</p>
+            <ul className="mt-3 flex flex-col gap-0.5">
+              {group.services.map((sv) => (
+                <li key={sv.title}>
+                  <Link
+                    to="/services"
+                    onClick={onPick}
+                    className="group/item -mx-2 flex items-center gap-3 rounded-[10px] px-2 py-2 transition-colors duration-200 hover:bg-white/[0.05]"
+                  >
+                    <span className="grid size-8 shrink-0 place-items-center rounded-[9px] bg-blue-600/15 text-blue-400 transition-all duration-300 group-hover/item:bg-blue-600 group-hover/item:text-white">
+                      <ServiceIcon name={sv.icon} className="size-4" />
+                    </span>
+                    <span className="text-[14px] leading-[1.3] font-medium text-slate-200 transition-colors group-hover/item:text-white">
+                      {sv.title}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+        <div className="flex flex-col justify-between rounded-[14px] border border-white/[0.06] bg-white/[0.03] p-4">
+          <div>
+            <p className="text-[11px] font-medium tracking-[0.16em] text-slate-500 uppercase">Not sure yet?</p>
+            <p className="mt-2 font-display text-[18px] leading-[1.25] font-semibold text-white">See how a project runs, step by step.</p>
+          </div>
+          <div className="mt-4 flex flex-col gap-2">
+            <Link
+              to="/services#process"
+              onClick={onPick}
+              className="flex items-center justify-between rounded-[10px] bg-blue-600 px-3 py-2.5 text-[13px] font-medium text-white transition-colors hover:bg-blue-500"
+            >
+              How it works
+              <Icon name="arrow-up-right" className="size-4" />
+            </Link>
+            <a
+              href={servicesGuide.href}
+              download
+              onClick={onPick}
+              className="flex items-center justify-between rounded-[10px] border border-white/10 px-3 py-2.5 text-[13px] font-medium text-slate-200 transition-colors hover:bg-white/[0.05]"
+            >
+              Free guide (PDF)
+              <Icon name="download" className="size-4" />
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
+  // desktop Services dropdown: hide it for a moment after a link inside is clicked
+  const [megaHidden, setMegaHidden] = useState(false);
+  const closeMega = () => {
+    setMegaHidden(true);
+    setTimeout(() => setMegaHidden(false), 600);
+  };
   // which menu link is being touched or hovered (phones have no hover, so touch drives it)
   const [hot, setHot] = useState(null);
   const closeRef = useRef(null);
@@ -90,9 +167,9 @@ export default function Navbar() {
           <Logo />
 
           {/* Desktop links, shown as tabs */}
-          <ul className="hidden items-center gap-[3px] rounded-[11px] border border-ink-800/70 bg-black/70 p-[3px] md:flex">
+          <ul className="relative hidden items-center gap-[3px] rounded-[11px] border border-ink-800/70 bg-black/70 p-[3px] md:flex">
             {[{ label: "Home", to: "/" }, ...navLinks].map((link) => (
-              <li key={link.label}>
+              <li key={link.label} className={link.label === "Services" ? "group/svc" : undefined}>
                 <NavLink
                   to={link.to}
                   end={link.to === "/"}
@@ -105,7 +182,13 @@ export default function Navbar() {
                   }
                 >
                   {link.label}
+                  {link.label === "Services" && (
+                    <svg viewBox="0 0 24 24" className="ml-1.5 size-3.5 transition-transform duration-300 group-hover/svc:rotate-180" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true">
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
+                  )}
                 </NavLink>
+                {link.label === "Services" && <ServicesPanel hidden={megaHidden} onPick={closeMega} />}
               </li>
             ))}
           </ul>
