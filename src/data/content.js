@@ -44,6 +44,18 @@ export const serviceGroups = [
         summary: "Your design turned into a fast, secure website that works on every phone, tablet and computer, tested and launched for you.",
         details: "We turn your design into a clean, fast and secure website that works on every phone, tablet and computer. We test everything carefully and launch it for you.",
       },
+      {
+        icon: "webapp",
+        title: "Web Apps & Dashboards",
+        summary: "Dashboards, client portals and simple web apps, designed and built so you can run more of your business in one place.",
+        details: "We design and build dashboards, client portals and simple web apps around the way your business works, so your team and your customers can do more in one place.",
+      },
+      {
+        icon: "security",
+        title: "Website Care & Security",
+        summary: "Updates, fixes and security checks after launch, so your website stays fast, safe and working.",
+        details: "After launch we keep your website up to date, fix anything that breaks and check it for security weak spots, so it stays fast, safe and working for your visitors.",
+      },
     ],
   },
   {
@@ -141,6 +153,8 @@ export const whatIDo = [
   "Flyers & Ads",
   "UI/UX Design in Figma",
   "Website Development",
+  "Web Apps & Dashboards",
+  "Website Care & Security",
   "Presentation Design",
 ];
 

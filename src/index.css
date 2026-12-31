@@ -197,6 +197,36 @@
     100% { transform: translate(64px, 10px); }
   }
 
+  /* Service cards: lift, glowing edge and a light that follows the mouse */
+  .service-card {
+    transition:
+      transform 0.5s var(--ease-premium),
+      border-color 0.4s,
+      box-shadow 0.5s var(--ease-premium),
+      opacity 0.4s,
+      filter 0.4s;
+  }
+  .service-card-light {
+    opacity: 0;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), rgba(59, 130, 246, 0.14), transparent 60%);
+    transition: opacity 0.4s;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .service-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(59, 130, 246, 0.38);
+      box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.75);
+    }
+    .service-card:hover .service-card-light {
+      opacity: 1;
+    }
+    /* hover focus: the other cards step back */
+    .service-grid:has(.service-card:hover) .service-card:not(:hover) {
+      opacity: 0.55;
+      filter: blur(1.5px) saturate(0.8);
+    }
+  }
+
   /* Home process strip: a light running between the steps */
   .strip-light-x {
     left: -40%;

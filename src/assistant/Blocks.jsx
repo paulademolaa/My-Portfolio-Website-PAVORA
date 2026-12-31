@@ -46,6 +46,8 @@ const serviceAsk = {
   "Flyers & Ads": "Do you do graphic design?",
   "UI/UX Design": "What does product design include?",
   "Website Development": "Can you build my website?",
+  "Web Apps & Dashboards": "Can you build a web app or dashboard?",
+  "Website Care & Security": "Do you offer support after launch?",
   "Presentation Design": "Do you design pitch decks?",
 };
 

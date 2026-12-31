@@ -17,7 +17,7 @@ const menuMeta = {
 };
 const serviceLinks = [
   { title: "Design", text: "Logo, UI/UX and pitch decks", color: "#2563EB" },
-  { title: "Build", text: "Websites that work on every screen", color: "#60A5FA" },
+  { title: "Build", text: "Websites, web apps, care & security", color: "#60A5FA" },
   { title: "Visibility", text: "Brand strategy, flyers and ads", color: "#DBEAFE" },
 ];
 

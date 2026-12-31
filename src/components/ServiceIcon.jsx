@@ -34,6 +34,21 @@ const paths = {
       <path d="M10 12.25 7.75 14.5 10 16.75M14 12.25l2.25 2.25L14 16.75" />
     </>
   ),
+  // Dashboard: web apps and dashboards
+  webapp: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="2.75" />
+      <path d="M8.5 4v16" />
+      <path d="M12 15.5v-3M15 15.5v-6M18 15.5v-4" />
+    </>
+  ),
+  // Shield with a tick: care and security
+  security: (
+    <>
+      <path d="M12 2.75 19.25 5.5v5.75c0 4.6-3.05 8.35-7.25 10-4.2-1.65-7.25-5.4-7.25-10V5.5Z" />
+      <path d="m8.75 12 2.25 2.25 4.25-4.5" />
+    </>
+  ),
   // Compass: strategy
   strategy: (
     <>
