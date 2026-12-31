@@ -1,9 +1,9 @@
 import { Link } from "react-router-dom";
 import Logo, { SYMBOL_PATHS, WORDMARK_PATHS } from "./Logo.jsx";
-import Button from "./Button.jsx";
 import Icon from "./Icons.jsx";
 import Reveal from "./Reveal.jsx";
 import { navLinks, site, socialLinks } from "../data/site.js";
+import { serviceGroups } from "../data/content.js";
 import LocalTime from "./LocalTime.jsx";
 
 // Words that slide across the top of the footer — edit freely
@@ -34,6 +34,8 @@ function Column({ title, children, className = "" }) {
 }
 
 const linkClass = "w-fit leading-[1.5] text-slate-200 transition-all duration-300 hover:translate-x-1 hover:text-white";
+const subLinkClass = "w-fit text-[14px] leading-[1.5] text-slate-400 transition-all duration-300 hover:translate-x-1 hover:text-white";
+const smallLabel = "text-[11px] font-medium tracking-[0.14em] text-slate-500 uppercase";
 
 // The two big panels at the top of the footer card (Orenza style)
 function Panel({ to, word, text, className = "" }) {
@@ -118,59 +120,69 @@ export default function Footer() {
             <Panel to="/contact" word="Contact" text="Have a project in mind? Tell me what you're building." />
           </div>
 
-          {/* Brand + link columns */}
-          <div className="grid gap-12 px-6 py-12 md:px-8 md:py-14 lg:grid-cols-[1fr_auto] lg:gap-16">
-            <Reveal className="flex max-w-[360px] flex-col gap-5">
+          {/* Brand, navigation and contact */}
+          <div className="grid gap-12 px-6 py-12 sm:grid-cols-2 md:px-8 md:py-14 lg:grid-cols-[1.4fr_1fr_1fr] lg:gap-10">
+            <Reveal className="flex max-w-[340px] flex-col gap-5 sm:col-span-2 lg:col-span-1">
               <Logo />
-              <p className="font-display text-[24px] leading-[1.2] font-semibold tracking-[-0.01em] text-white md:text-[28px]">
+              <p className="text-[16px] leading-[1.6] text-slate-400">
                 Designed with vision.
                 <br />
                 Built for impact.
               </p>
-              <p className="text-sm leading-[1.6] text-slate-400">
-                An independent design studio for brand identity, websites, apps and pitch decks, designed and built by{" "}
-                {site.name}.
-              </p>
             </Reveal>
 
-            <div className="grid grid-cols-2 gap-x-8 gap-y-12 sm:grid-cols-[auto_minmax(0,360px)] sm:gap-x-20">
-              <Reveal delay={100}>
-                <Column title="Explore">
-                  {[{ label: "Home", to: "/" }, ...navLinks].map((link) => (
+            <Reveal delay={100}>
+              <Column title="Navigation">
+                <Link to="/" className={linkClass}>
+                  Home
+                </Link>
+                <Link to="/services" className={linkClass}>
+                  Services
+                </Link>
+                <div className="-mt-0.5 mb-0.5 flex flex-col gap-2 border-l border-white/10 pl-4">
+                  {serviceGroups.map((group) => (
+                    <Link key={group.title} to="/services" className={subLinkClass}>
+                      {group.title}
+                    </Link>
+                  ))}
+                </div>
+                <Link to="/services#process" className={linkClass}>
+                  Process
+                </Link>
+                {navLinks
+                  .filter((link) => link.label !== "Services")
+                  .map((link) => (
                     <Link key={link.label} to={link.to} className={linkClass}>
                       {link.label}
                     </Link>
                   ))}
-                </Column>
-              </Reveal>
+              </Column>
+            </Reveal>
 
-              <Reveal delay={180} className="col-span-2 sm:col-span-1">
-                <Column title="Contact">
-                  {site.email && (
-                    <a
-                      href={`mailto:${site.email}`}
-                      className="w-fit font-display text-xl font-semibold break-all text-white transition-colors hover:text-blue-400 md:text-[22px]"
-                    >
+            <Reveal delay={180}>
+              <Column title="Contact">
+                {site.email && (
+                  <div className="flex flex-col gap-1">
+                    <span className={smallLabel}>Email</span>
+                    <a href={`mailto:${site.email}`} className="w-fit text-[16px] font-medium break-all text-white transition-colors hover:text-blue-400">
                       {site.email}
                     </a>
-                  )}
-                  <div className="mt-1 flex gap-2.5">
-                    {socialLinks.map((s) => (
-                      <SocialButton key={s.label} href={s.href} icon={s.icon} label={`PAVORA on ${s.label}`} />
+                  </div>
+                )}
+                <div className="mt-2 flex flex-col gap-1">
+                  <span className={smallLabel}>Location</span>
+                  <span className="text-[16px] font-medium text-white">{site.city}, Nigeria</span>
+                </div>
+                <div className="mt-2 flex flex-col gap-2.5">
+                  <span className={smallLabel}>Social</span>
+                  <div className="flex gap-2.5">
+                    {socialLinks.map((sl) => (
+                      <SocialButton key={sl.label} href={sl.href} icon={sl.icon} label={`PAVORA on ${sl.label}`} />
                     ))}
                   </div>
-                  <p className="mt-3 text-sm leading-[1.6] text-slate-400">
-                    Logo, brand, Figma design, website or pitch deck. Tell me what you need.
-                  </p>
-                  <div className="mt-2 flex flex-wrap gap-2.5">
-                    <Button to="/contact">Start a Project</Button>
-                    <Button href={site.links.upwork} variant="secondary" icon="arrow-up-right">
-                      Hire Me on Upwork
-                    </Button>
-                  </div>
-                </Column>
-              </Reveal>
-            </div>
+                </div>
+              </Column>
+            </Reveal>
           </div>
 
           {/* Bottom bar */}
