@@ -149,6 +149,12 @@
     overflow: hidden;
     padding-bottom: 0.04em;
   }
+  /* extra room under the last line so the typing cursor isn't cut off;
+     the negative margin keeps the layout exactly the same */
+  .line-mask.line-mask-roomy {
+    padding-bottom: 0.6em;
+    margin-bottom: -0.56em;
+  }
   .line-mask > span {
     display: block;
     transform: translateY(105%);

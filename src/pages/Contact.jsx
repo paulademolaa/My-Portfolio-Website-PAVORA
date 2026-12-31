@@ -123,7 +123,7 @@ export default function Contact() {
             <Eyebrow>Enquiries</Eyebrow>
           </Reveal>
           <h1 className={`max-w-[1000px] ${pageHeading}`}>
-            <span className="line-mask" style={{ "--delay": "120ms" }}>
+            <span className="line-mask line-mask-roomy" style={{ "--delay": "120ms" }}>
               <span>
                 Tell me what you're <TypeWords words={["building.", "launching.", "designing.", "dreaming up."]} />{" "}
                 <span className="text-slate-500">Let's make it real.</span>

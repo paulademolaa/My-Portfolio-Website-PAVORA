@@ -44,7 +44,7 @@ export const pageHeading =
 //   grey   -> second part of the heading (grey)
 //   count  -> optional number shown after the label, e.g. "18"
 //   intro  -> one short line underneath
-//   typeIntro -> type the intro out live, with a "Paul typing…" cursor
+//   typeIntro -> type the intro out live, with a blue caret and Paul's cursor
 export default function PageTitle({ label, white, grey, count, intro, typeIntro = false, align = "left", className = "" }) {
   const center = align === "center";
   return (
@@ -56,7 +56,7 @@ export default function PageTitle({ label, white, grey, count, intro, typeIntro 
         </Eyebrow>
       </Reveal>
       <h1 className={`max-w-[920px] ${pageHeading}`}>
-        <span className="line-mask" style={{ "--delay": "120ms" }}>
+        <span className="line-mask line-mask-roomy" style={{ "--delay": "120ms" }}>
           <span>
             <TwoTone white={white} grey={grey} />
           </span>
