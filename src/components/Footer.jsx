@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import Logo, { SYMBOL_PATHS, WORDMARK_PATHS } from "./Logo.jsx";
+import Button from "./Button.jsx";
 import Icon from "./Icons.jsx";
 import Reveal from "./Reveal.jsx";
 import { navLinks, site, socialLinks } from "../data/site.js";
@@ -121,7 +122,7 @@ export default function Footer() {
           </div>
 
           {/* Brand, navigation and contact */}
-          <div className="grid gap-12 px-6 py-12 sm:grid-cols-2 md:px-8 md:py-14 lg:grid-cols-[1.4fr_1fr_1fr] lg:gap-10">
+          <div className="grid gap-12 px-6 py-12 sm:grid-cols-2 md:px-8 md:py-14 lg:grid-cols-[1.25fr_0.8fr_1.25fr_auto] lg:gap-10">
             <Reveal className="flex max-w-[340px] flex-col gap-5 sm:col-span-2 lg:col-span-1">
               <Logo />
               <p className="text-[16px] leading-[1.6] text-slate-400">
@@ -173,13 +174,21 @@ export default function Footer() {
                   <span className={smallLabel}>Location</span>
                   <span className="text-[16px] font-medium text-white">{site.city}, Nigeria</span>
                 </div>
-                <div className="mt-2 flex flex-col gap-2.5">
-                  <span className={smallLabel}>Social</span>
-                  <div className="flex gap-2.5">
-                    {socialLinks.map((sl) => (
-                      <SocialButton key={sl.label} href={sl.href} icon={sl.icon} label={`PAVORA on ${sl.label}`} />
-                    ))}
-                  </div>
+                <div className="mt-4 flex flex-wrap gap-2.5">
+                  <Button to="/contact">Start a Project</Button>
+                  <Button href={site.links.upwork} variant="secondary" icon="arrow-up-right">
+                    Hire Me on Upwork
+                  </Button>
+                </div>
+              </Column>
+            </Reveal>
+
+            <Reveal delay={260}>
+              <Column title="Social">
+                <div className="flex gap-2.5">
+                  {socialLinks.map((sl) => (
+                    <SocialButton key={sl.label} href={sl.href} icon={sl.icon} label={`PAVORA on ${sl.label}`} />
+                  ))}
                 </div>
               </Column>
             </Reveal>
