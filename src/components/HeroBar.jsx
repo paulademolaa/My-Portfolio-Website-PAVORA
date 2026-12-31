@@ -1,15 +1,16 @@
 import { useEffect, useState } from "react";
 import { site } from "../data/site.js";
 
-// Bottom bar of the home hero:
-//   left   a live studio clock whose digits roll like a counter
-//   middle the services, lighting up one after another
-//   right  "3 disciplines, 1 studio"
+// Bottom bar of the home hero, in PAVORA's own style:
+//   left   a glass chip with the live studio time
+//   middle the four services on a line, with the PAVORA light moving
+//          from one to the next (the same light as the footer logo)
+//   right  "From logo to launch"
 
 const reduce = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-const services = ["Brand identity", "UI/UX design", "Websites & apps", "Pitch decks"];
+const steps = ["Brand", "UI/UX", "Web", "Decks"];
 
 function timeParts(date, timeZone) {
   const parts = new Intl.DateTimeFormat("en-GB", {
@@ -23,13 +24,13 @@ function timeParts(date, timeZone) {
   return [get("hour"), get("minute"), get("second")];
 }
 
-// One digit on a vertical strip of 0 to 9 that slides to the right number
+// One digit that slides up to the next number
 function RollingDigit({ value }) {
   const n = Number(value) || 0;
   return (
-    <span className="relative inline-block h-[1em] w-[0.62em] overflow-hidden align-top">
+    <span className="relative inline-block h-[1em] w-[0.6em] overflow-hidden align-top">
       <span
-        className="absolute inset-x-0 top-0 flex flex-col transition-transform duration-[650ms] ease-(--ease-premium)"
+        className="absolute inset-x-0 top-0 flex flex-col transition-transform duration-[600ms] ease-(--ease-premium)"
         style={{ transform: `translateY(-${n * 10}%)` }}
       >
         {Array.from({ length: 10 }, (_, d) => (
@@ -42,10 +43,8 @@ function RollingDigit({ value }) {
   );
 }
 
-function Clock() {
+function TimeChip() {
   const [now, setNow] = useState(() => new Date());
-  const [label, setLabel] = useState(0);
-
   useEffect(() => {
     let id;
     const tick = () => {
@@ -53,71 +52,81 @@ function Clock() {
       id = setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
     };
     id = setTimeout(tick, 1000 - (Date.now() % 1000) + 5);
-    const lab = setInterval(() => setLabel((v) => v + 1), 4000);
-    return () => {
-      clearTimeout(id);
-      clearInterval(lab);
-    };
+    return () => clearTimeout(id);
   }, []);
-
   const [h, m, s] = timeParts(now, site.timeZone);
-  const [yh, ym] = timeParts(now, undefined);
-  const labels = [`${site.city}, Nigeria, studio time`, "West Africa Time, UTC+1"];
-  if (`${yh}:${ym}` !== `${h}:${m}`) labels.push(`Your time is ${yh}:${ym}`);
-  const text = labels[label % labels.length];
-
   const digits = (pair) => pair.split("").map((d, i) => <RollingDigit key={i} value={d} />);
   return (
-    <div className="flex flex-col items-center gap-2 lg:items-start">
-      <span key={text} className="hero-bar-label flex items-center gap-2 text-[11px] font-medium tracking-[0.16em] text-slate-400 uppercase">
-        <span className="size-1.5 rounded-full bg-blue-500 shadow-[0_0_10px_rgba(59,130,246,0.9)]" />
-        {text}
+    <div
+      className="flex items-center gap-3 rounded-full border border-white/[0.08] bg-white/[0.03] py-2 pr-4 pl-3 backdrop-blur-md"
+      aria-label={`${h}:${m} in ${site.city}`}
+    >
+      <span className="relative flex size-2">
+        <span className="absolute inline-flex size-full animate-ping rounded-full bg-blue-500 opacity-60" />
+        <span className="relative inline-flex size-2 rounded-full bg-blue-500" />
       </span>
-      <span className="font-display text-[40px] leading-none font-semibold tracking-[-0.02em] text-white tabular-nums md:text-[46px]" aria-label={`${h}:${m} in ${site.city}`}>
+      <span className="text-[13px] text-slate-400">{site.city}</span>
+      <span className="font-display text-[17px] leading-none font-semibold text-white tabular-nums" aria-hidden="true">
         {digits(h)}
-        <span className="mx-[0.06em] inline-block animate-pulse text-slate-500">:</span>
+        <span className="mx-px text-slate-500">:</span>
         {digits(m)}
-        <span className="mx-[0.06em] inline-block animate-pulse text-slate-500">:</span>
-        {digits(s)}
+        <span className="mx-px text-slate-500">:</span>
+        <span className="text-blue-300">{digits(s)}</span>
       </span>
+      <span className="text-[12px] font-medium text-slate-500">WAT</span>
     </div>
   );
 }
 
-function ServiceTicker() {
+function LightPath() {
   const [active, setActive] = useState(0);
   useEffect(() => {
     if (reduce()) return;
-    const id = setInterval(() => setActive((v) => (v + 1) % services.length), 1800);
+    const id = setInterval(() => setActive((v) => (v + 1) % steps.length), 1600);
     return () => clearInterval(id);
   }, []);
+  const at = (i) => (i / (steps.length - 1)) * 100;
   return (
-    <ul className="grid grid-cols-2 gap-x-6 gap-y-2 sm:flex sm:flex-wrap sm:justify-center sm:gap-x-7">
-      {services.map((item, i) => (
-        <li
-          key={item}
-          className={`flex items-center gap-1.5 text-[11px] font-medium tracking-[0.14em] uppercase transition-colors duration-500 ${
-            i === active ? "text-white" : "text-slate-600"
-          }`}
-        >
-          <span className={`tabular-nums transition-colors duration-500 ${i === active ? "text-blue-400" : "text-slate-700"}`}>
-            {String(i + 1).padStart(2, "0")}
+    <div className="relative w-full max-w-[420px] px-3 pt-1 pb-7">
+      <div className="relative h-px bg-white/[0.1]">
+        {/* the light, moving to the next service */}
+        <span
+          className="absolute top-1/2 h-[3px] w-14 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-r from-transparent via-blue-400 to-transparent shadow-[0_0_14px_rgba(96,165,250,0.9)] transition-[left] duration-[1400ms] ease-(--ease-premium)"
+          style={{ left: `${at(active)}%` }}
+        />
+        {steps.map((label, i) => (
+          <span key={label} className="absolute top-1/2 -translate-x-1/2 -translate-y-1/2" style={{ left: `${at(i)}%` }}>
+            <span
+              className={`block size-2.5 rounded-full border transition-all duration-500 ${
+                i === active
+                  ? "scale-125 border-blue-400 bg-blue-500 shadow-[0_0_14px_rgba(59,130,246,0.9)]"
+                  : "border-white/25 bg-ink-950"
+              }`}
+            />
+            <span
+              className={`absolute top-4 left-1/2 -translate-x-1/2 text-[12px] font-medium whitespace-nowrap transition-colors duration-500 ${
+                i === active ? "text-white" : "text-slate-500"
+              }`}
+            >
+              {label}
+            </span>
           </span>
-          {item}
-        </li>
-      ))}
-    </ul>
+        ))}
+      </div>
+    </div>
   );
 }
 
 export default function HeroBar() {
   return (
-    <div className="container-page relative mt-16 flex flex-col items-center gap-7 lg:mt-24 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-end lg:gap-8">
-      <Clock />
-      <ServiceTicker />
+    <div className="container-page relative mt-16 flex flex-col items-center gap-8 lg:mt-24 lg:grid lg:grid-cols-[1fr_auto_1fr] lg:items-center lg:gap-8">
+      <div className="lg:justify-self-start">
+        <TimeChip />
+      </div>
+      <LightPath />
       <div className="hidden flex-col items-end gap-1 text-right lg:flex">
-        <span className="font-display text-[20px] leading-none font-semibold tracking-[-0.01em]">3 disciplines, 1 studio</span>
-        <span className="text-[11px] font-medium tracking-[0.16em] text-slate-500 uppercase">One point of contact</span>
+        <span className="font-display text-[20px] leading-none font-semibold tracking-[-0.01em]">From logo to launch</span>
+        <span className="text-[12px] font-medium text-slate-500">Design, Build and Visibility</span>
       </div>
     </div>
   );

@@ -237,26 +237,42 @@
     }
   }
 
-  /* Hero: dropped idea pins */
-  .idea-pin {
-    animation: idea-pin 5.2s var(--ease-premium) forwards;
+  /* Sideways sentence: outlined words that fill in at the light line */
+  .sentence-word {
+    --fill: 0%;
+    display: inline-block;
+    color: transparent;
+    -webkit-text-stroke: 1.5px rgba(96, 165, 250, 0.5);
+    background-image: linear-gradient(90deg, #ffffff var(--fill), transparent var(--fill));
+    -webkit-background-clip: text;
+    background-clip: text;
   }
-  .idea-ring {
-    background-image: radial-gradient(rgba(96, 165, 250, 0.9) 1.2px, transparent 1.7px);
-    background-size: 11px 11px;
-    background-position: center;
-    mask: radial-gradient(circle, transparent 26%, #000 27%, #000 49%, transparent 50%);
-    animation: idea-ring 1.8s var(--ease-premium) forwards;
+  .sentence-word.is-key {
+    -webkit-text-stroke-color: rgba(96, 165, 250, 0.75);
+    background-image: linear-gradient(90deg, #3b82f6 0%, #93c5fd var(--fill), transparent var(--fill));
   }
-  @keyframes idea-pin {
-    0% { opacity: 0; transform: scale(0.4); }
-    6% { opacity: 1; transform: scale(1); }
-    85% { opacity: 1; }
-    100% { opacity: 0; }
+  .sentence-light {
+    top: -20%;
+    animation: sentence-light 2.6s linear infinite;
   }
-  @keyframes idea-ring {
-    from { opacity: 1; scale: 0.15; }
-    to { opacity: 0; scale: 1; }
+  @keyframes sentence-light {
+    to {
+      top: 100%;
+    }
+  }
+
+  /* Hero: frames drawn where you click */
+  .hero-frame {
+    animation: hero-frame 4.6s var(--ease-premium) forwards;
+  }
+  @keyframes hero-frame {
+    0%,
+    82% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
   }
   .hero-bar-label {
     animation: hero-bar-label 0.6s var(--ease-premium);
@@ -454,45 +470,32 @@ body {
   opacity: 0;
 }
 /* the glow pulse that spreads out from each click */
-/* "You" name tag that follows the mouse; over a link it adds what it does */
+/* Small blue label next to the mouse for what it is over, e.g. "View project" */
 .cursor-tag {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 9999;
   pointer-events: none;
-  display: flex;
-  align-items: center;
-  border-radius: 6px;
-  background: #dbeafe;
-  color: #080f25;
+  padding: 5px 8px;
+  border-radius: 7px;
+  background: #2563eb;
+  color: #fff;
   font-size: 12px;
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-  overflow: hidden;
-  transition: opacity 0.2s;
-}
-.cursor-tag-name {
-  padding: 4px 7px;
-}
-.cursor-tag-text {
-  max-width: 0;
-  padding: 4px 0;
-  color: #2563eb;
-  border-left: 1px solid transparent;
+  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
   opacity: 0;
+  scale: 0.85;
+  transform-origin: top left;
   transition:
-    max-width 0.35s var(--ease-premium),
-    padding 0.35s var(--ease-premium),
-    opacity 0.25s;
+    opacity 0.2s,
+    scale 0.3s var(--ease-premium);
 }
-[data-cursor-label-on="true"] .cursor-tag-text {
-  max-width: 220px;
-  padding: 4px 8px 4px 7px;
-  border-left-color: rgba(8, 15, 37, 0.15);
+[data-cursor-label-on="true"] .cursor-tag {
   opacity: 1;
+  scale: 1;
 }
 [data-cursor-hidden="true"] .cursor-tag {
   opacity: 0;
