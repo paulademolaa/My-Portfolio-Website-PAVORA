@@ -112,6 +112,7 @@ export default async function handler(req, res) {
   // Bots fill hidden fields — quietly accept and drop
   if (body.website) return res.status(200).json({ ok: true });
 
+  const fromContact = body.source === "contact";
   const lead = {
     name: clean(body.name, 120),
     email: clean(body.email, 200),
@@ -165,7 +166,7 @@ export default async function handler(req, res) {
       </tr>
       <tr>
         <td style="padding:32px 32px 8px">
-          <p style="margin:0 0 8px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#2563EB;font-weight:bold">New project brief</p>
+          <p style="margin:0 0 8px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#2563EB;font-weight:bold">${fromContact ? "New enquiry from your contact form" : "New project brief"}</p>
           <h1 style="margin:0 0 24px;font-size:22px;line-height:1.3;color:#0f172a">${escape(lead.service || "A new project")} from ${escape(lead.name)}</h1>
           <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
             ${rows
@@ -190,7 +191,7 @@ export default async function handler(req, res) {
       </tr>
       <tr>
         <td style="padding:16px 32px;background:#f8fafc;border-top:1px solid #e2e8f0;color:#94a3b8;font-size:12px">
-          Sent by the PAVORA assistant on <a href="https://pavorastudio.com" style="color:#2563EB;text-decoration:none">pavorastudio.com</a>
+          ${fromContact ? "Sent from the contact form" : "Sent by the PAVORA assistant"} on <a href="https://pavorastudio.com" style="color:#2563EB;text-decoration:none">pavorastudio.com</a>
         </td>
       </tr>
     </table>
@@ -204,10 +205,10 @@ export default async function handler(req, res) {
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
         // pavorastudio.com is verified in Resend, so briefs come from your own address
-        from: LEAD_FROM_EMAIL || "PAVORA Assistant <hello@pavorastudio.com>",
+        from: LEAD_FROM_EMAIL || `${fromContact ? "PAVORA Website" : "PAVORA Assistant"} <hello@pavorastudio.com>`,
         to: [LEAD_TO_EMAIL],
         reply_to: lead.email,
-        subject: `New brief: ${lead.service || "Project"} from ${lead.name}`,
+        subject: `${fromContact ? "New enquiry" : "New brief"}: ${lead.service || "Project"} from ${lead.name}`,
         html,
         text,
         ...(attachments.length ? { attachments } : {}),
