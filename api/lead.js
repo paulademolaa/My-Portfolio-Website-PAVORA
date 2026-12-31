@@ -203,7 +203,8 @@ export default async function handler(req, res) {
       method: "POST",
       headers: { Authorization: `Bearer ${RESEND_API_KEY}`, "Content-Type": "application/json" },
       body: JSON.stringify({
-        from: LEAD_FROM_EMAIL || "PAVORA Assistant <onboarding@resend.dev>",
+        // pavorastudio.com is verified in Resend, so briefs come from your own address
+        from: LEAD_FROM_EMAIL || "PAVORA Assistant <hello@pavorastudio.com>",
         to: [LEAD_TO_EMAIL],
         reply_to: lead.email,
         subject: `New brief: ${lead.service || "Project"} from ${lead.name}`,
