@@ -4,6 +4,7 @@ import WorkStack from "../components/WorkStack.jsx";
 import Reveal from "../components/Reveal.jsx";
 import { projects } from "../data/projects.js";
 import { useSeo } from "../components/Seo.jsx";
+import { TypeWords } from "../components/Typing.jsx";
 
 // Filter names. Each project's "category" in src/data/projects.js must match one.
 const filters = [
@@ -25,9 +26,14 @@ export default function Work() {
       <PageTitle
         label="Selected work"
         white="Brands, sites and apps."
-        grey="Built to stand out."
+        grey={
+          <>
+            Built to <TypeWords words={["stand out.", "be remembered.", "grow with you."]} />
+          </>
+        }
         count={String(projects.length).padStart(2, "0")}
         intro="Brand identities, website and app designs in Figma, developed websites and pitch decks for clients worldwide."
+        typeIntro
       />
 
       {/* Filter chips */}

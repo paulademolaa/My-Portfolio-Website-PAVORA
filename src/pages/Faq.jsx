@@ -81,6 +81,7 @@ export default function Faq() {
           white="Questions answered."
           grey="Before we start."
           intro="Ask the assistant anything about services, tools, process or timelines, or browse the common questions below."
+          typeIntro
         />
       </section>
 

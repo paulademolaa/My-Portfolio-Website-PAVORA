@@ -4,6 +4,7 @@ import { whatIDo, tools, process, experience } from "../data/content.js";
 import { useSeo } from "../components/Seo.jsx";
 import { Eyebrow, pageHeading, sectionHeading } from "../components/PageTitle.jsx";
 import { Selected } from "../components/FigmaCursor.jsx";
+import { TypeLine } from "../components/Typing.jsx";
 
 function ListColumn({ title, items, delay = 0 }) {
   return (
@@ -58,8 +59,7 @@ export default function About() {
             idea, but had to hire a logo designer, a web designer and a developer, and nothing matched.
           </p>
           <p>
-            That gap became the foundation of PAVORA. Today I design your brand, your website and your app, then
-            build them, so everything feels like one.
+            <TypeLine text="That gap became the foundation of PAVORA. Today I design your brand, your website and your app, then build them, so everything feels like one." />
           </p>
         </Reveal>
       </section>

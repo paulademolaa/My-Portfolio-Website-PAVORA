@@ -132,6 +132,16 @@
     transform: none;
     filter: none;
   }
+  /* <Reveal focus>: a camera-focus pull, from very soft to sharp */
+  .reveal.reveal-focus {
+    transform: scale(1.04);
+    filter: blur(18px);
+    transition-duration: 1.3s;
+  }
+  .reveal.reveal-focus.is-visible {
+    transform: none;
+    filter: none;
+  }
 
   /* Text lines that slide up from behind a mask (hero headline) */
   .line-mask {
@@ -224,6 +234,58 @@
     .service-grid:has(.service-card:hover) .service-card:not(:hover) {
       opacity: 0.55;
       filter: blur(1.5px) saturate(0.8);
+    }
+  }
+
+  /* Hero: dropped idea pins */
+  .idea-pin {
+    animation: idea-pin 5.2s var(--ease-premium) forwards;
+  }
+  .idea-ring {
+    background-image: radial-gradient(rgba(96, 165, 250, 0.9) 1.2px, transparent 1.7px);
+    background-size: 11px 11px;
+    background-position: center;
+    mask: radial-gradient(circle, transparent 26%, #000 27%, #000 49%, transparent 50%);
+    animation: idea-ring 1.8s var(--ease-premium) forwards;
+  }
+  @keyframes idea-pin {
+    0% { opacity: 0; transform: scale(0.4); }
+    6% { opacity: 1; transform: scale(1); }
+    85% { opacity: 1; }
+    100% { opacity: 0; }
+  }
+  @keyframes idea-ring {
+    from { opacity: 1; scale: 0.15; }
+    to { opacity: 0; scale: 1; }
+  }
+  .hero-bar-label {
+    animation: hero-bar-label 0.6s var(--ease-premium);
+  }
+  @keyframes hero-bar-label {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: none; }
+  }
+
+  /* Typing effects: blinking caret */
+  .type-caret {
+    animation: caret-blink 1s steps(1) infinite;
+  }
+  @keyframes caret-blink {
+    50% {
+      opacity: 0;
+    }
+  }
+
+  /* Hover focus: pointing at one item softly fades the others (computers) */
+  .focus-item {
+    transition:
+      opacity 0.4s,
+      filter 0.4s;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .focus-group:has(.focus-item:hover) .focus-item:not(:hover) {
+      opacity: 0.4;
+      filter: blur(1.5px);
     }
   }
 
@@ -392,30 +454,45 @@ body {
   opacity: 0;
 }
 /* the glow pulse that spreads out from each click */
-/* Tag next to the mouse cursor, e.g. "View project" */
+/* "You" name tag that follows the mouse; over a link it adds what it does */
 .cursor-tag {
   position: fixed;
   top: 0;
   left: 0;
   z-index: 9999;
   pointer-events: none;
-  padding: 4px 7px;
+  display: flex;
+  align-items: center;
   border-radius: 6px;
-  background: #2563eb;
-  color: #fff;
+  background: #dbeafe;
+  color: #080f25;
   font-size: 12px;
   font-weight: 500;
   line-height: 1;
   white-space: nowrap;
-  box-shadow: 0 6px 18px rgba(37, 99, 235, 0.45);
-  opacity: 0;
-  scale: 0.85;
-  transform-origin: top left;
-  transition: opacity 0.2s, scale 0.3s var(--ease-premium);
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+  overflow: hidden;
+  transition: opacity 0.2s;
 }
-[data-cursor-label-on="true"] .cursor-tag {
+.cursor-tag-name {
+  padding: 4px 7px;
+}
+.cursor-tag-text {
+  max-width: 0;
+  padding: 4px 0;
+  color: #2563eb;
+  border-left: 1px solid transparent;
+  opacity: 0;
+  transition:
+    max-width 0.35s var(--ease-premium),
+    padding 0.35s var(--ease-premium),
+    opacity 0.25s;
+}
+[data-cursor-label-on="true"] .cursor-tag-text {
+  max-width: 220px;
+  padding: 4px 8px 4px 7px;
+  border-left-color: rgba(8, 15, 37, 0.15);
   opacity: 1;
-  scale: 1;
 }
 [data-cursor-hidden="true"] .cursor-tag {
   opacity: 0;

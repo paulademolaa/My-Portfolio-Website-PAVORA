@@ -16,12 +16,16 @@ import { useSeo } from "../components/Seo.jsx";
 import { Eyebrow, pageHeading } from "../components/PageTitle.jsx";
 import { ProcessStrip } from "../components/ProcessSteps.jsx";
 import { HeroCursors, TapCursor } from "../components/FigmaCursor.jsx";
+import HeroBar from "../components/HeroBar.jsx";
+import HeroIdeas from "../components/HeroIdeas.jsx";
+import SidewaysSentence from "../components/SidewaysSentence.jsx";
 
 /* ---------------- Hero ---------------- */
 function Hero() {
   return (
     <section className="relative overflow-hidden pt-[150px] pb-20 md:pt-[180px] lg:pb-[120px]">
       <HeroCursors />
+      <HeroIdeas />
       {/* Background: grid, glow and drifting stars (src/components/HeroBackground.jsx) */}
       <HeroBackground />
 
@@ -111,6 +115,9 @@ function Hero() {
           </Button>
         </Reveal>
       </div>
+      <Reveal delay={800}>
+        <HeroBar />
+      </Reveal>
     </section>
   );
 }
@@ -124,6 +131,7 @@ function HowItWorks() {
         title="How it works"
         grey="four clear steps"
         intro="Start with your brand, see it designed, then build and launch it. You can stop after any step."
+        typeIntro
       />
       <ProcessStrip />
       <Reveal>
@@ -209,7 +217,7 @@ function AboutTeaser() {
 
   return (
     <section className="container-page pt-28 lg:pt-40">
-      <Reveal className="relative isolate flex flex-col items-center gap-7 overflow-hidden rounded-3xl border border-ink-800 bg-ink-900 px-5 pt-16 pb-12 text-center md:px-16 md:pt-24 md:pb-[72px]">
+      <Reveal focus className="relative isolate flex flex-col items-center gap-7 overflow-hidden rounded-3xl border border-ink-800 bg-ink-900 px-5 pt-16 pb-12 text-center md:px-16 md:pt-24 md:pb-[72px]">
         <HeroBackground glow={false} edge="rgba(13,22,49,0.9)" className="-z-10" />
         <div className="pointer-events-none absolute -top-[180px] left-1/2 h-[300px] w-[700px] -translate-x-1/2 animate-glow rounded-full bg-blue-600 blur-[160px]" />
         <Eyebrow className="relative">About</Eyebrow>
@@ -254,6 +262,7 @@ export default function Home() {
   return (
     <>
       <Hero />
+      <SidewaysSentence />
       <UpworkStats />
       <SelectedWorks />
       <Services />
