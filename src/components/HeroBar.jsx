@@ -58,7 +58,7 @@ function TimeChip() {
   const digits = (pair) => pair.split("").map((d, i) => <RollingDigit key={i} value={d} />);
   return (
     <div
-      className="flex items-center gap-3 rounded-full border border-white/[0.08] bg-white/[0.03] py-2 pr-4 pl-3 backdrop-blur-md"
+      className="flex shrink-0 items-center gap-3 rounded-full border border-white/[0.08] bg-white/[0.03] py-2 pr-4 pl-3 whitespace-nowrap backdrop-blur-md"
       aria-label={`${h}:${m} in ${site.city}`}
     >
       <span className="relative flex size-2">
@@ -66,7 +66,7 @@ function TimeChip() {
         <span className="relative inline-flex size-2 rounded-full bg-blue-500" />
       </span>
       <span className="text-[13px] text-slate-400">{site.city}</span>
-      <span className="font-display text-[17px] leading-none font-semibold text-white tabular-nums" aria-hidden="true">
+      <span className="font-display text-[17px] leading-none font-semibold whitespace-nowrap text-white tabular-nums" aria-hidden="true">
         {digits(h)}
         <span className="mx-px text-slate-500">:</span>
         {digits(m)}
@@ -87,7 +87,7 @@ function LightPath() {
   }, []);
   const at = (i) => (i / (steps.length - 1)) * 100;
   return (
-    <div className="relative w-full max-w-[420px] px-3 pt-1 pb-7">
+    <div className="relative w-full max-w-[420px] px-3 pt-1 pb-7 lg:w-[340px] xl:w-[440px] xl:max-w-[440px]">
       <div className="relative h-px bg-white/[0.1]">
         {/* the light, moving to the next service */}
         <span
