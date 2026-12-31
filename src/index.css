@@ -237,30 +237,6 @@
     }
   }
 
-  /* Sideways sentence: outlined words that fill in at the light line */
-  .sentence-word {
-    --fill: 0%;
-    display: inline-block;
-    color: transparent;
-    -webkit-text-stroke: 1.5px rgba(96, 165, 250, 0.5);
-    background-image: linear-gradient(90deg, #ffffff var(--fill), transparent var(--fill));
-    -webkit-background-clip: text;
-    background-clip: text;
-  }
-  .sentence-word.is-key {
-    -webkit-text-stroke-color: rgba(96, 165, 250, 0.75);
-    background-image: linear-gradient(90deg, #3b82f6 0%, #93c5fd var(--fill), transparent var(--fill));
-  }
-  .sentence-light {
-    top: -20%;
-    animation: sentence-light 2.6s linear infinite;
-  }
-  @keyframes sentence-light {
-    to {
-      top: 100%;
-    }
-  }
-
   /* Hero: frames drawn where you click */
   .hero-frame {
     animation: hero-frame 4.6s var(--ease-premium) forwards;

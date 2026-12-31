@@ -18,7 +18,6 @@ import { ProcessStrip } from "../components/ProcessSteps.jsx";
 import { HeroCursors, TapCursor } from "../components/FigmaCursor.jsx";
 import HeroBar from "../components/HeroBar.jsx";
 import HeroIdeas from "../components/HeroIdeas.jsx";
-import SidewaysSentence from "../components/SidewaysSentence.jsx";
 
 /* ---------------- Hero ---------------- */
 function Hero() {
@@ -262,7 +261,6 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <SidewaysSentence />
       <UpworkStats />
       <SelectedWorks />
       <Services />
