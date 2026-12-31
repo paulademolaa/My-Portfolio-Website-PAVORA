@@ -93,26 +93,41 @@ function UpworkCard() {
 
 export default function Contact() {
   useSeo({ title: "Contact", description: "Start a project with Paul Ademola. Book a free call or send your project details, and get a clear plan for your brand, website or app." });
-  const [form, setForm] = useState({ name: "", email: "", company: "", service: "", details: "" });
-  const [sent, setSent] = useState(false);
+  const [form, setForm] = useState({ name: "", email: "", company: "", service: "", details: "", website: "" });
+  const [status, setStatus] = useState("idle"); // idle, sending, sent, error
 
   const update = (e) => setForm({ ...form, [e.target.name]: e.target.value });
 
-  // There's no server, so the form opens the visitor's email app with the
-  // message filled in. Add your email in src/data/site.js to switch this on.
-  const handleSubmit = (e) => {
+  // Sends the enquiry straight to Paul's inbox (through Resend, like the
+  // Ask PAVORA briefs). If that ever fails, the visitor can email instead.
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!site.email) {
-      window.open(site.links.upwork, "_blank", "noreferrer");
-      return;
+    if (status === "sending") return;
+    setStatus("sending");
+    try {
+      const res = await fetch("/api/lead", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          source: "contact",
+          name: form.name,
+          email: form.email,
+          service: form.service,
+          details: form.company ? `Company: ${form.company}\n\n${form.details}` : form.details,
+          page: "/contact",
+          website: form.website,
+        }),
+      });
+      if (!res.ok) throw new Error("send failed");
+      setStatus("sent");
+      setForm({ name: "", email: "", company: "", service: "", details: "", website: "" });
+    } catch {
+      setStatus("error");
     }
-    const subject = encodeURIComponent(`New project inquiry: ${form.service || "General"}`);
-    const body = encodeURIComponent(
-      `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company || "-"}\nService: ${form.service}\n\n${form.details}`,
-    );
-    window.location.href = `mailto:${site.email}?subject=${subject}&body=${body}`;
-    setSent(true);
   };
+  const mailBody = encodeURIComponent(
+    `Name: ${form.name}\nEmail: ${form.email}\nCompany: ${form.company || "-"}\nService: ${form.service}\n\n${form.details}`,
+  );
 
   return (
     <>
@@ -142,6 +157,17 @@ export default function Contact() {
         {/* Left: the form */}
         <Reveal>
           <form onSubmit={handleSubmit} className="flex flex-col gap-8">
+            {/* left empty by people; bots fill it in and get quietly ignored */}
+            <input
+              type="text"
+              name="website"
+              value={form.website}
+              onChange={update}
+              tabIndex={-1}
+              autoComplete="off"
+              aria-hidden="true"
+              className="absolute -left-[9999px] h-0 w-0 opacity-0"
+            />
             <Eyebrow>Project enquiry</Eyebrow>
             <div className="grid gap-8 sm:grid-cols-2 sm:gap-x-10">
               <Field label="Name" id="name">
@@ -176,13 +202,25 @@ export default function Contact() {
               />
             </Field>
             <div className="flex flex-wrap items-center gap-4">
-              <Button type="submit" icon="arrow-up-right">
-                Send enquiry
+              <Button type="submit" icon="arrow-up-right" disabled={status === "sending"}>
+                {status === "sending" ? "Sending…" : "Send enquiry"}
               </Button>
-              {sent && (
-                <span className="animate-fade-in flex items-center gap-2 text-sm text-slate-400">
+              {status === "sent" && (
+                <span className="animate-fade-in flex items-center gap-2 text-sm text-slate-300" role="status">
                   <Icon name="check" className="size-4 text-blue-500" />
-                  Your email app should open with the message ready.
+                  Thanks! Your message is on its way. I'll reply {site.replyTime}.
+                </span>
+              )}
+              {status === "error" && (
+                <span className="animate-fade-in text-sm text-slate-400" role="alert">
+                  That didn't send. Please{" "}
+                  <a
+                    href={`mailto:${site.email}?subject=${encodeURIComponent(`New project enquiry: ${form.service || "General"}`)}&body=${mailBody}`}
+                    className="text-blue-400 underline-offset-4 hover:underline"
+                  >
+                    email me directly
+                  </a>
+                  .
                 </span>
               )}
             </div>
