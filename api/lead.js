@@ -152,17 +152,49 @@ export default async function handler(req, res) {
     ["Sent from", lead.page || "/"],
   ];
 
+  // Branded email: navy header with the PAVORA logo, white card, reply button
+  const logo = "https://pavorastudio.com/images/email-logo.png";
+  const replyHref = `mailto:${encodeURIComponent(lead.email)}?subject=${encodeURIComponent(`Re: your ${lead.service || "project"} brief`)}`;
   const html = `
-    <div style="font-family:Arial,sans-serif;max-width:560px">
-      <h2 style="margin:0 0 16px">New project brief from the website assistant</h2>
-      <table style="border-collapse:collapse;width:100%">
-        ${rows.map(([k, v]) => `<tr><td style="padding:6px 12px 6px 0;color:#64748b;width:110px">${k}</td><td style="padding:6px 0"><b>${escape(v)}</b></td></tr>`).join("")}
-      </table>
-      <h3 style="margin:24px 0 8px">Project details</h3>
-      <p style="white-space:pre-wrap;line-height:1.6;margin:0">${linkify(escape(lead.details))}</p>
-      ${attachments.length ? `<p style="color:#64748b;font-size:13px;margin-top:16px">📎 ${attachments.length} file(s) attached to this email.</p>` : ""}
-      <p style="color:#64748b;font-size:13px;margin-top:24px">Reply to this email to answer ${escape(lead.name)} directly.</p>
-    </div>`;
+  <div style="margin:0;padding:24px 12px;background:#eef2f7;font-family:Arial,Helvetica,sans-serif;color:#0f172a">
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px;margin:0 auto;border-collapse:separate;background:#ffffff;border-radius:16px;overflow:hidden">
+      <tr>
+        <td style="background:#080F25;padding:26px 32px">
+          <img src="${logo}" width="150" height="48" alt="PAVORA" style="display:block;border:0;outline:none;width:150px;height:48px">
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:32px 32px 8px">
+          <p style="margin:0 0 8px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#2563EB;font-weight:bold">New project brief</p>
+          <h1 style="margin:0 0 24px;font-size:22px;line-height:1.3;color:#0f172a">${escape(lead.service || "A new project")} from ${escape(lead.name)}</h1>
+          <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse">
+            ${rows
+              .map(
+                ([k, v]) =>
+                  `<tr><td style="padding:10px 12px 10px 0;border-top:1px solid #e2e8f0;color:#64748b;font-size:14px;width:110px;vertical-align:top">${k}</td><td style="padding:10px 0;border-top:1px solid #e2e8f0;font-size:14px;font-weight:bold;color:#0f172a">${escape(v)}</td></tr>`,
+              )
+              .join("")}
+          </table>
+          <p style="margin:28px 0 8px;font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#64748b;font-weight:bold">Project details</p>
+          <div style="padding:16px 18px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;font-size:15px;line-height:1.6;white-space:pre-wrap;color:#0f172a">${linkify(escape(lead.details))}</div>
+          ${attachments.length ? `<p style="color:#64748b;font-size:13px;margin:14px 0 0">📎 ${attachments.length} file(s) attached to this email.</p>` : ""}
+          <table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0 8px">
+            <tr>
+              <td style="background:#2563EB;border-radius:999px">
+                <a href="${replyHref}" style="display:inline-block;padding:13px 24px;font-size:14px;font-weight:bold;color:#ffffff;text-decoration:none">Reply to ${escape(lead.name)}</a>
+              </td>
+            </tr>
+          </table>
+          <p style="color:#64748b;font-size:13px;margin:8px 0 28px">Or just hit reply. It goes straight to ${escape(lead.email)}.</p>
+        </td>
+      </tr>
+      <tr>
+        <td style="padding:16px 32px;background:#f8fafc;border-top:1px solid #e2e8f0;color:#94a3b8;font-size:12px">
+          Sent by the PAVORA assistant on <a href="https://pavorastudio.com" style="color:#2563EB;text-decoration:none">pavorastudio.com</a>
+        </td>
+      </tr>
+    </table>
+  </div>`;
 
   const text = `${rows.map(([k, v]) => `${k}: ${v}`).join("\n")}\n\nProject details:\n${lead.details}`;
 
