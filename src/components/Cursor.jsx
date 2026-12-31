@@ -4,9 +4,8 @@ import { useEffect, useRef } from "react";
 // Over anything clickable (links, buttons, cards) the ring grows and glows,
 // and every click sends out a glow pulse. Mouse/trackpad only: phones and
 // tablets keep their normal touch behaviour.
-// A Figma-style name tag, "You", follows the cursor. Over a button or link
-// it adds what that does (its text), and data-cursor-label="View project"
-// sets the words for anything else.
+// Over a button or link a small blue label shows what it does (its text);
+// data-cursor-label="View project" sets the words for anything else.
 const CLICKABLE = 'a, button, [role="button"], summary, label[for], select, [data-cursor-link]';
 const TEXT = 'input, textarea, [contenteditable="true"]';
 
@@ -127,8 +126,7 @@ export default function Cursor() {
       <span ref={ring} className="cursor-ring" />
       <span ref={dot} className="cursor-dot" />
       <span ref={tag} className="cursor-tag">
-        <span className="cursor-tag-name">You</span>
-        <span ref={tagText} className="cursor-tag-text" />
+        <span ref={tagText} />
       </span>
     </div>
   );

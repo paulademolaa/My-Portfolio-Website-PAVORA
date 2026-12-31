@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useState } from "react";
 import { useInView } from "./Reveal.jsx";
 
 // Typing effects, as if someone is writing the page live.
@@ -8,11 +8,12 @@ import { useInView } from "./Reveal.jsx";
 const reduce = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+// Code-editor style block caret in PAVORA blue
 function Caret({ className = "" }) {
   return (
     <span
       aria-hidden="true"
-      className={`type-caret ml-[0.04em] inline-block h-[0.9em] w-[0.06em] min-w-[2px] translate-y-[0.1em] rounded-full bg-blue-400 ${className}`}
+      className={`type-caret ml-[0.06em] inline-block h-[0.95em] w-[0.42em] translate-y-[0.12em] rounded-[2px] bg-blue-500/80 ${className}`}
     />
   );
 }
@@ -61,35 +62,25 @@ export function TypeWords({ words, className = "text-[#60A5FA]" }) {
 
 /* ------------------------------------------------------------------
    TypeLine: a paragraph that gets typed out when it scrolls into view,
-   with a caret and a small "Paul typing…" cursor tag. Space for the full
-   text is kept from the start, so nothing jumps.
+   with the blue block caret. Space for the full text is kept from the
+   start, so nothing jumps.
 ------------------------------------------------------------------- */
-export function TypeLine({ text, who = "Paul", speed = 16 }) {
+export function TypeLine({ text, speed = 16 }) {
   const [ref, inView] = useInView({ threshold: 0.6 });
   const [shown, setShown] = useState(0);
   const [done, setDone] = useState(false);
   const [still] = useState(reduce);
-  const caret = useRef(null);
-  const [flip, setFlip] = useState(false); // near the right edge the tag points left
-
-  useLayoutEffect(() => {
-    const el = caret.current;
-    if (!el) return;
-    const right = el.getBoundingClientRect().right;
-    const next = right + 120 > window.innerWidth;
-    if (next !== flip) setFlip(next);
-  }, [shown, flip]);
 
   useEffect(() => {
     if (!inView || still) return;
     let n = 0;
     let t;
     const step = () => {
-      // type a couple of characters at a time, with a short pause after punctuation
+      // a couple of characters at a time, with a short pause after punctuation
       n = Math.min(text.length, n + 2);
       setShown(n);
       if (n >= text.length) {
-        t = setTimeout(() => setDone(true), 1400);
+        t = setTimeout(() => setDone(true), 1600);
         return;
       }
       const last = text[n - 1];
@@ -109,20 +100,8 @@ export function TypeLine({ text, who = "Paul", speed = 16 }) {
       </span>
       <span aria-hidden="true" className="absolute inset-0">
         {text.slice(0, shown)}
-        <span ref={caret} className={`relative transition-opacity duration-500 ${done || shown === 0 ? "opacity-0" : "opacity-100"}`}>
-          <Caret className="h-[1.05em] w-[2px]" />
-          <span
-            className={`pointer-events-none absolute top-[1.3em] flex items-start whitespace-nowrap ${
-              flip ? "right-0 flex-row-reverse" : "left-0"
-            }`}
-          >
-            <svg viewBox="0 0 12 12" className={`size-2.5 text-blue-500 ${flip ? "-scale-x-100" : ""}`}>
-              <path d="M1 1L11 5L6.5 6.5L5 11L1 1Z" fill="currentColor" />
-            </svg>
-            <span className={`mt-2 rounded-[5px] bg-blue-600 px-1.5 ${flip ? "-mr-0.5" : "-ml-0.5"} py-0.5 font-sans text-[11px] leading-none font-medium tracking-normal text-white not-italic`}>
-              {who} typing…
-            </span>
-          </span>
+        <span className={`transition-opacity duration-500 ${done || shown === 0 ? "opacity-0" : "opacity-100"}`}>
+          <Caret className="w-[0.5em]" />
         </span>
       </span>
     </span>

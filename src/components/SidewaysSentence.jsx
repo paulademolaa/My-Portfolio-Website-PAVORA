@@ -1,150 +1,38 @@
 import { Fragment, useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Symbol } from "./Logo.jsx";
 
-// A giant sentence that slides sideways while you scroll down. The page
-// holds still (the section sticks) and the words move left. Each word's
-// letters drop into place when the word comes on screen, the service words
-// get a tag underneath, and app icons and hand-drawn marks float around.
-// People who prefer less motion get the sentence as normal wrapped text.
+// A giant sentence that slides sideways while you scroll down (the section
+// sticks and the words move left). In PAVORA's style the words start as thin
+// outlines, like the footer logo, and fill in as they pass the blue light
+// line. The three service words then get a Figma selection box with a name
+// and a short line. People who prefer less motion get plain wrapped text.
 
 const reduce = () =>
   typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-// colour: white, blue, sky or pale. tag: shown under the word.
 const words = [
   { t: "We" },
-  {
-    t: "design",
-    c: "blue",
-    doodle: "arrow",
-    tag: { n: "01", label: "Design", text: "Logos, UI/UX and pitch decks people remember.", tone: "blue" },
-  },
+  { t: "design", key: { label: "Design", text: "Logos, UI/UX and pitch decks people remember." } },
   { t: "it," },
-  {
-    t: "build",
-    c: "sky",
-    doodle: "squiggle",
-    tag: { n: "02", label: "Build", text: "Websites, web apps, care and security.", tone: "sky" },
-  },
+  { t: "build", key: { label: "Build", text: "Websites, web apps, care and security." } },
   { t: "it" },
   { t: "and" },
   { t: "make" },
   { t: "sure" },
   { t: "people" },
-  {
-    t: "see",
-    c: "pale",
-    doodle: "circle",
-    tag: { n: "03", label: "Visibility", text: "Brand strategy, flyers and ads that get you seen.", tone: "pale" },
-  },
+  { t: "see", key: { label: "Visibility", text: "Brand strategy, flyers and ads that get you seen." } },
   { t: "it." },
 ];
 
-const colours = {
-  white: "text-white",
-  blue: "text-blue-500",
-  sky: "text-[#60A5FA]",
-  pale: "text-[#DBEAFE] [text-shadow:0_0_40px_rgba(96,165,250,0.45)]",
-};
-const tagTones = {
-  blue: "bg-blue-600 text-white",
-  sky: "bg-[#60A5FA] text-ink-950",
-  pale: "bg-[#DBEAFE] text-ink-950",
-};
-
-// Icons that float above and below the line (left/top in em of the big text)
-const stickers = [
-  { img: "/images/figma.webp", left: 1.2, top: -0.95, tilt: -10, delay: 0 },
-  { pavora: true, left: 7.4, top: -1.3, tilt: 8, delay: 0.6 },
-  { img: "/images/vscode.webp", left: 13.2, top: -0.95, tilt: -6, delay: 1.1 },
-  { img: "/images/illustrator.webp", left: 18.8, top: -1.3, tilt: 10, delay: 0.3 },
-  { img: "/images/photoshop.webp", left: 25.6, top: -1.0, tilt: -8, delay: 0.8 },
-];
-
-function Doodle({ kind, on }) {
-  const draw = {
-    strokeDasharray: 400,
-    strokeDashoffset: on ? 0 : 400,
-    transition: "stroke-dashoffset 1.4s cubic-bezier(0.22,1,0.36,1) 0.35s",
-  };
-  if (kind === "arrow")
-    return (
-      <svg viewBox="0 0 160 90" className="pointer-events-none absolute -top-[0.62em] -left-[0.9em] h-[0.5em] w-auto overflow-visible text-slate-400" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
-        <path d="M6 8C30 60 80 78 140 70" style={draw} />
-        <path d="M122 54L142 70L120 84" style={draw} />
-      </svg>
-    );
-  if (kind === "squiggle")
-    return (
-      <svg viewBox="0 0 220 40" className="pointer-events-none absolute -top-[0.38em] left-[0.1em] h-[0.2em] w-auto overflow-visible text-[#60A5FA]" fill="none" stroke="currentColor" strokeWidth="4" strokeLinecap="round" aria-hidden="true">
-        <path d="M4 26C26 4 40 4 52 22S82 40 96 20 128 2 142 20 170 38 186 18 210 8 216 14" style={draw} />
-      </svg>
-    );
-  return (
-    <svg viewBox="0 0 300 160" className="pointer-events-none absolute -top-[0.12em] -left-[0.28em] h-[1.25em] w-[calc(100%+0.56em)] overflow-visible text-blue-400" preserveAspectRatio="none" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" aria-hidden="true">
-      <path d="M150 12C70 8 10 40 14 84s88 66 162 62 116-34 110-76S218 6 120 18" style={{ ...draw, strokeDasharray: 900, strokeDashoffset: on ? 0 : 900 }} />
-    </svg>
-  );
-}
-
-function Word({ word, still }) {
-  const ref = useRef(null);
-  const [on, setOn] = useState(still);
-
-  useEffect(() => {
-    if (still) return;
-    const el = ref.current;
-    const io = new IntersectionObserver(
-      ([e]) => {
-        if (e.isIntersecting) {
-          setOn(true);
-          io.disconnect();
-        }
-      },
-      { rootMargin: "0px -10% 0px 0px" },
-    );
-    io.observe(el);
-    return () => io.disconnect();
-  }, [still]);
-
-  return (
-    <span ref={ref} className={`relative inline-block ${colours[word.c || "white"]}`}>
-      {word.t.split("").map((ch, k) => (
-        <span
-          key={k}
-          className="inline-block transition-[transform,opacity] duration-[900ms] ease-(--ease-premium)"
-          style={{
-            transform: on ? "none" : `translateY(-0.55em) rotate(${k % 2 ? 10 : -12}deg)`,
-            opacity: on ? 1 : 0,
-            transitionDelay: on ? `${k * 45}ms` : "0ms",
-          }}
-        >
-          {ch}
-        </span>
-      ))}
-      {word.doodle && <Doodle kind={word.doodle} on={on} />}
-      {word.tag && (
-        <span
-          className={`absolute top-full left-0 mt-[0.12em] flex w-[260px] flex-col items-start gap-2 font-sans text-[14px] leading-[1.5] font-normal tracking-normal whitespace-normal transition-all duration-700 ease-(--ease-premium) ${
-            on ? "translate-y-0 opacity-100" : "translate-y-3 opacity-0"
-          }`}
-          style={{ transitionDelay: on ? "450ms" : "0ms" }}
-        >
-          <span className={`rounded-full px-3 py-1 text-[12px] font-semibold tracking-[0.08em] uppercase ${tagTones[word.tag.tone]}`}>
-            {word.tag.n} {word.tag.label}
-          </span>
-          <span className="text-slate-400">{word.tag.text}</span>
-        </span>
-      )}
-    </span>
-  );
-}
+// where the light line sits, as a share of the screen width
+const LIGHT = 0.62;
 
 export default function SidewaysSentence() {
   const section = useRef(null);
   const track = useRef(null);
+  const wordEls = useRef([]);
   const [still] = useState(reduce);
   const [height, setHeight] = useState(null);
+  const [selected, setSelected] = useState({});
 
   // section height = how far the track has to travel + one screen
   useLayoutEffect(() => {
@@ -152,8 +40,7 @@ export default function SidewaysSentence() {
     const measure = () => {
       const t = track.current;
       if (!t) return;
-      const travel = Math.max(0, t.scrollWidth - window.innerWidth);
-      setHeight(travel + window.innerHeight);
+      setHeight(Math.max(0, t.scrollWidth - window.innerWidth) + window.innerHeight);
     };
     measure();
     const ro = new ResizeObserver(measure);
@@ -174,11 +61,22 @@ export default function SidewaysSentence() {
       const s = section.current;
       const t = track.current;
       if (!s || !t) return;
-      const rect = s.getBoundingClientRect();
       const travel = Math.max(0, t.scrollWidth - window.innerWidth);
       const span = s.offsetHeight - window.innerHeight;
-      const p = span > 0 ? Math.min(1, Math.max(0, -rect.top / span)) : 0;
+      const p = span > 0 ? Math.min(1, Math.max(0, -s.getBoundingClientRect().top / span)) : 0;
       t.style.transform = `translate3d(${-p * travel}px, 0, 0)`;
+
+      // fill each word as it passes the light line
+      const line = window.innerWidth * LIGHT;
+      const next = {};
+      wordEls.current.forEach((el, i) => {
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        const fill = Math.min(1, Math.max(0, (line - r.left) / r.width));
+        el.style.setProperty("--fill", `${(fill * 100).toFixed(1)}%`);
+        if (words[i].key) next[i] = fill >= 1;
+      });
+      setSelected((old) => (Object.keys(next).some((k) => old[k] !== next[k]) ? next : old));
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -200,7 +98,7 @@ export default function SidewaysSentence() {
       <section className="container-page pt-24 pb-10 lg:pt-32">
         <p className={`${big} text-[clamp(56px,9vw,140px)]`}>
           {words.map((w, i) => (
-            <span key={i} className={colours[w.c || "white"]}>
+            <span key={i} className={w.key ? "text-blue-400" : "text-white"}>
               {w.t}{" "}
             </span>
           ))}
@@ -210,30 +108,45 @@ export default function SidewaysSentence() {
   }
 
   return (
-    <section ref={section} className="relative" style={{ height: height ?? "300vh" }} aria-label="We design it, build it and make sure people see it.">
+    <section
+      ref={section}
+      className="relative"
+      style={{ height: height ?? "300vh" }}
+      aria-label="We design it, build it and make sure people see it."
+    >
       <div className="sticky top-0 flex h-[100svh] items-center overflow-hidden">
         <div className="pointer-events-none absolute top-1/2 left-1/2 h-[60%] w-[70%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-blue-600/10 blur-[140px]" />
-        <div ref={track} className={`relative flex items-end pr-[12vw] pl-[8vw] whitespace-nowrap will-change-transform ${big}`} aria-hidden="true">
-          {stickers.map((st, k) => (
-            <span
-              key={k}
-              className="pointer-events-none absolute"
-              style={{ left: `${st.left}em`, top: `${st.top}em` }}
-            >
-              <span className="block animate-float" style={{ "--tilt": `${st.tilt}deg`, animationDelay: `${st.delay}s` }}>
-                {st.pavora ? (
-                  <span className="grid size-[0.42em] place-items-center rounded-[0.1em] bg-gradient-to-br from-blue-400 via-blue-600 to-blue-800 shadow-[0_20px_50px_-10px_rgba(37,99,235,0.7)]">
-                    <Symbol color="#FFFFFF" className="h-[0.25em] w-auto" />
-                  </span>
-                ) : (
-                  <img src={st.img} alt="" className="block w-[0.42em] max-w-none drop-shadow-[0_14px_28px_rgba(0,0,0,0.5)]" />
-                )}
-              </span>
-            </span>
-          ))}
+
+        {/* the light line the words fill in at */}
+        <div className="pointer-events-none absolute inset-y-[18%] w-px" style={{ left: `${LIGHT * 100}%` }} aria-hidden="true">
+          <span className="absolute inset-0 bg-gradient-to-b from-transparent via-blue-400/70 to-transparent" />
+          <span className="sentence-light absolute inset-x-[-1px] h-24 bg-gradient-to-b from-transparent via-blue-300 to-transparent shadow-[0_0_16px_rgba(96,165,250,0.9)]" />
+        </div>
+
+        <div ref={track} className={`relative flex items-end pr-[40vw] pl-[8vw] whitespace-nowrap will-change-transform ${big}`} aria-hidden="true">
           {words.map((w, i) => (
             <Fragment key={i}>
-              <Word word={w} still={false} />
+              <span className="relative inline-block">
+                <span ref={(el) => (wordEls.current[i] = el)} className={`sentence-word ${w.key ? "is-key" : ""}`}>
+                  {w.t}
+                </span>
+                {w.key && (
+                  <span
+                    className={`pointer-events-none absolute -inset-x-[0.08em] -top-[0.02em] -bottom-[0.06em] font-sans tracking-normal transition-all duration-500 ease-(--ease-premium) ${
+                      selected[i] ? "scale-100 opacity-100" : "scale-[0.97] opacity-0"
+                    }`}
+                  >
+                    <span className="absolute inset-0 border border-blue-500" />
+                    {["-top-[4px] -left-[4px]", "-top-[4px] -right-[4px]", "-bottom-[4px] -left-[4px]", "-bottom-[4px] -right-[4px]"].map((pos) => (
+                      <span key={pos} className={`absolute size-[8px] border border-blue-500 bg-white ${pos}`} />
+                    ))}
+                    <span className="absolute bottom-full left-0 mb-2 text-[13px] leading-none font-medium text-blue-300">{w.key.label}</span>
+                    <span className="absolute top-full left-0 mt-4 w-[260px] text-[14px] leading-[1.5] font-normal whitespace-normal text-slate-400">
+                      {w.key.text}
+                    </span>
+                  </span>
+                )}
+              </span>
               {i < words.length - 1 && <span className="inline-block w-[0.26em] shrink-0" />}
             </Fragment>
           ))}
