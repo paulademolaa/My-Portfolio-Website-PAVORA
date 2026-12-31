@@ -274,6 +274,28 @@ export const topics = [
     },
   },
   {
+    id: "service_apps",
+    ask: "Can you build a web app or dashboard?",
+    service: "Web Development",
+    keywords: { dashboard: 2, portal: 3, apps: 1 },
+    phrases: ["build a web app", "build a dashboard", "client portal", "web apps and dashboards", "build an app", "can you build a web app"],
+    answer: [
+      {
+        text: "**Web Apps & Dashboards**: dashboards, client portals and simple web apps, designed in Figma and built by the same person, so they work the way your business does.",
+      },
+      {
+        list: [
+          "Dashboards for your numbers, orders or customers",
+          "Client portals and member areas",
+          "Simple internal tools for your team",
+          "Designed for desktop and phone, then built",
+        ],
+      },
+      { actions: ["startProject"] },
+    ],
+    chips: ["Can you build my website?", "Do you offer support after launch?"],
+  },
+  {
     id: "tools",
     ask: "Which tools do you use?",
     keywords: { tool: 3, figma: 3, use: 1, program: 1 },
@@ -503,11 +525,11 @@ export const topics = [
   {
     id: "support",
     ask: "Do you offer support after launch?",
-    keywords: { support: 4, after: 1, launch: 1 },
-    phrases: ["after launch", "ongoing support", "after the project"],
+    keywords: { support: 4, after: 1, launch: 1, security: 3, care: 2 },
+    phrases: ["after launch", "ongoing support", "after the project", "website care", "security check", "keep my website safe"],
     answer: [
       {
-        text: "Ongoing updates and support after launch can be arranged. Mention it when you get in touch and Paul will include it in your proposal.",
+        text: "Yes. **Website Care & Security** covers updates, fixes and security checks after launch, so your website stays fast, safe and working. Mention it when you get in touch and Paul will include it in your proposal.",
       },
       { actions: ["startProject"] },
     ],
@@ -799,6 +821,8 @@ export const leadOptions = {
     "Flyers & Ads",
     "UI/UX Design in Figma",
     "Website Development",
+    "Web Apps & Dashboards",
+    "Website Care & Security",
     "Presentation Design",
     "Not sure yet",
   ],
