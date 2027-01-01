@@ -12,7 +12,9 @@ import Icon from "./Icons.jsx";
 const pad = (n) => String(n).padStart(2, "0");
 const noSave = (e) => e.preventDefault();
 
-export default function DeckViewer({ title, type, deck, closeTo = "/work" }) {
+export default function DeckViewer({ title, type, deck, closeTo = "/work", asPage = false }) {
+  // On its own page the deck title is the page heading (h1) for Google and screen readers
+  const Title = asPage ? "h1" : "p";
   const { path, pages, ratio = 16 / 9 } = deck;
   const [i, setI] = useState(0);
   const navigate = useNavigate();
@@ -98,7 +100,7 @@ export default function DeckViewer({ title, type, deck, closeTo = "/work" }) {
       {/* Top bar */}
       <div className="flex items-center justify-between gap-4 border-b border-ink-800 px-4 py-3 md:px-8 md:py-4">
         <div className="min-w-0">
-          <p className="truncate font-display text-[17px] font-semibold md:text-xl">{title}</p>
+          <Title className="truncate font-display text-[17px] font-semibold md:text-xl">{title}</Title>
           <p className="text-[13px] text-slate-500">{type}</p>
         </div>
         <div className="flex shrink-0 items-center gap-3 md:gap-5">

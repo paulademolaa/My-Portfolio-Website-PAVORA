@@ -110,7 +110,7 @@ export default function Project() {
 
   const project = projects[index];
   // Presentation decks open in the slide viewer instead of a case study
-  if (project.deck) return <DeckViewer title={project.title} type={project.type} deck={project.deck} />;
+  if (project.deck) return <DeckViewer title={project.title} type={project.type} deck={project.deck} asPage />;
   const showGuidelines = project.guidelines && pathname.endsWith("/guidelines");
   const nextProjects = [1, 2].map((n) => projects[(index + n) % projects.length]).filter((p) => p.slug !== project.slug);
 
