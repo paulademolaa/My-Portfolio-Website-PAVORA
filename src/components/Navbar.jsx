@@ -119,6 +119,8 @@ export default function Navbar() {
         new URLSearchParams(window.location.search).get("menu") === "open")
   );
   const firstRoute = useRef(true);
+  // On /preview/menu the open menu sits in the page (not floating) so design import tools can capture it
+  const previewMenu = typeof window !== "undefined" && window.location.pathname.startsWith("/preview/menu");
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   // desktop Services dropdown: hide it for a moment after a link inside is clicked
@@ -238,8 +240,12 @@ export default function Navbar() {
       {/* Mobile menu: full screen. Big numbered links rise in while the lines draw across.
           Touching a link turns it blue, slides it over and shows a cursor tag. */}
       <div
-        className={`fixed inset-0 z-[68] flex flex-col bg-[#050a1c] transition-[clip-path,visibility] duration-700 ease-(--ease-premium) md:hidden ${
-          open ? "visible [clip-path:inset(0_0_0_0_round_0px)]" : "invisible [clip-path:inset(0_0_100%_0_round_28px)]"
+        className={`z-[68] flex flex-col bg-[#050a1c] md:hidden ${
+          previewMenu
+            ? "absolute inset-x-0 top-0 h-[844px] visible"
+            : `fixed inset-0 transition-[clip-path,visibility] duration-700 ease-(--ease-premium) ${
+                open ? "visible [clip-path:inset(0_0_0_0_round_0px)]" : "invisible [clip-path:inset(0_0_100%_0_round_28px)]"
+              }`
         }`}
         role="dialog"
         aria-modal="true"
