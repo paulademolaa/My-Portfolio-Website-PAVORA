@@ -111,7 +111,11 @@ function ServicesPanel({ hidden, onPick }) {
 }
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
+  // Adding ?menu=open to a page address shows the phone menu already open (handy for design captures)
+  const [open, setOpen] = useState(
+    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("menu") === "open"
+  );
+  const firstRoute = useRef(true);
   const [scrolled, setScrolled] = useState(false);
   const [servicesOpen, setServicesOpen] = useState(false);
   // desktop Services dropdown: hide it for a moment after a link inside is clicked
@@ -134,7 +138,13 @@ export default function Navbar() {
   }, []);
 
   // Close the mobile menu when the page changes
-  useEffect(() => setOpen(false), [location.pathname, location.hash]);
+  useEffect(() => {
+    if (firstRoute.current) {
+      firstRoute.current = false;
+      return;
+    }
+    setOpen(false);
+  }, [location.pathname, location.hash]);
   useEffect(() => {
     if (!open) {
       setServicesOpen(false);
