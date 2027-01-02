@@ -28,7 +28,7 @@ function ListColumn({ title, items, delay = 0 }) {
 }
 
 export default function About() {
-  useSeo({ title: "About Paul Ademola", description: "Meet Paul Ademola, founder of PAVORA. 7+ years in logo and graphic design, now designing and building websites and apps for founders worldwide." });
+  useSeo({ title: "About Paul Ademola, Brand & UI/UX Designer", description: "Paul Ademola is a brand and UI/UX designer in Lagos and the founder of PAVORA. 7+ years in logo and graphic design, now designing and building websites and apps." });
   // Replace these files in public/images/about/ with your own photos
   const photos = [
     { src: "/images/about/photo-1.jpg", tilt: "lg:-rotate-2", offset: "" },

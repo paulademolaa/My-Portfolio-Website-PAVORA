@@ -59,7 +59,7 @@ const ctaBtn =
   "flex-1 whitespace-nowrap gap-1.5! pl-3! pr-3! text-[14px]! [&_svg]:hidden min-[360px]:flex-none min-[360px]:pl-4! min-[360px]:pr-3.5! min-[360px]:[&_svg]:block sm:gap-2! sm:pl-5! sm:pr-[18px]! sm:text-[15px]!";
 
 export default function Faq() {
-  useSeo({ title: "FAQ", description: "Answers to common questions about working with Paul Ademola and PAVORA, plus verified reviews from Upwork clients." });
+  useSeo({ title: "FAQ: Branding, Website & App Design", description: "Answers to common questions about working with PAVORA on a logo, brand, website or app, plus verified reviews from Upwork clients." });
   const groups = useMemo(() => {
     const map = {};
     topics.filter((t) => t.faq).forEach((t) => {

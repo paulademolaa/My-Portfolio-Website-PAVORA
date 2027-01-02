@@ -172,7 +172,7 @@ export default function Footer() {
                 )}
                 <div className="mt-2 flex flex-col gap-1">
                   <span className={smallLabel}>Location</span>
-                  <span className="text-[16px] font-medium text-white">{site.city}, Nigeria</span>
+                  <span className="text-[16px] font-medium text-white">Lagos, Ibadan & Ijebu Ode, Nigeria</span>
                 </div>
                 <div className="mt-4 flex flex-wrap gap-2.5">
                   <Button to="/contact">Start a Project</Button>
