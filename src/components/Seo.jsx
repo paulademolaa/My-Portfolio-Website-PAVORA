@@ -37,13 +37,15 @@ export function useSeo({ title, description, image, noindex = false } = {}) {
   useEffect(() => {
     const fullTitle = title ? `${title} | PAVORA` : DEFAULT_TITLE;
     const desc = description || DEFAULT_DESCRIPTION;
-    const url = site.url + (pathname === "/" ? "/" : pathname.replace(/\/$/, ""));
+    // Design preview pages (like /preview/menu) stay out of Google and point to the home page
+    const preview = pathname.startsWith("/preview/");
+    const url = site.url + (pathname === "/" || preview ? "/" : pathname.replace(/\/$/, ""));
     const img = image || DEFAULT_IMAGE;
     const imageUrl = img.startsWith("http") ? img : site.url + img;
 
     document.title = fullTitle;
     setTag("name", "description", desc);
-    setTag("name", "robots", noindex ? "noindex, follow" : "index, follow");
+    setTag("name", "robots", noindex || preview ? "noindex, follow" : "index, follow");
     setTag("property", "og:title", fullTitle);
     setTag("property", "og:description", desc);
     setTag("property", "og:url", url);

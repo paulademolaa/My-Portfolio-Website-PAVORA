@@ -111,9 +111,12 @@ function ServicesPanel({ hidden, onPick }) {
 }
 
 export default function Navbar() {
-  // Adding ?menu=open to a page address shows the phone menu already open (handy for design captures)
+  // /preview/menu (or ?menu=open on any page) shows the phone menu already open, for design captures
   const [open, setOpen] = useState(
-    () => typeof window !== "undefined" && new URLSearchParams(window.location.search).get("menu") === "open"
+    () =>
+      typeof window !== "undefined" &&
+      (window.location.pathname.startsWith("/preview/menu") ||
+        new URLSearchParams(window.location.search).get("menu") === "open")
   );
   const firstRoute = useRef(true);
   const [scrolled, setScrolled] = useState(false);
