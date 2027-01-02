@@ -51,6 +51,8 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
           <Route path="/faq" element={<Faq />} />
+          {/* Home with the phone menu open, for design captures (hidden from Google) */}
+          <Route path="/preview/menu" element={<Home />} />
           <Route path="*" element={<NotFound />} />
         </Routes>
       </main>
