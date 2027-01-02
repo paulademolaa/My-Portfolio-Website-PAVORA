@@ -38,7 +38,7 @@ function InfoRow({ label, children, last = false }) {
 
 // Places in the "Where I work" section (Vesper style)
 const places = [
-  { name: "Lagos, Nigeria", meta: "WAT, UTC+1", text: "Home studio for brand, design and development." },
+  { name: "Lagos, Ibadan & Ijebu Ode", meta: "In person, WAT", text: "Meet face to face for logo, brand, website and app projects." },
   { name: "Remote", meta: "Worldwide", text: "Working with clients in the US, Europe and Africa." },
   { name: "On video", meta: "Free 30-min call", text: "Talk through your idea, timeline and next steps." },
 ];
@@ -92,7 +92,7 @@ function UpworkCard() {
 }
 
 export default function Contact() {
-  useSeo({ title: "Contact", description: "Start a project with Paul Ademola. Book a free call or send your project details, and get a clear plan for your brand, website or app." });
+  useSeo({ title: "Hire a Brand & Web Designer in Lagos or Ibadan", description: "Start a project with PAVORA. Book a free call or send your project details and get a clear plan for your brand, website or app. Lagos, Ibadan, Ijebu Ode or remote." });
   const [form, setForm] = useState({ name: "", email: "", company: "", service: "", details: "", website: "" });
   const [status, setStatus] = useState("idle"); // idle, sending, sent, error
 

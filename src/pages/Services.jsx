@@ -31,7 +31,7 @@ function DownloadButton({ variant = "primary", className = "" }) {
 }
 
 export default function Services() {
-  useSeo({ title: "Services", description: "Logo and brand identity, UI/UX design, pitch decks, website development, brand strategy and flyers & ads. See every step, what you bring and what you get, from idea to launch." });
+  useSeo({ title: "Logo, Branding, UI/UX & Web Design Services", description: "Logo and brand identity, UI/UX, websites, web apps, website care and pitch decks. Meet in Lagos, Ibadan or Ijebu Ode, or work together remotely from anywhere." });
   return (
     <>
       {/* Header */}

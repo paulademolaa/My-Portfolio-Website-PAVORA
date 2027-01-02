@@ -17,7 +17,7 @@ const filters = [
 ];
 
 export default function Work() {
-  useSeo({ title: "Work", description: "Selected work by Paul Ademola: brand identities, SaaS dashboards, websites, mobile apps and pitch decks for clients worldwide." });
+  useSeo({ title: "Portfolio: Branding, UI/UX & Website Projects", description: "Brand identities, SaaS dashboards, websites, mobile apps and pitch decks designed by Paul Ademola at PAVORA for startups in Nigeria and worldwide." });
   const [active, setActive] = useState("All");
   const shown = active === "All" ? projects : projects.filter((p) => [].concat(p.category).includes(active));
 

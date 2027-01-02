@@ -6,9 +6,9 @@ import { site } from "../data/site.js";
 // Usage: useSeo({ title: "About", description: "..." })
 // Leave title out on the Home page to use the default title.
 
-export const DEFAULT_TITLE = "Paul Ademola | Brand & Product Designer, Founder of PAVORA";
+export const DEFAULT_TITLE = "Brand, Website & App Design Agency in Lagos | PAVORA";
 export const DEFAULT_DESCRIPTION =
-  "Paul Ademola is a brand and product designer in Nigeria. PAVORA designs logos, websites, apps and pitch decks for startup founders, then builds them in code.";
+  "PAVORA is a design studio for logos, brand identity, UI/UX, websites and pitch decks. Serving founders in Lagos, Ibadan, Ijebu Ode and worldwide.";
 const DEFAULT_IMAGE = "/og-image.png";
 
 function setTag(attr, key, value) {
